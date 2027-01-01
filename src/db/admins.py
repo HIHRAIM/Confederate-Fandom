@@ -8,7 +8,8 @@ the name of their account on Fandom.
 
 The appointment is global and the standing is not. A row says only that this
 person may ask the bot to work; whether they may ask it on *this* wiki is
-decided on that wiki, every time, by wiki/rights.py: is_wiki_staff. So a row
+decided on that wiki, every time, by tasks/access.py: check_caller_standing
+— the standing, and every right the run will use. So a row
 is cheap to give and cannot be used to borrow rights the person does not have
 where they are trying to use them.
 
@@ -70,7 +71,8 @@ def get_wiki_admin(platform, user_id):
     ).fetchone()
 
 def list_wiki_admins(platform=None):
-    """Everyone appointed, oldest first — the order /wikiadmin prints them in."""
+    """Everyone appointed, oldest first — the order /wikiadmin list prints them
+    in."""
     if platform:
         return cur.execute(
             "SELECT * FROM wiki_admins WHERE platform=? ORDER BY added_at, user_id",

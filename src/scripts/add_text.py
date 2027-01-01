@@ -21,6 +21,8 @@ from tasks import mechanic as mech
 from utils import Explained
 from tasks.params import CHOICE, FLAGS, LONGTEXT, Param
 
+from scripts import wikitools as wt
+
 TOP = "top"
 BOTTOM = "bottom"
 BEFORE_CATEGORIES = "before_categories"
@@ -34,7 +36,9 @@ _TAIL_RE = re.compile(
     r"|\{\{\s*(?:DEFAULTSORT|СОРТИРОВКА|ПОРЯДОК_СОРТИРОВКИ|СОРТУВАННЯ)[^}]*\}\})"
     r"\s*$)", re.M)
 """The tail of an article: categories, interlanguage links and the sort key.
-`before_categories` inserts in front of the first of them."""
+`before_categories` inserts in front of the first of them. It is looked for
+in the text with comments and opaque tags masked: an ``[[en:…]]`` example
+inside ``<nowiki>`` once had the block inserted into the example."""
 
 def prepare(ctx):
     """Nothing to compile; the check is that there is something to add."""
@@ -66,10 +70,12 @@ def apply(ctx, page, text):
     elif where == BOTTOM:
         new = text.rstrip("\n") + separator + block + "\n"
     else:
-        cut = _tail_start(text)
-        head = text[:cut].rstrip("\n")
-        tail = text[cut:].lstrip("\n")
-        new = head + separator + block + ("\n\n" + tail if tail else "\n")
+        masked, saved = wt.mask(text, wt.disabled_spans(text))
+        cut = _tail_start(masked)
+        head = masked[:cut].rstrip("\n")
+        tail = masked[cut:].lstrip("\n")
+        new = wt.unmask(head + separator + block +
+                        ("\n\n" + tail if tail else "\n"), saved)
 
     if new == text:
         return text, []

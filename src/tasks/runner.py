@@ -14,7 +14,11 @@ A task goes through four moments:
    person is told how many pages they are about to change.
 2. **confirm** — a person says yes. Not a state the code does anything in; it
    is where the task waits.
-3. **chunks** — the pages are walked a chunk at a time. A chunk ends after
+3. **chunks** — before the first page, the standing and the rights of the
+   person who asked, and of the person who typed /task go, are read from the
+   wiki once more (`_recheck_caller`), because a planned task may wait for
+   /task go for as long as the person likes.
+   Then the pages are walked a chunk at a time. A chunk ends after
    CHUNK_PAGES pages, after CHUNK_SECONDS, or as soon as something more
    important is waiting for the worker (scheduler.waiting_ahead) — so a walk
    of nine thousand articles never holds the quarter-hourly news pass for more
@@ -48,7 +52,8 @@ _contexts = {}
 _busy = set()
 
 def is_busy(task_id):
-    """Whether the worker owns this context; /stop must not close it then."""
+    """Whether the worker owns this context; /task stop must not close it
+    then."""
     return task_id in _busy
 
 class Context:
@@ -67,7 +72,8 @@ class Context:
 
     __slots__ = ("task_id", "site", "wiki", "family", "lang", "params",
                  "summary", "dry_run", "mechanics", "state", "notes",
-                 "requester", "diffs", "report_lines", "reader")
+                 "requester", "diffs", "report_lines", "reader",
+                 "caller_checked")
 
     def __init__(self, task_id, site, wiki, family, lang, params, summary,
                  dry_run, mechanics, requester):
@@ -87,6 +93,7 @@ class Context:
         self.diffs = None
         self.report_lines = []
         self.reader = DEFAULT_READER
+        self.caller_checked = False
 
     def note(self, key, **values):
         """Say something a person should read at the end of the run.
@@ -162,9 +169,10 @@ def _build_context(row):
 def context_for(row):
     """Reuse preparation, but always read the current preview flag from SQL.
 
-    /go may enable dry mode after planning has cached a live context. Keeping
-    that old flag would turn an explicitly requested preview into real edits.
-    Page reports and notes are checkpointed with progress for process restarts.
+    /task go may enable dry mode after planning has cached a live context.
+    Keeping that old flag would turn an explicitly requested preview into real
+    edits. Page reports and notes are checkpointed with progress for process
+    restarts.
     """
     import db
 
@@ -226,7 +234,7 @@ def _plan(task_id):
         if resolved:
             requester.update(resolved)
 
-    access.check_all(ctx.site, ctx.wiki, ctx.mechanics, requester)
+    access.check_all(ctx.site, ctx.wiki, ctx.mechanics, requester, ctx.params)
     _prepare(ctx)
     _contexts[task_id] = ctx
 
@@ -375,6 +383,31 @@ def _public_log(ctx, row):
     db.set_task_params(ctx.task_id, stored)
     ctx.params["public_log_done"] = True
 
+def _recheck_caller(ctx, row):
+    """Ask the wiki again whether the person who asked may run this, before
+    the first page. Raises access.Refusal; nothing is written then.
+
+    The plan checked them, but between the plan and /task go they may have lost
+    a status or a right. The check is made here, in the first chunk, and not
+    in tasks/queue.py: start, because /task go reaches `start` from a
+    messenger's handler, outside the scheduler's worker, while this module runs
+    only in the worker — and every Pywikibot request, this one included,
+    belongs there. Nothing of the run has happened by then: no page, no line in
+    the public log, no file.
+
+    The answer is kept in the context, not in the task row, so a run that
+    resumes after a restart is checked again before it goes on. Every run is
+    checked, a scheduled one too: it costs one request. The person who typed
+    /task go is checked the same way when that is somebody else than the author
+    and not a bot administrator — a second request.
+    """
+    import wiki
+    from tasks import access
+
+    wiki.use_cookies(ctx.wiki)
+    access.recheck_caller(ctx.site, ctx.wiki, row, ctx.mechanics, ctx.params)
+    ctx.caller_checked = True
+
 def run_chunk(task_id):
     """Keep ownership of the context until the worker finishes its chunk."""
     _busy.add(task_id)
@@ -389,6 +422,11 @@ def _run_chunk(task_id):
     The chunk ends on whichever comes first: CHUNK_PAGES pages, CHUNK_SECONDS
     of wall clock, or something more important arriving in the queue. Handing
     the worker back is what keeps the news on time.
+
+    Before the first page of the run the task is marked as begun
+    (db.mark_task_begun), atomically with a check that it is still running.
+    Until then it has done no work, and a sponsor's reservation for it can be
+    returned if it ends (tasks/queue.py); from then on it keeps its cost.
     """
     import db
     import scheduler
@@ -399,6 +437,8 @@ def _run_chunk(task_id):
         return False
 
     ctx = context_for(row)
+    if not ctx.caller_checked:
+        _recheck_caller(ctx, row)
     if ctx.diffs is None:
         ctx.diffs = report.DiffFile(task_id, ctx.wiki, ctx.dry_run, ctx.reader)
     if not ctx.params.get("public_log_done"):
@@ -407,6 +447,7 @@ def _run_chunk(task_id):
     started = time.monotonic()
     cursor = row["cursor"]
     checked = 0
+    begun = row["first_page_at"] is not None
 
     while True:
         fresh = db.get_task(task_id)
@@ -416,6 +457,10 @@ def _run_chunk(task_id):
         pages = db.next_pages(task_id, cursor, 1)
         if not pages:
             break
+        if not begun:
+            if not db.mark_task_begun(task_id):
+                return False
+            begun = True
         page_row = pages[0]
         page_started = time.monotonic()
         state, note = _walk_page(ctx, page_row)

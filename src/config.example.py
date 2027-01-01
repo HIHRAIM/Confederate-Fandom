@@ -4,9 +4,9 @@ Copy it to src/config.py and fill in the values; the real file is deliberately
 untracked (it names particular people, chats and wikis), so this template is
 the documentation of what the bot expects to find there.
 
-The wiki work people ask for through /run needs only the first part: the
-accounts, the administrators, the chats. The three modules below it — the
-news, the species names and the page archive — ship switched off, and a
+The wiki work people ask for through /task run needs only the first part: the
+accounts, the administrators, the chats. The four modules below it — the
+news, the species names, the page archive and the beans — ship switched off, and a
 module that is off registers no job and is not mentioned anywhere; turn on
 only what this deployment is for.
 
@@ -46,7 +46,7 @@ WIKI_PUT_THROTTLE = 0
 # database mishap can hand out or take away control of the bot.
 #
 # The other kind of person who may set the bot to work is a "wiki
-# administrator", appointed at runtime with /wikiadmin and stored in the
+# administrator", appointed at runtime with /wikiadmin add and stored in the
 # database (db/admins.py). That appointment grants nothing on its own: before
 # every run the bot asks the wiki itself whether that person holds rights
 # there.
@@ -74,7 +74,7 @@ SERVICE_CHATS = {
 }
 
 # Where the encrypted database backup goes: twice a day on its own, and on
-# /backup when an administrator asks. Same shape as SERVICE_CHATS, and
+# /bot backup when an administrator asks. Same shape as SERVICE_CHATS, and
 # deliberately a separate setting rather than a default to it — the file is the
 # whole database (who is appointed on which wiki, every task ever asked for),
 # and the chat that reads status lines is rarely the chat that should keep one.
@@ -158,7 +158,7 @@ PUBLISH_AT_MINUTES = (0, 15, 30, 45)
 # (t.me/s/<name>) before every pass: posts that are missing are added, and
 # posts the preview itself gave us are refreshed when their text, formatting
 # or picture has changed. A post the bot heard from Telegram is never
-# overwritten this way — `/backfill all` is the manual door to that.
+# overwritten this way — `/news_backfill all` is the manual door to that.
 # PREVIEW_LIMIT caps how many of the preview's posts are considered; it shows
 # about twenty. Both are useless for a channel with no public @name, which has
 # no preview to read.
@@ -222,6 +222,32 @@ SPECIES_LIMIT = 0
 # unflagged, they arrive in Recent changes as a flood. The flag needs both
 # the local bot group and the "High-volume (bot) access" grant on the BotPassword.
 SPECIES_REQUIRE_BOT_FLAG = True
+
+# ---------------------------------------------------------------------------
+# The beans module (modules/fdmedals): the beans and cosmetics of a dev:Medals
+# page kept in step with dem_bot, which holds them as a currency for everybody
+# whose Fandom account is linked to a Discord or Telegram account. The page is
+# read and written at the top of every hour. Off while FDMEDALS is None.
+#
+#   wiki      — the wiki, as /task go takes it.
+#   page      — the Medals page; it is protected, so the account needs the
+#               right to edit protected pages there.
+#   medal     — the medal that counts the beans.
+#   cosmetics — the items of the page that are cosmetics; nothing else on the
+#               page is ever changed.
+#   exchange  — optional: the file shared with dem_bot. By default its
+#               src/economy/modules/fdmedals/exchange.db, found beside this
+#               repository; name a full path only when dem_bot lives elsewhere.
+#   summary   — the edit summary ("Synchronization" by default).
+FDMEDALS = None
+# FDMEDALS = {
+#     "wiki": "among-us.fandom.com/ru",
+#     "page": "Among Us Вики:Medals",
+#     "medal": "Бобы фасоли",
+#     "cosmetics": ["Маска", "Кусок пиццы", "Франкенпёс", "Фортезелёный член экипажа",
+#                   "Золотой член экипажа", "Нежный трофей", "Цилиндр Топпат"],
+#     "summary": "Synchronization",
+# }
 
 # ---------------------------------------------------------------------------
 # The archive module (modules/myarchive): chosen wiki pages committed to a

@@ -5,7 +5,7 @@ everything that edits. This module is for two kinds of reading where it is
 the wrong tool:
 
 * **reading beside the worker.** The interwiki table is checked when a person
-  sends /go, in the command's own moment, while the worker may be in the
+  sends /task go, in the command's own moment, while the worker may be in the
   middle of somebody else's walk. Pywikibot keeps its cookie jar in a
   process-global, and two threads on two wikis unseat each other's sessions
   (wiki/site.py) — so nothing outside the worker may touch it. A request

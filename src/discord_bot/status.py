@@ -10,7 +10,7 @@ running, and the line names the wiki being edited wherever there is one to
 name: a task carries its own, the species walk has one in config, a news pass
 has all of them at once and so says what it is doing instead. Nothing is
 running, and the line names the soonest thing on the clock — the bot's own
-jobs and the repeating runs people set up with `/schedule`, whichever comes
+jobs and the repeating runs people set up with `/task run`, whichever comes
 first.
 
 One job is deliberately never offered as "next". The task queue is registered
@@ -33,7 +33,7 @@ this one cannot.
 
 **The line is English**, the bot's default language. One line is shown to
 everybody who looks at the member list, whatever language each of them chose
-with /lang, so it cannot follow anybody's choice; it used to follow
+with /account lang, so it cannot follow anybody's choice; it used to follow
 config.SERVICE_LANG, which put the operator's language in front of every
 server the bot was in.
 

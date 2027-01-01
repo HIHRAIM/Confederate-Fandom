@@ -13,9 +13,11 @@ and a refusal should cost as little as possible:
 3. **Has it the rights this task needs, and has the caller standing here?**
    A missing right is reported as the *group* that would grant it, because
    «нужен статус модератора контента» is something a person can act on and
-   «нужно право editprotected» is not. And a wiki administrator is checked on
-   the wiki itself: the appointment is the bot owner's, the standing has to be
-   the wiki's own.
+   «нужно право editprotected» is not. And anybody but a bot administrator is
+   checked on the wiki itself: the appointment is the bot owner's, the
+   standing has to be the wiki's own, and so does every right the run will
+   use — the bot does not delete, protect or move for a person who could not
+   do it there themselves.
 
 The order matters for a second reason: only the first question can be answered
 without logging in anywhere, so a stranger's command costs the bot nothing.
@@ -141,15 +143,43 @@ def check_rights(site, wiki_key, mechanics):
     reason = rights.explain_missing(site, missing, wiki_key)
     raise Refusal(reason.key, **reason.values)
 
-def check_caller_standing(site, wiki_key, requester):
-    """A wiki administrator's own standing on the wiki they chose.
+def check_caller_standing(site, wiki_key, requester, mechanics=(), params=None):
+    """The standing and the rights of the person who asked, on the wiki they
+    chose. -> None, or raises Refusal.
 
-    A bot administrator is not checked: they own the bot. Anybody else must
-    hold something on that wiki — rollback, content moderator, discussions
-    moderator, administrator, bureaucrat or bot. The appointment is global and
-    deliberately cheap to give; this is what keeps it from being a way to
-    borrow rights where one has none.
+    A bot administrator is not checked: they own the bot. Anybody else — a
+    wiki administrator the owner appointed, a sponsor — must hold something
+    on that wiki: rollback, content moderator, discussions moderator,
+    administrator, bureaucrat or bot (rights.STAFF_GROUPS). The appointment
+    is global and deliberately cheap to give; this is what keeps it from
+    being a way to borrow rights where one has none.
+
+    Standing alone is not enough either. The bot's account may be an
+    administrator where the person is a rollbacker, and the run would then
+    delete, protect or move pages with rights the person does not have. So
+    the person must also hold every right the run uses
+    (registry.caller_rights: what the mechanics declare, and what the module
+    adds for the chosen options — no redirect left after a move, overwriting
+    a file, and rollback for undoing an account's edits, with the rollback
+    flag or without it), read from the wiki the way the bot's own rights are
+    (rights.user_standing). A right is what is checked, never a group: a
+    person who holds rollback through any group has it.
+
+    Which rights decide in practice: the ones RIGHT_GRANTED_BY gives a group
+    for — move, move-subpages, suppressredirect, reupload, rollback,
+    delete, protect and the rest. The ordinary ones a mechanic declares
+    (edit, upload) are checked too rather than kept on a separate list of
+    exceptions: every account with standing holds them, so asking costs
+    nothing, a right a mechanic starts to declare later is covered without
+    anybody remembering this check, and a wiki that withholds an ordinary
+    right from somebody has decided they may not do that there.
+
+    The refusal names the group that would grant what is missing. The person
+    has no BotPassword in this, so there is no grant to name:
+    rights.explain_missing, which tells a missing grant from a missing group,
+    is for the bot's session only.
     """
+    from tasks import registry
     from wiki import rights
 
     if not requester or requester.get("role") == BOT_ADMIN:
@@ -158,17 +188,37 @@ def check_caller_standing(site, wiki_key, requester):
     if not wiki_user:
         raise Refusal("refusal_no_fandom_account")
     try:
-        ok, held = rights.is_wiki_staff(site, wiki_user)
+        held, granted = rights.user_standing(site, wiki_user)
     except Exception as e:
         raise Refusal("refusal_rights_unreadable", wiki=wiki_key, error=str(e))
-    if ok:
+    if not set(held) & set(rights.STAFF_GROUPS):
+        raise Refusal("refusal_caller_no_standing", user=wiki_user,
+                      wiki=wiki_key, current=_current(held),
+                      groups=_groups(rights.STAFF_GROUPS))
+    missing = rights.missing_from(granted,
+                                  registry.caller_rights(mechanics, params))
+    if not missing:
         return
-    raise Refusal("refusal_caller_no_standing", user=wiki_user, wiki=wiki_key,
-                  current=_current(held),
-                  groups=_groups(rights.STAFF_GROUPS))
+    groups = rights.needed_groups(missing)
+    if groups:
+        raise Refusal("refusal_caller_missing_rights", user=wiki_user,
+                      wiki=wiki_key, current=_current(held),
+                      groups=_groups(groups))
+    raise Refusal("refusal_caller_missing_basic_rights", user=wiki_user,
+                  wiki=wiki_key)
 
-def check_all(site, wiki_key, mechanics, requester):
-    """Every check, in the order that costs the least. -> the bot's statuses."""
+def check_all(site, wiki_key, mechanics, requester, params=None):
+    """Every check, in the order that costs the least. -> the bot's statuses.
+
+    `params` are the task's answers to the dialog: a chosen option may use a
+    right of its own, and the caller must hold it too. Called when a task is
+    planned (tasks/runner.py: _plan), which is also what every scheduled
+    occurrence goes through before it starts — so standing and rights are
+    read from the wiki at the moment of the run, not when it was set up. The
+    caller's half is asked once more before the first page
+    (`recheck_caller`), because a planned task may wait for /task go a long
+    time.
+    """
     if requester and requester.get("role") == SPONSOR:
         import db
         import sponsors
@@ -179,6 +229,93 @@ def check_all(site, wiki_key, mechanics, requester):
             raise Refusal("sponsor_wiki_required", wiki=wiki_key)
         requester["wiki_user"] = db.wiki_claim(wiki_key)["wiki_user"]
     held = check_bot_standing(site, wiki_key)
-    check_caller_standing(site, wiki_key, requester)
+    check_caller_standing(site, wiki_key, requester, mechanics, params)
     check_rights(site, wiki_key, mechanics)
     return held
+
+def recheck_caller(site, wiki_key, row, mechanics, params=None):
+    """The caller's standing and rights once more, as the run begins.
+    -> None, or raises Refusal.
+
+    The plan read them, but a planned task waits for /task go as long as the
+    person likes, and they may have lost a status or a right on the wiki in
+    between. So the worker asks the wiki again before the first page of the
+    run (tasks/runner.py: _run_chunk), with the same check the plan used
+    (`check_caller_standing`).
+
+    The requester is rebuilt from the task row and resolved again
+    (`caller`): a context cached by the plan carries the role it had then.
+    A bot administrator is not checked. A sponsor is checked under the
+    Fandom account of their claim on that wiki as it stands now, and a claim
+    that is gone is a refusal of its own.
+
+    Then the person who typed /task go, when that is somebody else
+    (`recheck_starter`): starting a task runs it, so they too must hold what
+    it uses there.
+    """
+    import db
+
+    requester = {"platform": row["requested_by_platform"],
+                 "id": row["requested_by_id"],
+                 "name": row["requested_by_name"],
+                 "wiki_user": row["requested_by_wiki_user"],
+                 "role": None}
+    if requester["id"] is None:
+        return
+    resolved = caller(requester["platform"], requester["id"], requester["name"])
+    if resolved:
+        requester.update(resolved)
+    if requester["role"] == BOT_ADMIN:
+        return
+    if requester["role"] == SPONSOR:
+        claim = db.wiki_claim(wiki_key)
+        if claim is None:
+            raise Refusal("sponsor_wiki_required", wiki=wiki_key)
+        requester["wiki_user"] = claim["wiki_user"]
+    check_caller_standing(site, wiki_key, requester, mechanics, params)
+    recheck_starter(site, wiki_key, row, mechanics, params)
+
+def same_person(one, other):
+    """Whether two person mappings name the same account on the same
+    messenger."""
+    return bool(one and other and str(one.get("platform")) == str(other.get("platform"))
+                and str(one.get("id")) == str(other.get("id")))
+
+def recheck_starter(site, wiki_key, row, mechanics, params=None):
+    """The standing and rights of whoever typed /task go for somebody else's
+    task.
+    -> None, or raises Refusal.
+
+    Only an appointed wiki administrator may start another person's task
+    (the commands let a sponsor start only their own), and the task runs on
+    that start, so the starter is held to what the author is: resolved again
+    now (`caller`), checked under the Fandom account of their appointment as
+    it stands now (`check_caller_standing`). Nobody is checked for a task
+    nobody started by hand, for the author's own /task go, or for a bot
+    administrator. A starter who is no longer an appointed administrator is
+    refused outright. The refusal names the starter, so the author can tell
+    it is not about them.
+    """
+    import db
+
+    starter = db.task_starter(row)
+    if starter is None:
+        return
+    author = {"platform": row["requested_by_platform"], "id": row["requested_by_id"]}
+    if same_person(starter, author):
+        return
+    resolved = caller(starter["platform"], starter["id"], starter.get("name"))
+    if resolved is not None and resolved["role"] == BOT_ADMIN:
+        return
+    shown = dict(starter, **(resolved or {}))
+
+    def who(lang):
+        """The starter as the service log names them, in one language."""
+        return describe(shown, lang)
+
+    if resolved is None or resolved["role"] != WIKI_ADMIN:
+        raise Refusal("refusal_starter_not_appointed", who=who)
+    try:
+        check_caller_standing(site, wiki_key, resolved, mechanics, params)
+    except Refusal as refusal:
+        raise Refusal("refusal_starter", who=who, reason=refusal.text)

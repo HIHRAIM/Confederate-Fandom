@@ -59,7 +59,7 @@ def find(token):
     """One mechanic by its number or by its code. -> the Mechanic or None.
 
     Both are accepted everywhere on purpose: a person may answer the list with
-    «4», or skip the list entirely with `/run replace`.
+    «4», or skip the list entirely with `/task run replace`.
     """
     key = str(token or "").strip().lower().rstrip(".")
     if not key:
@@ -91,6 +91,18 @@ def rights_for(mechanics):
     needed = []
     for mechanic in mechanics:
         for right in mechanic.rights:
+            if right not in needed:
+                needed.append(right)
+    return needed
+
+def caller_rights(mechanics, params=None):
+    """Every right a run of these mechanics with these settings uses, in a
+    stable order: what `rights_for` gives, and what the chosen options add
+    (Mechanic.rights_used). The person who asked must hold all of them on the
+    wiki (tasks/access.py: check_caller_standing)."""
+    needed = []
+    for mechanic in mechanics:
+        for right in mechanic.rights_used(params):
             if right not in needed:
                 needed.append(right)
     return needed

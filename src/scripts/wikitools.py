@@ -124,12 +124,18 @@ being written in Russian."""
 
 _FOREIGN_WORD_RE = re.compile(rf"[^\W\d_]*[{FOREIGN_LETTERS}][^\W\d_]*")
 
+RUSSIAN_LETTERS = "ыэъёЫЭЪЁ"
+"""Letters Russian has and Ukrainian does not. A fragment carrying one is
+Russian inside a Ukrainian article — a quotation, a song — and the Ukrainian
+rules must leave it alone (`pravopys_uk` passes these as `skip_foreign`)."""
+
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?…])\s+|\n+|(?=\|)|(?<=\|)")
 """Sentence boundaries: a full stop, a line break and list markup all end a
 fragment."""
 
-def foreign_spans(text: str) -> list[tuple[int, int]]:
-    """Sentences that are not written in Russian (Ukrainian, Belarusian).
+def foreign_spans(text: str, letters: str = FOREIGN_LETTERS) -> list[tuple[int, int]]:
+    """Sentences that are not written in Russian (Ukrainian, Belarusian), or
+    whichever language `letters` mark: a sentence with one of them is foreign.
 
     This replaces AWB's trick, where the same thing was done with a window
     ``(?<=[^іїєґ]{30})`` around every word. The window is blind: it stopped a
@@ -138,6 +144,8 @@ def foreign_spans(text: str) -> list[tuple[int, int]]:
     sentence, so Russian text is corrected everywhere and a Ukrainian
     quotation inside it is left alone.
     """
+    word = (_FOREIGN_WORD_RE if letters == FOREIGN_LETTERS else
+            re.compile(rf"[^\W\d_]*[{re.escape(letters)}][^\W\d_]*"))
     spans: list[tuple[int, int]] = []
     pos = 0
     for chunk in _SENTENCE_SPLIT_RE.split(text):
@@ -147,7 +155,7 @@ def foreign_spans(text: str) -> list[tuple[int, int]]:
         if start < 0:
             continue
         pos = start + len(chunk)
-        if _FOREIGN_WORD_RE.search(chunk):
+        if word.search(chunk):
             spans.append((start, pos))
     return spans
 
@@ -293,7 +301,11 @@ def protected_spans(text: str, fix_labels: bool = False,
                     skip_italics: bool = False,
                     skip_quotes: bool = False,
                     skip_foreign: bool = False) -> list[tuple[int, int]]:
-    """Every stretch of the text no rule may touch, merged and sorted."""
+    """Every stretch of the text no rule may touch, merged and sorted.
+
+    `skip_foreign` is True for the sentences FOREIGN_LETTERS mark — not
+    Russian — or a string of the letters that mark a foreign sentence.
+    """
     spans: list[tuple[int, int]] = []
     for rx in (COMMENT_RE, OPAQUE_RE, EXT_LINK_RE, BARE_URL_RE, MAGIC_RE,
                TRIPLE_RE, TABLE_LINE_RE, ATTR_RE, HTML_TAG_RE):
@@ -306,9 +318,42 @@ def protected_spans(text: str, fix_labels: bool = False,
     if skip_quotes:
         spans += [(m.start(), m.end()) for m in QUOTED_RE.finditer(text)]
     if skip_foreign:
-        spans += foreign_spans(text)
+        spans += foreign_spans(text, skip_foreign if isinstance(skip_foreign, str)
+                               else FOREIGN_LETTERS)
+    spans += _poem_indent_spans(text)
     spans += _link_spans(text, fix_labels)
     spans += _template_spans(text, template_values)
+    return merge_spans(spans)
+
+_POEM_RE = re.compile(r"<poem\b[^>]*>.*?</poem\s*>", re.S | re.I)
+_LINE_INDENT_RE = re.compile(r"^[ \t]+", re.M)
+
+def _poem_indent_spans(text: str) -> list[tuple[int, int]]:
+    """The indent at the start of each line inside ``<poem>``.
+
+    There a leading space is kept and shown: it is how a verse or a refrain
+    is indented. The cosmetics took it for an accidental code block and
+    removed it — «  А мы всё плывём.» lost its indent in a song text.
+    """
+    spans: list[tuple[int, int]] = []
+    for poem in _POEM_RE.finditer(text):
+        for indent in _LINE_INDENT_RE.finditer(text, poem.start(), poem.end()):
+            spans.append((indent.start(), indent.end()))
+    return spans
+
+def disabled_spans(text: str, keep: tuple = ()) -> list[tuple[int, int]]:
+    """Comments and the opaque tags (``nowiki``, ``pre``, ``code`` …), merged.
+
+    What stands there is shown exactly as written, or not at all: an example
+    of markup, a commented-out line. The mechanics that rewrite links,
+    categories and files (redirect, unlink, category, add_text, image) work
+    around these spans, or they would rewrite the example and leave the page
+    itself as it was. `keep` names opaque tags that are the mechanic's own
+    business — ``gallery`` for the file mechanics.
+    """
+    spans = [(m.start(), m.end()) for m in COMMENT_RE.finditer(text)]
+    spans += [(m.start(), m.end()) for m in OPAQUE_RE.finditer(text)
+              if m.group(1).lower() not in keep]
     return merge_spans(spans)
 
 def merge_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -420,16 +465,55 @@ reference."""
 TRAILING_WS_RE = re.compile(r"[ \t]+$", re.M)
 BLANK_LINES_RE = re.compile(r"\n[ \t]*(?:\n[ \t]*)+\n")
 
-SPACE_BEFORE_PUNCT_RE = re.compile(r"(?<=\S)[ \t]+([,.;!?])(?!\d)")
+SPACE_BEFORE_PUNCT_RE = re.compile(
+    r"(?<=\S)[ \t]+(?!!!)([,.;!?])(?!\d)(?=([^\W\d_])?)")
 """A space before a punctuation mark. ``[ \\t]`` and not ``\\s``: with ``\\s``
 the pattern would swallow the line break and glue two lines together. The
 negative lookahead for a digit is required — a full stop followed straight by
 a digit is not the end of a sentence but a decimal fraction or a calibre. A
 real case on gfl:ru: «A .223 competition cartridge» became «A.223». The same
-goes for «.30-64 Rounds» and «.300BLK»."""
+goes for «.30-64 Rounds» and «.300BLK».
 
-DASH_RE = re.compile(r"(?<=\S)[ \t]+-[ \t]+(?=\S)")
-"""« - » -> « — », with spaces required on both sides and a single hyphen."""
+A letter straight after the mark means the space stands on the wrong side
+of it, and taking it away glues two words: «якорем ,а на шее» became
+«якорем,а на шее». Such a space is moved after a comma, a semicolon, «!» or
+«?» (`_space_before_punct`); before a full stop it is left where it is,
+because « .png» or « .NET» is a name, not the end of a sentence.
+
+«!!» is not punctuation but the cell separator of a table header row:
+``! № !! Сцена !! Персонажи`` became ``! №!! Сцена!! Персонажи``, an edit
+of the markup that changes nothing a reader sees."""
+
+def _space_before_punct(m: re.Match) -> str:
+    """The replacement of SPACE_BEFORE_PUNCT_RE: drop the space, or move it
+    after the mark when a word follows straight on."""
+    if not m.group(2):
+        return m.group(1)
+    if m.group(1) == ".":
+        return m.group(0)
+    return m.group(1) + " "
+
+DASH_RE = re.compile(r"(\S+)[ \t]+-[ \t]+(?=(\S+))")
+"""« - » -> « — », with spaces required on both sides and a single hyphen.
+
+Not between two numbers, Arabic or Roman: «1990 - 2000», «00:00 - 03:12»
+and «XIX - XX вв.» are ranges, and a range takes a dash without spaces, so
+« — » there is no better than the hyphen it replaces (`_dash`)."""
+
+_ROMAN_RE = re.compile(r"[IVXLCDM]+")
+
+def _numeric(word: str, end: bool) -> bool:
+    """Whether a word next to the hyphen is a number: digits at the side
+    that faces the hyphen (`end` — the word before it), or a Roman numeral."""
+    if re.search(r"\d$" if end else r"^\d", word):
+        return True
+    return bool(_ROMAN_RE.fullmatch(re.sub(r"^\W+|\W+$", "", word)))
+
+def _dash(m: re.Match) -> str:
+    """The replacement of DASH_RE: a dash, unless both sides are numbers."""
+    if _numeric(m.group(1), True) and _numeric(m.group(2), False):
+        return m.group(0)
+    return m.group(1) + " — "
 
 MULTI_SPACE_RE = re.compile(r"(?<=\S) {2,}(?=\S)")
 """Two or more spaces in a row -> one, *inside* a line only: the indent at the
@@ -448,6 +532,9 @@ def strip_leading_spaces(text: str) -> tuple[str, int]:
     preformatted block. So the indent is removed from *single* lines only: two
     or more indented lines in a row are most likely a deliberate block of code
     or ASCII art, and are left alone.
+
+    The indent of a line inside ``<poem>`` never reaches this function: it
+    is protected (`_poem_indent_spans`), so the line starts with a marker.
     """
     lines = text.split("\n")
     indented = [bool(re.match(r"[ \t]+\S", ln)) for ln in lines]
@@ -498,8 +585,9 @@ def apply_cosmetic(text: str) -> tuple[str, list[tuple[str, str, str]]]:
         changes.append((f"косметика: отступы в начале строки ×{n_ind}", "", ""))
         text = text2
     _run("пустые строки", BLANK_LINES_RE, "\n\n")
-    _run("пробел перед знаком препинания", SPACE_BEFORE_PUNCT_RE, r"\1")
-    _run("дефис -> тире", DASH_RE, " — ")
+    _run("пробел перед знаком препинания", SPACE_BEFORE_PUNCT_RE,
+         _space_before_punct)
+    _run("дефис -> тире", DASH_RE, _dash)
     _run("двойные пробелы", MULTI_SPACE_RE, " ")
 
     tail = "\n" if text.endswith("\n") else ""
@@ -512,6 +600,18 @@ def apply_cosmetic(text: str) -> tuple[str, list[tuple[str, str, str]]]:
 def is_cosmetic(change_name: str) -> bool:
     """A cosmetic change, or a language one (spelling, a typo)?"""
     return change_name.startswith("косметика")
+
+def worth_an_edit(changes, along: tuple = ()) -> bool:
+    """Whether a spelling pass changed something an edit is made for.
+
+    Cosmetics asked for as a flag of a spelling mechanic, and the rules named
+    in `along`, ride along with a real correction and never make an edit on
+    their own: a page whose only change is a trailing space or ``&nbsp;``
+    turned into the character it stands for is left as it is. The cosmetic
+    mechanic itself is not asked this — tidying is what it was chosen for.
+    """
+    return any(not is_cosmetic(name) and name not in along
+               for name, _was, _now in changes)
 
 def join_ru(items: list[str], conj: str = "и") -> str:
     """«а» / «а и б» / «а, б и в» — a list with a conjunction before the last."""

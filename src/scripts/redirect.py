@@ -16,7 +16,9 @@ Three things it can do, and they are three different jobs:
 * **ссылки** — links in an ordinary article that point at a redirect. Nothing
   is broken, but the link costs a hop; this rewrites them to the target while
   keeping what the reader sees, so ``[[Псевдоним]]`` becomes
-  ``[[Настоящее имя|Псевдоним]]`` and not ``[[Настоящее имя]]``.
+  ``[[Настоящее имя|Псевдоним]]`` and not ``[[Настоящее имя]]``. A link
+  inside a comment, ``nowiki`` or ``pre`` is an example, not a link, and is
+  left as written (`wt.disabled_spans`).
 * **битые** — a redirect whose target does not exist. Nothing is edited: what
   to do with one is a decision for a person, so they are collected into the
   task's report and left alone.
@@ -38,6 +40,8 @@ import sys
 from tasks import mechanic as mech
 from tasks.params import CHOICE, Param
 
+from scripts import wikitools as wt
+
 DOUBLE = "double"
 LINKS = "links"
 BROKEN = "broken"
@@ -58,13 +62,22 @@ def _redirect_link(ctx, title):
     ``[[Категория:…]]`` is read as putting the page into that category, and
     ``[[Файл:…]]`` as showing the picture.
     """
+    return "[[{}{}]]".format(_colon(ctx, title), title)
+
+def _colon(ctx, title):
+    """":" before a title in the file or category namespace, "" otherwise.
+
+    The same colon a link in an article needs: rewriting ``[[Персонажи]]``,
+    a redirect to a category, as ``[[Категория:Персонажи|Персонажи]]`` put
+    the article into that category and took the visible link away.
+    """
     import pywikibot
 
     try:
         namespace = pywikibot.Page(ctx.site, title).namespace()
     except Exception:
         namespace = 0
-    return "[[{}{}]]".format(":" if namespace in (6, 14) else "", title)
+    return ":" if namespace in (6, 14) else ""
 
 def prepare(ctx):
     """A cache of what each title resolves to, shared by every page of the run.
@@ -177,9 +190,10 @@ def apply(ctx, page, text):
         shown = label if label is not None else target
         if section:
             final = final.split("#", 1)[0]
-        return "[[{}{}|{}]]".format(final, section, shown)
+        return "[[{}{}{}|{}]]".format(_colon(ctx, final), final, section, shown)
 
-    new = _LINK_RE.sub(_fix, text)
+    masked, saved = wt.mask(text, wt.disabled_spans(text))
+    new = wt.unmask(_LINK_RE.sub(_fix, masked), saved)
     if not count[0] or new == text:
         return text, []
     return new, ["ссылка на перенаправление ×{}".format(count[0])]

@@ -76,90 +76,90 @@
     "text": "убрать"
   },
   "cmd_backfill": {
-    "status": "verified",
-    "text": "/backfill — дочитать канал из веб-превью; со словом «all» — обновить и то, что бот слышал сам"
+    "status": "unverified",
+    "text": "/news_backfill — дочитать канал из веб-превью; со словом «all» — обновить и то, что бот слышал сам"
   },
   "cmd_backup_dc": {
-    "status": "verified",
-    "text": "/backup — зашифрованная копия базы; ответ увидите только вы"
+    "status": "unverified",
+    "text": "/bot backup — зашифрованная копия базы; ответ увидите только вы"
   },
   "cmd_backup_tg": {
-    "status": "verified",
-    "text": "/backup — зашифрованная копия базы; только в личном чате"
+    "status": "unverified",
+    "text": "/bot_backup — зашифрованная копия базы; только в личном чате"
   },
   "cmd_go_dc": {
-    "status": "verified",
-    "text": "/go task_id: <номер> — запустить подготовленную задачу; с dry: true — сначала предпросмотр, без правок"
+    "status": "unverified",
+    "text": "/task go task_id: <номер> — запустить подготовленную задачу; с dry: true — сначала предпросмотр, без правок"
   },
   "cmd_go_tg": {
-    "status": "verified",
-    "text": "/go <номер> — запустить подготовленную задачу; /go <номер> dry — сначала предпросмотр, без правок"
+    "status": "unverified",
+    "text": "/task_go <номер> — запустить подготовленную задачу; /task_go <номер> dry — сначала предпросмотр, без правок"
   },
   "cmd_jobs": {
-    "status": "verified",
-    "text": "/jobs — что идёт сейчас и чем кончились последние задачи"
+    "status": "unverified",
+    "text": "/task queue — что идёт сейчас и чем кончились последние задачи"
   },
   "cmd_lang_dc": {
-    "status": "verified",
-    "text": "/lang code: <язык> — язык, на котором бот отвечает лично вам; без него — какой сейчас"
+    "status": "unverified",
+    "text": "/account lang code: <язык> — язык, на котором бот отвечает лично вам; без него — какой сейчас"
   },
   "cmd_lang_tg": {
-    "status": "verified",
-    "text": "/lang <код> — язык, на котором бот отвечает лично вам: en, es, pl, pt, ru, uk; /lang без кода — какой сейчас"
+    "status": "unverified",
+    "text": "/account_lang <код> — язык, на котором бот отвечает лично вам: en, es, pl, pt, ru, uk; /account_lang без кода — какой сейчас"
   },
   "cmd_remwikiadmin_dc": {
-    "status": "verified",
-    "text": "/remwikiadmin user: <кто> — снять назначение"
+    "status": "unverified",
+    "text": "/wikiadmin remove user: <кто> — снять назначение"
   },
   "cmd_remwikiadmin_tg": {
-    "status": "verified",
-    "text": "/remwikiadmin <@ник или ID> — снять назначение"
+    "status": "unverified",
+    "text": "/wikiadmin_remove <@ник или ID> — снять назначение"
   },
   "cmd_run_dc": {
-    "status": "verified",
-    "text": "/run what: [номера или коды] — задать работу; бот спросит вики, откуда брать страницы и что делать"
+    "status": "unverified",
+    "text": "/task run what: [номера или коды] — задать работу; бот спросит вики, откуда брать страницы и что делать"
   },
   "cmd_run_tg": {
-    "status": "verified",
-    "text": "/run [номера или коды] — задать работу; бот спросит вики, откуда брать страницы и что делать"
+    "status": "unverified",
+    "text": "/task_run [номера или коды] — задать работу; бот спросит вики, откуда брать страницы и что делать"
   },
   "cmd_schedule_dc": {
-    "status": "verified",
-    "text": "/schedule — регулярные запуски; action: on|off|del и schedule_id: <номер> — изменить"
+    "status": "unverified",
+    "text": "/schedule list — регулярные запуски; /schedule on|off|remove schedule_id: <номер> — изменить"
   },
   "cmd_schedule_tg": {
-    "status": "verified",
-    "text": "/schedule — регулярные запуски; /schedule on|off|del <номер> — изменить"
+    "status": "unverified",
+    "text": "/schedule_list — регулярные запуски; /schedule_on, /schedule_off, /schedule_remove <номер> — изменить"
   },
   "cmd_status": {
-    "status": "verified",
-    "text": "/status — состояние новостей и очереди задач"
+    "status": "unverified",
+    "text": "/bot status — состояние новостей и очереди задач"
   },
   "cmd_stop_dc": {
-    "status": "verified",
-    "text": "/stop task_id: <номер> — остановить задачу"
+    "status": "unverified",
+    "text": "/task stop task_id: <номер> — остановить задачу"
   },
   "cmd_stop_tg": {
-    "status": "verified",
-    "text": "/stop <номер> — остановить задачу"
+    "status": "unverified",
+    "text": "/task_stop <номер> — остановить задачу"
   },
   "cmd_tasks": {
-    "status": "verified",
-    "text": "/tasks — список задач, которые можно поручить боту, с номерами"
+    "status": "unverified",
+    "text": "/task list — список задач, которые можно поручить боту, с номерами"
   },
   "cmd_update": {
-    "status": "verified",
-    "text": "/update — обновить новости сейчас; со словом «force» — и картинки"
+    "status": "unverified",
+    "text": "/news_update — обновить новости сейчас; со словом «force» — и картинки"
   },
   "cmd_wikiadmin_dc": {
-    "status": "verified",
-    "text": "/wikiadmin — кто назначен администратором вики; user: <кто> wiki_user: <ник на Fandom> — назначить"
+    "status": "unverified",
+    "text": "/wikiadmin list — кто назначен администратором вики; /wikiadmin add user: <кто> wiki_user: <ник на Fandom> — назначить"
   },
   "cmd_wikiadmin_tg": {
-    "status": "verified",
-    "text": "/wikiadmin — кто назначен администратором вики; /wikiadmin <@ник или ID> <ник на Fandom> — назначить"
+    "status": "unverified",
+    "text": "/wikiadmin_list — кто назначен администратором вики; /wikiadmin_add <@ник или ID> <ник на Fandom> — назначить"
   },
-  "cmd_claimwikiadmin_tg": {"status": "verified", "text": "/claimwikiadmin — проверить приглашение в Telegram или узнать свой числовой ID"},
+  "cmd_claimwikiadmin_tg": {"status": "unverified", "text": "/wikiadmin_claim — проверить приглашение в Telegram или узнать свой числовой ID"},
   "command_failed": {
     "status": "verified",
     "text": "Команда не отработала — подробности в журнале бота."
@@ -389,8 +389,8 @@
     "text": "Не указан языковой раздел вики {family}."
   },
   "error_wiki_no_section": {
-    "status": "verified",
-    "text": "В вики {family} нет раздела «{lang}»; есть: {langs}."
+    "status": "unverified",
+    "text": "В вики {family} нет раздела «{code}»; есть: {langs}."
   },
   "error_wiki_not_mediawiki": {
     "status": "verified",
@@ -492,17 +492,13 @@
     "status": "verified",
     "text": "типографика: многоточия, дубли знаков"
   },
-  "flag_quotes": {
-    "status": "verified",
-    "text": "прямые кавычки на «ёлочки» (рискованно при нечётном числе кавычек)"
-  },
   "flag_regex": {
     "status": "verified",
     "text": "регулярное выражение (в замене работают \\1, \\2)"
   },
   "flag_rollback": {
-    "status": "verified",
-    "text": "откатом (быстрее, нужно право откатчика)"
+    "status": "unverified",
+    "text": "откатом (быстрее; если у бота нет права отката, он отменяет обычными правками)"
   },
   "flag_skip_refs": {
     "status": "verified",
@@ -521,8 +517,8 @@
     "text": "выделить полужирным вместо ссылки"
   },
   "go_usage": {
-    "status": "verified",
-    "text": "Как это работает: /go <номер задачи> — запустить, /go <номер> dry — предпросмотр без правок."
+    "status": "unverified",
+    "text": "Как это работает: /task_go <номер задачи> — запустить, /task_go <номер> dry — предпросмотр без правок."
   },
   "grant_createeditmovepage": {
     "status": "verified",
@@ -573,8 +569,8 @@
     "text": "Доступ"
   },
   "help_footer": {
-    "status": "verified",
-    "text": "Команды доступны администраторам бота; работы по вики — ещё и администраторам вики, если у них есть права на той вики."
+    "status": "unverified",
+    "text": "Команды доступа — для администраторов бота. Работы по вики — для них, для администраторов вики там, где у тех есть права, и для спонсоров на подключённых ими вики; двум последним — только то, что они могут сделать там сами."
   },
   "help_intro": {
     "status": "verified",
@@ -773,8 +769,8 @@
     "text": "Отмена правок"
   },
   "mech_revertbot_desc": {
-    "status": "verified",
-    "text": "отменить последние подряд идущие правки одного участника"
+    "status": "unverified",
+    "text": "отменить последние подряд идущие правки одного участника; у того, кто запускает, должно быть право отката на этой вики"
   },
   "mech_templatecount": {
     "status": "verified",
@@ -829,8 +825,8 @@
     "text": "Модуль новостей в этой установке бота не настроен."
   },
   "not_admin": {
-    "status": "verified",
-    "text": "Команда только для администраторов бота."
+    "status": "unverified",
+    "text": "Эта команда — для администраторов бота. Работы по вики доступны ещё администраторам вики, а спонсорам — в подключённых ими сообществах."
   },
   "note_delinker_count": {
     "status": "verified",
@@ -1220,6 +1216,14 @@
     "status": "verified",
     "text": "На вики {wiki} у бота нет ни статуса бота, ни модератора контента, ни администратора{current}. Без одного из них он за работу не берётся: сотня правок от аккаунта без статуса — это то, за что банят."
   },
+  "refusal_caller_missing_basic_rights": {
+    "status": "unverified",
+    "text": "У участника {user} нет на вики {wiki} прав обычного участника, которые для этого нужны, поэтому бот не сделает этого по его просьбе."
+  },
+  "refusal_caller_missing_rights": {
+    "status": "unverified",
+    "text": "Участник {user} сам не может сделать это на вики {wiki}{current}, поэтому бот не сделает этого по его просьбе. Нужен статус: {groups}."
+  },
   "refusal_caller_no_standing": {
     "status": "verified",
     "text": "У участника {user} нет особых прав на вики {wiki}{current}. Запускать работы бота на этой вики может только тот, у кого там есть один из статусов: {groups}."
@@ -1235,6 +1239,14 @@
   "refusal_rights_unreadable": {
     "status": "verified",
     "text": "Не удалось проверить ваши права на вики {wiki}: {error}"
+  },
+  "refusal_starter": {
+    "status": "unverified",
+    "text": "Задачу запустил участник {who}, которому её там выполнять нельзя: {reason}"
+  },
+  "refusal_starter_not_appointed": {
+    "status": "unverified",
+    "text": "Задачу запустил участник {who}, который больше не назначен администратором вики в боте; чужую задачу может запустить только назначенный администратор."
   },
   "report_diff_done": {
     "status": "verified",
@@ -1289,8 +1301,8 @@
     "text": "{name} ({id}, на вики — {wiki_user})"
   },
   "run_unknown": {
-    "status": "verified",
-    "text": "Не знаю такой механики: {what}. Полный список — /tasks."
+    "status": "unverified",
+    "text": "Не знаю такой механики: {what}. Полный список — /task list."
   },
   "schedule_already_decided": {
     "status": "verified",
@@ -1393,12 +1405,12 @@
     "text": "Расписания {id} нет."
   },
   "schedule_usage_discord": {
-    "status": "verified",
-    "text": "Как это работает: /schedule — список; /schedule action: on|off|del schedule_id: <номер> — изменить."
+    "status": "unverified",
+    "text": "Как это работает: /schedule list — список; /schedule on|off|remove schedule_id: <номер> — изменить."
   },
   "schedule_usage_telegram": {
-    "status": "verified",
-    "text": "Как это работает: /schedule — список, /schedule on|off|del <номер>."
+    "status": "unverified",
+    "text": "Как это работает: /schedule_list — список, /schedule_on, /schedule_off, /schedule_remove <номер>."
   },
   "schedule_weekly": {
     "status": "verified",
@@ -1433,8 +1445,8 @@
     "text": "Проход по новостям не удался: {error}"
   },
   "service_species_done": {
-    "status": "verified",
-    "text": "Названия покемонов: просмотрено {checked} страниц, исправлено {edited}, замен {replaced}, ошибок {failed}. Формы для ручной правки: {unknown}"
+    "status": "unverified",
+    "text": "Названия покемонов: просмотрено страниц — {checked}, исправлено — {edited}, замен — {replaced}, ошибок — {failed}. Формы для ручной правки: {unknown}"
   },
   "service_species_failed": {
     "status": "verified",
@@ -1500,10 +1512,6 @@
     "status": "verified",
     "text": "регулярные запуски"
   },
-  "slash_schedule_action": {
-    "status": "verified",
-    "text": "list, on, off или del"
-  },
   "slash_schedule_id": {
     "status": "verified",
     "text": "номер расписания"
@@ -1521,8 +1529,8 @@
     "text": "номер задачи"
   },
   "slash_tasks": {
-    "status": "verified",
-    "text": "выбрать задачу для бота"
+    "status": "unverified",
+    "text": "список задач, которые можно поручить боту, с номерами"
   },
   "slash_wikiadmin": {
     "status": "verified",
@@ -1569,8 +1577,8 @@
     "text": "Задача {id} остановлена. Что уже записано на вики, остаётся записанным."
   },
   "stop_usage": {
-    "status": "verified",
-    "text": "Как это работает: /stop <номер задачи>."
+    "status": "unverified",
+    "text": "Как это работает: /task_stop <номер задачи>."
   },
   "task_by_schedule": {
     "status": "verified",
@@ -1601,12 +1609,12 @@
     "text": "✖ Задача {id} — {wiki} сорвалась: {error}"
   },
   "task_go_discord": {
-    "status": "verified",
-    "text": "Запустить: /go task_id: {id}\nСначала посмотреть, что получится, ничего не записывая: /go task_id: {id} dry: true"
+    "status": "unverified",
+    "text": "Запустить: /task go task_id: {id}\nСначала посмотреть, что получится, ничего не записывая: /task go task_id: {id} dry: true"
   },
   "task_go_telegram": {
-    "status": "verified",
-    "text": "Запустить: /go {id}\nСначала посмотреть, что получится, ничего не записывая: /go {id} dry"
+    "status": "unverified",
+    "text": "Запустить: /task_go {id}\nСначала посмотреть, что получится, ничего не записывая: /task_go {id} dry"
   },
   "task_missing_basic_rights": {
     "status": "verified",
@@ -1639,6 +1647,10 @@
   "task_refused": {
     "status": "verified",
     "text": "✖ Задача {id} — {wiki}: {reason}"
+  },
+  "task_refused_at_start": {
+    "status": "unverified",
+    "text": "✖ Задача {id} — {wiki} не началась: при запуске права проверены ещё раз, ничего не записано. {reason}"
   },
   "task_sample_more": {
     "status": "verified",
@@ -1697,8 +1709,8 @@
     "text": "В канале ещё нет ни одного поста с текстом, публиковать нечего."
   },
   "update_partial": {
-    "status": "verified",
-    "text": "Удалось собрать только {have} новостей из {count} — в канале не хватает постов с текстом. Остальные места оставлены как были."
+    "status": "unverified",
+    "text": "Удалось собрать новостей: {have} из {count} — в канале не хватает постов с текстом. Остальные места оставлены как были."
   },
   "update_started": {
     "status": "verified",
@@ -1739,7 +1751,7 @@
   "wikiadmin_claim_confirmed": {"status": "verified", "text": "Ваш Telegram ID {user_id} подтверждён как администратор вики. Аккаунт на Fandom: {wiki_user}."},
   "wikiadmin_claim_missing": {"status": "verified", "text": "Приглашения для вашего текущего ника Telegram @{username} нет. Попросите администратора бота пригласить именно этот ник или назначить вас по числовому ID {user_id}."},
   "wikiadmin_claim_no_username": {"status": "verified", "text": "У вашего аккаунта Telegram нет @ника, поэтому приглашение по нику принять нельзя. Попросите администратора бота назначить вас по числовому ID {user_id}."},
-  "wikiadmin_claim_private": {"status": "verified", "text": "Отправьте /claimwikiadmin в личном чате с этим ботом."},
+  "wikiadmin_claim_private": {"status": "unverified", "text": "Отправьте /wikiadmin_claim в личном чате с этим ботом."},
   "wikiadmin_empty": {
     "status": "verified",
     "text": "Администраторов вики пока нет."
@@ -1757,8 +1769,8 @@
     "text": "Приглашение для @{username} отозвано."
   },
   "wikiadmin_invited": {
-    "status": "verified",
-    "text": "Приглашение для @{username} сохранено, аккаунт на Fandom — {wiki_user}. Попросите этого человека отправить /claimwikiadmin в личный чат с этим ботом до {until}. Ответ подтвердит назначение или покажет точный ник Telegram и числовой ID для назначения по ID."
+    "status": "unverified",
+    "text": "Приглашение для @{username} сохранено, аккаунт на Fandom — {wiki_user}. Попросите этого человека отправить /wikiadmin_claim в личный чат с этим ботом до {until}. Ответ подтвердит назначение или покажет точный ник Telegram и числовой ID для назначения по ID."
   },
   "wikiadmin_line": {
     "status": "verified",
@@ -1772,20 +1784,20 @@
     "status": "verified",
     "text": "Нужен ещё ник этого человека на Fandom — именно его бот проверяет на вики."
   },
-  "slash_sponsor": {"status": "unverified", "text": "Показать подписку и лимиты работы на Fandom"},
-  "slash_sponsor_wiki": {"status": "unverified", "text": "Закрепить вики, где вы входите в команду"},
-  "slash_sponsor_unwiki": {"status": "unverified", "text": "Освободить закреплённую вики"},
-  "sponsor_status": {"status": "unverified", "text": "Уровень {tier}. Подписка: {url}"},
-  "sponsor_not_active": {"status": "unverified", "text": "Активная роль Patreon не найдена. Оформите подписку на {url} и привяжите Discord."},
+  "slash_sponsor": {"status": "unverified", "text": "ваш уровень, слоты и лимиты на сегодня"},
+  "slash_sponsor_wiki": {"status": "unverified", "text": "подключить к подписке вики, где вы откатчик, модератор или администратор"},
+  "slash_sponsor_unwiki": {"status": "unverified", "text": "отключить вики от подписки"},
+  "sponsor_status": {"status": "unverified", "text": "Уровень: {tier}. Страница подписки: {url}"},
+  "sponsor_not_active": {"status": "unverified", "text": "Активная роль Patreon не найдена. Оформите подписку на {url} и привяжите Patreon к Discord."},
   "sponsor_wiki_invalid": {"status": "unverified", "text": "Не удалось проверить вики или аккаунт Fandom."},
-  "sponsor_wiki_staff": {"status": "unverified", "text": "Этот аккаунт Fandom должен иметь права команды на данной вики."},
-  "sponsor_wiki_taken": {"status": "unverified", "text": "Эту вики уже закрепил другой спонсор."},
+  "sponsor_wiki_staff": {"status": "unverified", "text": "У этого аккаунта Fandom нет статуса на этой вики. Он должен быть там откатчиком, модератором, администратором, бюрократом или ботом."},
+  "sponsor_wiki_taken": {"status": "unverified", "text": "Эту вики уже подключил другой спонсор."},
   "sponsor_wiki_limit": {"status": "unverified", "text": "Достигнут лимит вики для вашей подписки."},
-  "sponsor_wiki_claimed": {"status": "unverified", "text": "Вики {wiki} закреплена. Доступны задачи со списком страниц."},
-  "sponsor_wiki_not_owned": {"status": "unverified", "text": "Эта вики не закреплена за вашим аккаунтом."},
-  "sponsor_wiki_released": {"status": "unverified", "text": "Вики освобождена. Записи о прежних задачах сохранены."},
-  "sponsor_wiki_required": {"status": "unverified", "text": "По подписке можно запускать задачи только на закреплённой вами вики: {wiki}."},
-  "sponsor_standalone_disabled": {"status": "unverified", "text": "Самостоятельные механики недоступны по подписке: их объём нельзя учесть по страницам."},
+  "sponsor_wiki_claimed": {"status": "unverified", "text": "Вики {wiki} подключена к вашей подписке. На ней можно запускать механики, которые работают по списку страниц."},
+  "sponsor_wiki_not_owned": {"status": "unverified", "text": "Эта вики не подключена к вашей подписке."},
+  "sponsor_wiki_released": {"status": "unverified", "text": "Вики отключена от подписки. Записи о прежних задачах сохранены."},
+  "sponsor_wiki_required": {"status": "unverified", "text": "Вики {wiki} не подключена к вашей подписке. Спонсор может запускать задачи только на подключённых вики."},
+  "sponsor_standalone_disabled": {"status": "unverified", "text": "Счётчик шаблонов и дерево категорий по подписке недоступны: у них нет списка страниц, и бот не может заранее оценить их длительность."},
   "sponsor_task_limit": {"status": "unverified", "text": "Дневной лимит задач исчерпан. Повторите после полуночи UTC."},
   "sponsor_page_limit": {"status": "unverified", "text": "Задача превышает доступный дневной лимит страниц. Уменьшите список или дождитесь следующих суток UTC."},
   "wikiadmin_not_found": {
@@ -1801,57 +1813,57 @@
     "text": "У {name} ({user_id}) обновлён ник на Fandom — {wiki_user}."
   },
   "wikiadmin_welcome": {
-    "status": "verified",
-    "text": "Вас назначили администратором вики в этом боте, ник на Fandom — {wiki_user}. Права на каждой вики бот проверит перед запуском. Что бот умеет — /tasks, запустить задачу — /run."
+    "status": "unverified",
+    "text": "Вас назначили администратором вики в этом боте, ник на Fandom — {wiki_user}. Права на каждой вики бот проверит перед запуском. Что бот умеет — /task_list, запустить задачу — /task_run."
   },
   "sponsor_grace_active": {"status": "unverified", "text": "Оплата закончилась; все спонсорские функции работают ещё {days} дн."},
-  "sponsor_link_code": {"status": "unverified", "text": "В личном чате Telegram отправьте /sponsor_link {code} в течение 10 минут. Не показывайте код другим."},
-  "sponsor_link_usage": {"status": "unverified", "text": "В личном чате отправьте /sponsor_link КОД. Код получите командой /sponsor-link в Discord."},
+  "sponsor_link_code": {"status": "unverified", "text": "Отправьте `/account_link {code}` боту в личном чате Telegram в течение 10 минут. Не показывайте код другим."},
+  "sponsor_link_usage": {"status": "unverified", "text": "В личном чате отправьте /account_link КОД. Код получите командой /account link в Discord."},
   "sponsor_link_private": {"status": "unverified", "text": "Привязывайте аккаунты в личном чате с ботом."},
   "sponsor_linked": {"status": "unverified", "text": "Аккаунты Discord и Telegram связаны."},
   "sponsor_link_invalid": {"status": "unverified", "text": "Код неверный или просрочен. Запросите новый в Discord."},
   "sponsor_unlinked": {"status": "unverified", "text": "Аккаунты отвязаны."},
-  "sponsor_link_missing": {"status": "unverified", "text": "Аккаунты не связаны. Сначала выполните /sponsor-link в Discord."},
+  "sponsor_link_missing": {"status": "unverified", "text": "Аккаунты не связаны. Сначала выполните /account link в Discord."},
   "sponsor_wiki_identity_unavailable": {"status": "unverified", "text": "Не удалось проверить профиль Fandom. Попробуйте позже."},
-  "sponsor_wiki_identity": {"status": "unverified", "text": "Укажите своё имя пользователя Discord в поле Discord профиля Fandom и повторите привязку вики."},
+  "sponsor_wiki_identity": {"status": "unverified", "text": "Укажите своё имя пользователя Discord в поле Discord профиля Fandom и подключите вики ещё раз."},
   "help_sponsors": {"status": "unverified", "text": "Подписка"},
-  "cmd_sponsor": {"status": "unverified", "text": "/sponsor — подписка и общие лимиты"},
-  "cmd_sponsor_wiki": {"status": "unverified", "text": "/sponsor-wiki — закрепить вики, где вы администратор"},
-  "cmd_sponsor_unwiki": {"status": "unverified", "text": "/sponsor-unwiki — освободить вики"},
-  "cmd_sponsor_link_dc": {"status": "unverified", "text": "/sponsor-link — получить код для Telegram"},
-  "cmd_sponsor_link_tg": {"status": "unverified", "text": "/sponsor_link КОД — связать Telegram с Discord"},
-  "cmd_sponsor_unlink_dc": {"status": "unverified", "text": "/sponsor-unlink — отвязать Telegram"},
-  "cmd_sponsor_unlink_tg": {"status": "unverified", "text": "/sponsor_unlink — отвязать этот Telegram-аккаунт"},
-  "slash_sponsor_community": {"status": "unverified", "text": "Закрепить это сообщество за подпиской"},
-  "slash_sponsor_uncommunity": {"status": "unverified", "text": "Освободить закреплённое сообщество"},
+  "cmd_sponsor": {"status": "unverified", "text": "/sponsor info — подписка и общие лимиты"},
+  "cmd_sponsor_wiki": {"status": "unverified", "text": "/sponsor wiki-add wiki: <адрес> wiki_user: <ник на Fandom> — подключить к подписке вики, где у вас есть статус"},
+  "cmd_sponsor_unwiki": {"status": "unverified", "text": "/sponsor wiki-remove wiki: <ключ> — отключить вики от подписки"},
+  "cmd_sponsor_link_dc": {"status": "unverified", "text": "/account link — получить код, чтобы связать Telegram с подпиской"},
+  "cmd_sponsor_link_tg": {"status": "unverified", "text": "/account_link <код> — связать этот аккаунт Telegram с подпиской в Discord"},
+  "cmd_sponsor_unlink_dc": {"status": "unverified", "text": "/account unlink — отвязать Telegram"},
+  "cmd_sponsor_unlink_tg": {"status": "unverified", "text": "/account_unlink — отвязать этот аккаунт Telegram"},
+  "slash_sponsor_community": {"status": "unverified", "text": "подключить этот сервер к подписке"},
+  "slash_sponsor_uncommunity": {"status": "unverified", "text": "отключить этот сервер от подписки"},
   "sponsor_community_here": {"status": "unverified", "text": "Выполните команду на сервере Discord или в группе Telegram."},
-  "sponsor_community_manage": {"status": "unverified", "text": "Для закрепления нужно управлять этим сервером или группой."},
-  "sponsor_community_claimed": {"status": "unverified", "text": "Сообщество закреплено за вашей подпиской."},
-  "sponsor_community_taken": {"status": "unverified", "text": "Сообщество закреплено за другим действующим спонсором или администратором бота."},
+  "sponsor_community_manage": {"status": "unverified", "text": "Подключить сервер Discord может участник с правом «Управлять сервером», группу Telegram — её администратор."},
+  "sponsor_community_claimed": {"status": "unverified", "text": "Сообщество подключено к вашей подписке."},
+  "sponsor_community_taken": {"status": "unverified", "text": "Это сообщество уже подключил другой действующий спонсор или администратор бота."},
   "sponsor_community_limit": {"status": "unverified", "text": "Лимит сообществ вашей подписки исчерпан."},
-  "sponsor_community_released": {"status": "unverified", "text": "Закрепление сообщества снято."},
-  "sponsor_community_not_owned": {"status": "unverified", "text": "Это сообщество не закреплено за вами."},
-  "sponsor_community_required": {"status": "unverified", "text": "Сначала закрепите это сообщество за своей подпиской."},
-  "cmd_sponsor_community_dc": {"status": "unverified", "text": "/sponsor-community — закрепить этот сервер"},
-  "cmd_sponsor_community_tg": {"status": "unverified", "text": "/sponsor_community — закрепить эту группу"},
-  "cmd_sponsor_uncommunity_dc": {"status": "unverified", "text": "/sponsor-uncommunity — освободить этот сервер"},
-  "cmd_sponsor_uncommunity_tg": {"status": "unverified", "text": "/sponsor_uncommunity — освободить эту группу"},
+  "sponsor_community_released": {"status": "unverified", "text": "Сообщество отключено от подписки."},
+  "sponsor_community_not_owned": {"status": "unverified", "text": "Это сообщество не подключено к вашей подписке."},
+  "sponsor_community_required": {"status": "unverified", "text": "Сначала подключите это сообщество к своей подписке."},
+  "cmd_sponsor_community_dc": {"status": "unverified", "text": "/sponsor claim — подключить этот сервер к подписке"},
+  "cmd_sponsor_community_tg": {"status": "unverified", "text": "/sponsor_claim — подключить эту группу к подписке"},
+  "cmd_sponsor_uncommunity_dc": {"status": "unverified", "text": "/sponsor release — отключить этот сервер от подписки"},
+  "cmd_sponsor_uncommunity_tg": {"status": "unverified", "text": "/sponsor_release — отключить эту группу от подписки"},
   "sponsor_tier_community": {"status": "unverified", "text": "Роль сообщества"},
-  "sponsor_community_pending": {"status": "unverified", "text": "Преимущества роли сообщества начнут действовать примерно через {days} дн. после первого обнаружения роли."},
-  "sponsor_community_grace": {"status": "unverified", "text": "Роль сообщества снята; преимущества действуют ещё {days} дн."},
-  "sponsor_retention_warning": {"status": "unverified", "text": "Льготный период работы истёк. Другой действующий спонсор или администратор бота может взять сообщество под управление; иначе через 30 дней после окончания льготного периода бот выйдет и удалит данные сообщества."},
+  "sponsor_community_pending": {"status": "unverified", "text": "Роль сообщества начнёт действовать примерно через {days} дн.: сначала её нужно держать семь дней подряд."},
+  "sponsor_community_grace": {"status": "unverified", "text": "Роль сообщества снята; спонсорские функции работают ещё {days} дн."},
+  "sponsor_retention_warning": {"status": "unverified", "text": "Льготный период закончился. Пока вы не продлите подписку, ваши вики и сообщества может подключить другой действующий спонсор или администратор бота. Через 30 дней после конца льготного периода бот удалит их привязки и задачи и выйдет из сообществ."},
   "sponsor_community_usage": {"status": "unverified", "text": "Сообществ: {communities}/{limit}."},
-  "sponsor_slot_wait": {"status": "unverified", "text": "После освобождения вики или сообщества новое закрепление возможно через {days} дн."},
+  "sponsor_slot_wait": {"status": "unverified", "text": "Вы недавно отключили вики или сообщество. Подключить новое можно через {days} дн."},
   "mech_importfiles": {"status": "unverified", "text": "Импорт файлов с другой вики"},
-  "mech_importfiles_desc": {"status": "unverified", "text": "Перенести актуальные файлы из публичной MediaWiki по HTTPS; выбрать описания и перезапись существующих файлов (до 80 МиБ каждый)."},
+  "mech_importfiles_desc": {"status": "unverified", "text": "перенести текущие версии файлов с публичной вики на MediaWiki (HTTPS), до 80 МиБ каждый; тексты страниц и перезапись — по выбору"},
   "param_file_source": {"status": "unverified", "text": "Адрес страницы исходной вики или её API (публичная MediaWiki, HTTPS):"},
   "param_file_scope": {"status": "unverified", "text": "Какие файлы импортировать?"},
   "file_scope_list": {"status": "unverified", "text": "Названия, которые я укажу"},
   "file_scope_all": {"status": "unverified", "text": "Перебрать файлы источника начиная с названия"},
-  "param_file_names": {"status": "unverified", "text": "Названия файлов, по одному на строку; вставьте текст или приложите UTF-8 .txt (до 128 КиБ):"},
+  "param_file_names": {"status": "unverified", "text": "Названия файлов, по одному в строке; вставьте текст или приложите файл .txt в UTF-8 (до 128 КиБ):"},
   "param_file_start": {"status": "unverified", "text": "С какого названия начать (0 — с начала):"},
   "param_file_limit": {"status": "unverified", "text": "Максимум файлов в плане (1–500):"},
-  "param_file_description": {"status": "unverified", "text": "Что записать на странице файла целевой вики?"},
+  "param_file_description": {"status": "unverified", "text": "Что записать на странице файла на целевой вики?"},
   "file_description_copy": {"status": "unverified", "text": "Скопировать текст страницы файла из источника"},
   "file_description_source_link": {"status": "unverified", "text": "Указать ссылку на исходную страницу файла"},
   "param_file_existing": {"status": "unverified", "text": "Если файл уже есть на целевой вики:"},
@@ -1870,22 +1882,22 @@
   "file_import_failed": {"status": "unverified", "text": "Целевая вики отклонила загрузку файла."},
   "file_scope_page": {"status": "unverified", "text": "Файлы, используемые на одной странице источника"},
   "file_scope_pages": {"status": "unverified", "text": "Файлы, используемые на страницах из списка"},
-  "file_scope_category": {"status": "unverified", "text": "Файлы непосредственно в одной категории источника"},
-  "file_scope_categories": {"status": "unverified", "text": "Файлы непосредственно в категориях из списка"},
+  "file_scope_category": {"status": "unverified", "text": "Файлы одной категории источника, без подкатегорий"},
+  "file_scope_categories": {"status": "unverified", "text": "Файлы категорий из списка, без подкатегорий"},
   "param_file_page": {"status": "unverified", "text": "Название исходной страницы:"},
-  "param_file_pages": {"status": "unverified", "text": "Названия исходных страниц, по одному на строку; вставьте текст или приложите UTF-8 .txt (до 128 КиБ):"},
+  "param_file_pages": {"status": "unverified", "text": "Названия исходных страниц, по одному в строке; вставьте текст или приложите файл .txt в UTF-8 (до 128 КиБ):"},
   "param_file_category": {"status": "unverified", "text": "Название исходной категории:"},
-  "param_file_categories": {"status": "unverified", "text": "Названия исходных категорий, по одной на строку; вставьте текст или приложите UTF-8 .txt (до 128 КиБ):"},
-  "dialog_file_list_invalid": {"status": "unverified", "text": "Отправьте непустой файл UTF-8 .txt размером до 128 КиБ либо вставьте список текстом."},
+  "param_file_categories": {"status": "unverified", "text": "Названия исходных категорий, по одному в строке; вставьте текст или приложите файл .txt в UTF-8 (до 128 КиБ):"},
+  "dialog_file_list_invalid": {"status": "unverified", "text": "Отправьте непустой файл .txt в UTF-8 размером до 128 КиБ или вставьте список текстом."},
   "slash_limit": {"status": "unverified", "text": "Текущее использование лимитов подписки"},
-  "cmd_limit": {"status": "unverified", "text": "/limit — текущее использование лимитов подписки (только спонсоры)."},
-  "limit_sponsors_only": {"status": "unverified", "text": "Команда доступна только действующим спонсорам, включая период продления работы. Для Telegram сначала свяжите аккаунт с Discord-аккаунтом подписчика."},
-  "limit_status": {"status": "unverified", "text": "Вики: {wikis}/{wiki_limit} ({names}); сообщества: {communities}/{community_limit}.\nЗадачи, принятые сегодня UTC: оценка >5 мин {over5}/{cap5}; >10 мин {over10}/{cap10}; >30 мин {over30}/{cap30}. До 5 минут — без суточного лимита. Длинная задача расходует также все нижние пороги. Суточные лимиты обновляются в 00:00 UTC и общие для связанных аккаунтов.\nОграничение при нагрузке: {load}; активных пользователей: {people}. Ваших незавершённых запущенных задач: {queued}; осталось до следующего запуска: {wait} с. При нагрузке: один запуск в 60 секунд и до двух незавершённых запущенных задач."},
+  "cmd_limit": {"status": "unverified", "text": "/sponsor limit — текущее использование лимитов подписки (только спонсоры)."},
+  "limit_sponsors_only": {"status": "unverified", "text": "Команда доступна только действующим спонсорам, в том числе в льготный период. В Telegram сначала свяжите аккаунт с Discord-аккаунтом подписчика."},
+  "limit_status": {"status": "unverified", "text": "Вики: {wikis}/{wiki_limit} ({names}); сообщества: {communities}/{community_limit}.\nЗапущено задач за сегодня (UTC), по оценке времени: дольше 5 мин — {over5}/{cap5}; дольше 10 мин — {over10}/{cap10}; дольше 30 мин — {over30}/{cap30}. Задачи до 5 минут не ограничены. Задача дольше 30 минут считается во всех трёх лимитах. Лимиты обновляются в 00:00 UTC и общие для связанных аккаунтов.\nОграничение при нагрузке: {load}; людей с задачами сейчас: {people}. Ваших незавершённых задач: {queued}; следующий запуск возможен через: {wait} с. Пока ограничение включено, спонсор может запускать одну задачу в 60 секунд и держать не больше двух незавершённых."},
   "limit_load_on": {"status": "unverified", "text": "включено"},
   "limit_load_off": {"status": "unverified", "text": "выключено"},
-  "sponsor_duration_limit": {"status": "unverified", "text": "Суточный лимит задач по оценке длительности исчерпан. Задачи более 5, 10 и 30 минут расходуют вложенные лимиты. Повторите /go после 00:00 UTC."},
-  "sponsor_load_limit": {"status": "unverified", "text": "Бот занят задачами нескольких пользователей. При нагрузке доступен один запуск в 60 секунд и до двух незавершённых запущенных задач. Проверьте /limit и повторите /go позже."},
-  "task_estimate": {"status": "unverified", "text": "Примерное время работы: {duration}, без ожидания в очереди. Оценка основана на скорости сходных проходов или осторожном расчёте на страницу; фактическое время может отличаться."},
+  "sponsor_duration_limit": {"status": "unverified", "text": "Лимит на такие долгие задачи на сегодня исчерпан. Задача дольше 30 минут расходует и лимиты на задачи дольше 10 и 5 минут, а задача дольше 10 — и лимит на задачи дольше 5. Повторите /task go после 00:00 UTC; остаток показывает /sponsor limit."},
+  "sponsor_load_limit": {"status": "unverified", "text": "Ботом сейчас пользуются несколько человек, поэтому спонсор может запускать одну задачу в 60 секунд и держать не больше двух незавершённых. Сколько ждать, показывает /sponsor limit; потом повторите /task go."},
+  "task_estimate": {"status": "unverified", "text": "Примерное время работы: {duration}, без ожидания в очереди. Оценка — по прошлым похожим запускам, а если их нет, по осторожной норме на страницу; на деле может выйти иначе."},
   "note_interwiki_redirect": {
     "status": "unverified",
     "text": "На «{page}» ссылка {code}:«{title}» ведёт на перенаправление к «{target}» — оставлена как есть; лучше заменить её прямой ссылкой."
@@ -1940,7 +1952,7 @@
   },
   "iwtable_go": {
     "status": "unverified",
-    "text": "Когда закончите со всеми частями, отправьте боту /go {id}. Он проверит таблицу и расставит ссылки, а если найдёт ошибки — ответит их списком, и задача подождёт исправлений."
+    "text": "Когда закончите со всеми частями, отправьте боту /task go task_id: {id}. Он проверит таблицу и расставит ссылки, а если найдёт ошибки — ответит их списком, и задача подождёт исправлений."
   },
   "iwtable_parts": {
     "status": "unverified",
@@ -2020,11 +2032,11 @@
   },
   "iwnote_cut": {
     "status": "unverified",
-    "text": "Похожие названия сравнивались {seconds} с, и {count} статей не успели сравнить. Сузьте выборку страниц или языков, если они важны."
+    "text": "Похожие названия сравнивались {seconds} с; не успели сравнить статей: {count}. Если они важны, сузьте список страниц или число языков."
   },
   "iwnote_han": {
     "status": "unverified",
-    "text": "В версии {code} {count} статей названы иероглифами без чтения каной (DEFAULTSORT) — бот не может сравнить их названия. Пары для них ищите сами."
+    "text": "В версии {code} статей с названиями из иероглифов без чтения каной (DEFAULTSORT): {count}. Сравнить их названия бот не может, пары для них ищите сами."
   },
   "iwnote_unreachable": {
     "status": "unverified",
@@ -2032,7 +2044,7 @@
   },
   "note_iwtable_written": {
     "status": "unverified",
-    "text": "Таблица записана: {pages}. Строк: {rows}, вопросов для ручной проверки: {doubts}. Проверьте и при необходимости исправьте её, затем отправьте /go — страницы для правки бот возьмёт из таблицы."
+    "text": "Таблица записана: {pages}. Строк: {rows}, вопросов для ручной проверки: {doubts}. Проверьте и при необходимости исправьте её, затем отправьте /task go — страницы для правки бот возьмёт из таблицы."
   },
   "note_iwtable_nothing": {
     "status": "unverified",
@@ -2056,7 +2068,7 @@
   },
   "iwerr_title": {
     "status": "unverified",
-    "text": "Задача №{id}: в таблице есть ошибки, ссылки не расставлены. Исправьте их и снова отправьте /go {id}."
+    "text": "Задача №{id}: в таблице есть ошибки, ссылки не расставлены. Исправьте их и снова отправьте /task go task_id: {id}."
   },
   "iwerr_more": {
     "status": "unverified",
@@ -2068,7 +2080,7 @@
   },
   "iwwhere_line": {
     "status": "unverified",
-    "text": "новая строка в {line}-й линии исходного текста"
+    "text": "новая строка (строка {line} исходного текста)"
   },
   "iwerr_nothing_written": {
     "status": "unverified",
@@ -2076,7 +2088,7 @@
   },
   "iwerr_wiki_unreachable": {
     "status": "unverified",
-    "text": "Версия {code} не отвечает ({error}) — проверить таблицу нельзя. Повторите /go позже."
+    "text": "Версия {code} не отвечает ({error}) — проверить таблицу нельзя. Повторите /task go позже."
   },
   "iwerr_page_missing": {
     "status": "unverified",
@@ -2088,7 +2100,7 @@
   },
   "iwerr_other_task": {
     "status": "unverified",
-    "text": "Страницу {page} перезаписала задача №{other}, поэтому эта таблица больше не цела. Создайте задачу заново или продолжайте с задачей №{other}."
+    "text": "Страницу {page} перезаписала задача №{other}, поэтому эта таблица теперь неполная. Создайте задачу заново или продолжайте с задачей №{other}."
   },
   "iwerr_no_table": {
     "status": "unverified",
@@ -2144,7 +2156,7 @@
   },
   "task_review_failed": {
     "status": "unverified",
-    "text": "Задача №{id}: проверить таблицу не удалось ({error}). Задача ждёт — повторите /go позже."
+    "text": "Задача №{id}: проверить таблицу не удалось ({error}). Задача ждёт — повторите /task go позже."
   },
   "task_review_elsewhere": {
     "status": "unverified",
@@ -2164,7 +2176,7 @@
   },
   "iw_mode_table": {
     "status": "unverified",
-    "text": "найти пары статей и выложить таблицу на проверку; ссылки — после /go"
+    "text": "найти пары статей и выложить таблицу на проверку; ссылки — после /task go"
   },
   "iwcell_dictionary": {
     "status": "unverified",
@@ -2180,7 +2192,7 @@
   },
   "note_iwdict_used": {
     "status": "unverified",
-    "text": "Использован словарь бота: {rows} строк (версии: {wikis})."
+    "text": "Использован словарь бота, строк: {rows} (версии: {wikis})."
   },
   "note_iwdict_created": {
     "status": "unverified",
@@ -2197,5 +2209,129 @@
   "note_publog_failed": {
     "status": "unverified",
     "text": "Не удалось записать строку в публичный журнал задач: {error}"
+  },
+  "service_medals_failed": {
+    "status": "unverified",
+    "text": "Страница Medals ({page}) не синхронизирована: {error}"
+  },
+  "job_medals": {
+    "status": "unverified",
+    "text": "бобы страницы Medals"
+  },
+  "cmd_jobs_tg": {
+    "status": "unverified",
+    "text": "/task_queue — что идёт сейчас и чем кончились последние задачи"
+  },
+  "cmd_status_tg": {
+    "status": "unverified",
+    "text": "/bot_status — состояние новостей и очереди задач"
+  },
+  "cmd_tasks_tg": {
+    "status": "unverified",
+    "text": "/task_list — список задач, которые можно поручить боту, с номерами"
+  },
+  "run_unknown_tg": {
+    "status": "unverified",
+    "text": "Не знаю такой механики: {what}. Полный список — /task_list."
+  },
+  "cmd_sponsor_tg": {
+    "status": "unverified",
+    "text": "/sponsor_info — подписка и общие лимиты"
+  },
+  "cmd_limit_tg": {
+    "status": "unverified",
+    "text": "/sponsor_limit — текущее использование лимитов подписки (только спонсоры)."
+  },
+  "sponsor_duration_limit_tg": {
+    "status": "unverified",
+    "text": "Лимит на такие долгие задачи на сегодня исчерпан. Задача дольше 30 минут расходует и лимиты на задачи дольше 10 и 5 минут, а задача дольше 10 — и лимит на задачи дольше 5. Повторите /task_go после 00:00 UTC; остаток показывает /sponsor_limit."
+  },
+  "sponsor_load_limit_tg": {
+    "status": "unverified",
+    "text": "Ботом сейчас пользуются несколько человек, поэтому спонсор может запускать одну задачу в 60 секунд и держать не больше двух незавершённых. Сколько ждать, показывает /sponsor_limit; потом повторите /task_go."
+  },
+  "iwtable_go_tg": {
+    "status": "unverified",
+    "text": "Когда закончите со всеми частями, отправьте боту /task_go {id}. Он проверит таблицу и расставит ссылки, а если найдёт ошибки — ответит их списком, и задача подождёт исправлений."
+  },
+  "note_iwtable_written_tg": {
+    "status": "unverified",
+    "text": "Таблица записана: {pages}. Строк: {rows}, вопросов для ручной проверки: {doubts}. Проверьте и при необходимости исправьте её, затем отправьте /task_go — страницы для правки бот возьмёт из таблицы."
+  },
+  "iwerr_title_tg": {
+    "status": "unverified",
+    "text": "Задача №{id}: в таблице есть ошибки, ссылки не расставлены. Исправьте их и снова отправьте /task_go {id}."
+  },
+  "iwerr_wiki_unreachable_tg": {
+    "status": "unverified",
+    "text": "Версия {code} не отвечает ({error}) — проверить таблицу нельзя. Повторите /task_go позже."
+  },
+  "task_review_failed_tg": {
+    "status": "unverified",
+    "text": "Задача №{id}: проверить таблицу не удалось ({error}). Задача ждёт — повторите /task_go позже."
+  },
+  "iw_mode_table_tg": {
+    "status": "unverified",
+    "text": "найти пары статей и выложить таблицу на проверку; ссылки — после /task_go"
+  },
+  "slash_group_task": {
+    "status": "unverified",
+    "text": "задачи на вики: что бот умеет, запуск, предпросмотр, очередь, остановка"
+  },
+  "slash_group_schedule": {
+    "status": "unverified",
+    "text": "регулярные запуски: список, включение, отключение, удаление"
+  },
+  "slash_group_wikiadmin": {
+    "status": "unverified",
+    "text": "администраторы вики в этом боте (для администраторов бота)"
+  },
+  "slash_group_sponsor": {
+    "status": "unverified",
+    "text": "ваша подписка: лимиты, сообщества и вики"
+  },
+  "slash_group_account": {
+    "status": "unverified",
+    "text": "ваш аккаунт: язык бота, связь с Telegram"
+  },
+  "slash_group_bot": {
+    "status": "unverified",
+    "text": "сам бот: состояние и резервная копия базы"
+  },
+  "slash_wikiadmin_list": {
+    "status": "unverified",
+    "text": "кто назначен администратором вики и кто приглашён"
+  },
+  "slash_schedule_on": {
+    "status": "unverified",
+    "text": "включить регулярный запуск"
+  },
+  "slash_schedule_off": {
+    "status": "unverified",
+    "text": "отключить регулярный запуск, оставив его в списке"
+  },
+  "slash_schedule_remove": {
+    "status": "unverified",
+    "text": "удалить регулярный запуск"
+  },
+  "slash_sponsor_link": {
+    "status": "unverified",
+    "text": "получить код, чтобы связать Telegram с подпиской"
+  },
+  "slash_sponsor_unlink": {
+    "status": "unverified",
+    "text": "отвязать Telegram от подписки"
+  },
+  "slash_sponsor_wiki_url": {
+    "status": "unverified",
+    "text": "адрес вики на Fandom"
+  },
+  "slash_sponsor_wiki_user": {
+    "status": "unverified",
+    "text": "имя вашего аккаунта на Fandom"
+  },
+  "slash_sponsor_unwiki_wiki": {
+    "status": "unverified",
+    "text": "ключ вики, например family:en"
   }
 }

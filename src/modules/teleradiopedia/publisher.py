@@ -4,7 +4,7 @@ This is the module that owns the sequence: read the posts, decide what the
 three news are (news.py), fetch the pictures that are not already up there,
 hand a finished plan to the wiki half (wiki/pages.py) once per wiki in a worker
 thread, and record what went through. Both callers — the quarter-hour loop in
-main.py and the /update command — come through `run_pass`, which is why it
+main.py and the /news_update command — come through `run_pass`, which is why it
 lives here and not in either of them: a module imported by `python main.py` and
 imported again by a command would run as two copies of itself.
 
@@ -18,11 +18,12 @@ history and the Bot API quiet:
 
 * **A picture is downloaded once per pass, however many wikis want it.** Every
   slot of every wiki remembers the Telegram file_unique_id of what it holds; a
-  picture no wiki is missing is never fetched at all. `force` (from ``/update
-  force``) is what overrides that, for a file that was changed on a wiki behind
-  the bot's back. Once per pass, but not once only: a download that fails is
-  tried again a few seconds later (`PICTURE_ATTEMPTS`), because the answer that
-  costs a card its picture is usually the CDN having a bad second.
+  picture no wiki is missing is never fetched at all. `force` (from
+  ``/news_update force``) is what overrides that, for a file that was changed
+  on a wiki behind the bot's back. Once per pass, but not once only: a download
+  that fails is tried again a few seconds later (`PICTURE_ATTEMPTS`), because
+  the answer that costs a card its picture is usually the CDN having a bad
+  second.
 * **A file is uploaded only to the wikis that are missing it.** Two wikis are
   rarely out of step, but when one of them failed last time it is the only one
   that pays for it.
@@ -30,7 +31,7 @@ history and the Bot API quiet:
   before it saves, so a pass that finds everything in place leaves no trace.
 
 A pass is never run twice at once — a lock sees to that, so the loop and a
-hand-typed /update cannot upload the same file over each other.
+hand-typed /news_update cannot upload the same file over each other.
 """
 import asyncio
 import logging
@@ -69,8 +70,9 @@ _pass_lock = asyncio.Lock()
 _pass_state = {"running": False}
 
 def is_running():
-    """Whether a pass is under way. /update asks before starting one, so that
-    the answer is 'a pass is already running' rather than a silent wait."""
+    """Whether a pass is under way. /news_update asks before starting one, so
+    that the answer is 'a pass is already running' rather than a silent
+    wait."""
     return _pass_state["running"]
 
 def wiki_templates(wiki_config):

@@ -17,8 +17,8 @@ not overwritten from the preview.** Its row carries a real file_id, its
 picture is the larger one, and its text is what Telegram itself handed over,
 while the preview's copy of a long link is sometimes elided — comparing the
 two would rewrite the templates over a difference nobody can see. Those posts
-are corrected by `edited_channel_post` instead. `/backfill all` is the door
-out of that rule when a post really was edited while the bot was away.
+are corrected by `edited_channel_post` instead. `/news_backfill all` is the
+door out of that rule when a post really was edited while the bot was away.
 """
 import logging
 

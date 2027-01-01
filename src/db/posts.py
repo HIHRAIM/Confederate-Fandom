@@ -117,7 +117,7 @@ def get_recent_posts(chat_id, limit=POST_KEEP):
     ).fetchall()
 
 def count_posts(chat_id):
-    """How many messages of this channel are stored — /status reads it."""
+    """How many messages of this channel are stored — /bot status reads it."""
     row = cur.execute(
         "SELECT COUNT(*) AS n FROM channel_posts WHERE chat_id=?", (int(chat_id),)
     ).fetchone()

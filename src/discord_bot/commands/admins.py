@@ -1,25 +1,26 @@
-"""Appointing wiki administrators on Discord, /help, /status, /lang and /backup.
+"""Appointing wiki administrators on Discord, /help, /bot status, /account lang
+and /bot backup.
 
 Only a bot administrator may appoint: control of the bot lives in
 config.ADMINS and nothing stored can hand it out.
 
-    /wikiadmin user:<@кто> wiki_user:<ник на Fandom>
-    /wikiadmin                     — кто назначен
-    /remwikiadmin user:<@кто>
+    /wikiadmin list                     — who is appointed
+    /wikiadmin add user:<who> wiki_user:<Fandom account>
+    /wikiadmin remove user:<who>
 
 The Fandom name is not optional and not guessed. It is what the bot checks on
-the wiki before every run that person asks for (wiki/rights.py:
-is_wiki_staff), so an appointment without it would be an appointment that
+the wiki before every run that person asks for (tasks/access.py:
+check_caller_standing), so an appointment without it would be an appointment that
 cannot be used. Running the command again with a different name is how a name
 is corrected.
 
 Discord names people with a real user object rather than a string, so there is
 none of Telegram's guessing between a reply, an @name and an id.
 
-`/backup` sits here rather than beside the wiki commands because it is the
+`/bot backup` sits here rather than beside the wiki commands because it is the
 same kind of thing as the two above: something only the people named in
-config.ADMINS may do. `/lang` is the one command here anybody may use: it
-changes nothing but the language the bot answers that person in.
+config.ADMINS may do. `/account lang` is the one command here anybody may use:
+it changes nothing but the language the bot answers that person in.
 """
 import logging
 
@@ -28,34 +29,40 @@ from discord import app_commands
 
 import db
 from discord_bot.client import slash, tree
+from discord_bot.groups import account_group, bot_group, wikiadmin_group
 from utils import LANG_NAMES, is_admin, lang_answer, lang_of, localized
 
 logger = logging.getLogger("fd.discord.admins")
 
 MESSAGE_LIMIT = 1900
 
-@tree.command(name="wikiadmin", description=slash("slash_wikiadmin"))
-@app_commands.describe(user=slash("slash_wikiadmin_user"),
-                       wiki_user=slash("slash_wikiadmin_wiki_user"))
-async def wikiadmin_cmd(interaction: discord.Interaction,
-                        user: discord.User = None, wiki_user: str = ""):
-    """Appoint somebody, or list who is appointed."""
+@wikiadmin_group.command(name="list", description=slash("slash_wikiadmin_list"))
+async def wikiadmin_list_cmd(interaction: discord.Interaction):
+    """List who is appointed, and who is invited on Telegram."""
+    from tasks import lists
+
     lang = lang_of("discord", interaction.user.id)
     if not is_admin("discord", interaction.user.id):
         await interaction.response.send_message(localized("not_admin", lang),
                                                 ephemeral=True)
         return
+    title, lines = lists.wiki_admins(lang)
+    if not lines:
+        await interaction.response.send_message(localized("wikiadmin_empty", lang))
+        return
+    await interaction.response.send_message(
+        "\n".join([title] + lines)[:MESSAGE_LIMIT])
 
-    if user is None:
-        from tasks import lists
-
-        title, lines = lists.wiki_admins(lang)
-        if not lines:
-            await interaction.response.send_message(
-                localized("wikiadmin_empty", lang))
-            return
-        await interaction.response.send_message(
-            "\n".join([title] + lines)[:MESSAGE_LIMIT])
+@wikiadmin_group.command(name="add", description=slash("slash_wikiadmin"))
+@app_commands.describe(user=slash("slash_wikiadmin_user"),
+                       wiki_user=slash("slash_wikiadmin_wiki_user"))
+async def wikiadmin_cmd(interaction: discord.Interaction,
+                        user: discord.User, wiki_user: str):
+    """Appoint somebody, or correct the Fandom account of an appointment."""
+    lang = lang_of("discord", interaction.user.id)
+    if not is_admin("discord", interaction.user.id):
+        await interaction.response.send_message(localized("not_admin", lang),
+                                                ephemeral=True)
         return
 
     if not wiki_user.strip():
@@ -71,7 +78,7 @@ async def wikiadmin_cmd(interaction: discord.Interaction,
         "wikiadmin_updated" if existed else "wikiadmin_added", lang,
         name=name, user_id=user.id, wiki_user=wiki_user.strip()))
 
-@tree.command(name="remwikiadmin", description=slash("slash_remwikiadmin"))
+@wikiadmin_group.command(name="remove", description=slash("slash_remwikiadmin"))
 @app_commands.describe(user=slash("slash_remwikiadmin_user"))
 async def remwikiadmin_cmd(interaction: discord.Interaction, user: discord.User):
     """Take an appointment away."""
@@ -100,9 +107,10 @@ async def help_cmd(interaction: discord.Interaction):
     title, lines = lists.help_text(lang, pages.MARKUP, lists.DISCORD)
     await pages.send(interaction, title, lines, lang, ephemeral=True)
 
-@tree.command(name="status", description=slash("slash_status"))
+@bot_group.command(name="status", description=slash("slash_status"))
 async def status_cmd(interaction: discord.Interaction):
-    """The same answer /status gives on Telegram: slots, schedule, queue."""
+    """The same answer /bot status gives on Telegram: slots, schedule,
+    queue."""
     import scheduler
     from tasks import access
 
@@ -130,9 +138,7 @@ async def status_cmd(interaction: discord.Interaction):
         waiting=", ".join(scheduler.waiting()) or "—",
         error=db.get_state("last_error") or "—")[:MESSAGE_LIMIT])
 
-@tree.command(name="backup", description=slash("slash_backup"))
-@app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
-@app_commands.allowed_installs(guilds=True, users=True)
+@bot_group.command(name="backup", description=slash("slash_backup"))
 async def backup_cmd(interaction: discord.Interaction):
     """Send an encrypted snapshot of the database to whoever asked.
 
@@ -179,23 +185,21 @@ async def backup_cmd(interaction: discord.Interaction):
                           filename=backup_crypto.backup_filename()),
         ephemeral=True)
 
-@tree.command(name="lang", description=slash("slash_lang"))
+@account_group.command(name="lang", description=slash("slash_lang"))
 @app_commands.describe(code=slash("slash_lang_code"))
 @app_commands.choices(code=[
     app_commands.Choice(name=name, value=code)
     for code, name in sorted(LANG_NAMES.items())])
-@app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
-@app_commands.allowed_installs(guilds=True, users=True)
 async def lang_cmd(interaction: discord.Interaction,
                    code: app_commands.Choice[str] = None):
     """The language the bot answers this person in, on this messenger.
 
-    Personal rather than per server, unlike the /lang of the other bots of
-    the family: a task's answers go to whoever asked for it, and two people
+    Personal rather than per server, unlike the /server lang of the other bots
+    of the family: a task's answers go to whoever asked for it, and two people
     in one channel may read different languages. Open to everybody, and
     ephemeral. Without a choice it says which language is in use.
     """
     await interaction.response.send_message(
         lang_answer("discord", interaction.user.id,
-                    code.value if code else None, "/lang code: ru"),
+                    code.value if code else None, "/account lang code: ru"),
         ephemeral=True)

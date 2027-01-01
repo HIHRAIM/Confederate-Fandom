@@ -134,7 +134,8 @@ class Mechanic:
         return list(hook(ctx)) if hook else []
 
     def planned(self, ctx, titles):
-        """Whatever a mechanic prepares for a person to look at before /go.
+        """Whatever a mechanic prepares for a person to look at before /task
+        go.
 
         Called once the page list is settled, still in planning. The
         interwiki table is written here, so that the person reviews it on the
@@ -145,7 +146,7 @@ class Mechanic:
             hook(ctx, titles)
 
     def before_start(self, row, lang):
-        """What a mechanic checks at /go, before the task may run.
+        """What a mechanic checks at /task go, before the task may run.
 
         -> None to run as planned; {'problems': text} to answer the person and
         keep the task waiting; {'titles', 'params', 'warnings'} to run with a
@@ -164,6 +165,23 @@ class Mechanic:
         schedulable."""
         hook = getattr(self.module, "repeats", None)
         return self.schedulable and (hook(params) if hook else True)
+
+    def rights_used(self, params=None):
+        """Every right a run of this mechanic with these settings uses.
+
+        -> `rights`, then whatever a chosen option adds: the module may say so
+        with `option_rights(params)`. A move that leaves no redirect behind
+        uses `suppressredirect`, overwriting a file somebody else uploaded
+        uses `reupload`, and undoing an account's edits (revertbot) needs
+        `rollback` from the person whatever the flags — none of them is in
+        `rights`, because for the bot's own session the mechanic checks them
+        itself in `prepare` and may go on without one. This is the list the
+        person who asked must hold themselves
+        (tasks/access.py: check_caller_standing)."""
+        hook = getattr(self.module, "option_rights", None)
+        extra = tuple(hook(params or {})) if hook else ()
+        return self.rights + tuple(right for right in dict.fromkeys(extra)
+                                   if right not in self.rights)
 
     def redirects(self, params):
         """Which pages this mechanic can do anything with, for these settings.

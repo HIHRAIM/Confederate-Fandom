@@ -3,7 +3,7 @@
 The one setting that belongs to a person rather than to a chat or to the bot.
 Replies used to follow the Telegram client's language on Telegram and
 config.SERVICE_LANG on Discord, so the same person read the bot in two
-languages and could choose neither. Now `/lang` sets it per account and
+languages and could choose neither. Now `/account lang` sets it per account and
 utils.lang_of reads it; English is the default and is not stored.
 
 A person is recognised by (platform, user_id), the same as in db/admins.py:

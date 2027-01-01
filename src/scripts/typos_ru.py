@@ -78,7 +78,17 @@ DEFAULT_SKIP_TITLES = [
 ]
 """Pages that are not prose: widget code and data pages. The nbsp rule turns
 ``&nbsp;`` into an ordinary space there, and in JS or HTML that can change the
-layout. Found on gfl:ru (Widget:PNCStats, Zion/skilldata)."""
+layout. Found on gfl:ru (Widget:PNCStats, Zion/skilldata).
+
+`apply` passes such a page over (`skipped_title`). The list used to be
+declared and read by nothing, and a data page in the main namespace was
+corrected like an article."""
+
+_SKIP_TITLES_RE = re.compile("|".join(DEFAULT_SKIP_TITLES))
+
+def skipped_title(title):
+    """Whether a page is code or data rather than prose (DEFAULT_SKIP_TITLES)."""
+    return bool(title) and bool(_SKIP_TITLES_RE.search(title))
 
 try:
     import regex
@@ -107,6 +117,12 @@ FIND_FIXES = {
         r"\b([иИ])[ \t]*т\.?[ \t]*([дп])\.",
     ("т. е., т. к., т. н.", r"\b([тТ])\.\s*([екн])\."):
         r"\b([тТ])\.[ \t]*([екн])\.",
+    ("оловянный", r"\b([оО])ловян(?![нищ])"):
+        r"\b([оО])ловян(?=[аоуые])",
+    ("стеклянный", r"\b([сС])теклян(?![нк]|ист)"):
+        r"\b([сС])теклян(?=[аоуые])",
+    ("-ём", r"\b([сС]во|[дД]н|[вВ]дво|[кК]он|[кК]опь|[жЖ]иль|[пП]ут)ем\b"):
+        r"\b(сво|дн|вдво|кон|копь|жиль|пут)ем\b",
 }
 """Corrections to the ``find`` field. The key is (word, the original find).
 
@@ -115,7 +131,24 @@ puts an ordinary one back. A correctly typed «и&nbsp;т.&nbsp;п.» therefore
 degraded into «и т. п.» and lost the non-breaking — and an abbreviation is
 exactly what must not be broken across a line. ``\\s`` becomes ``[ \\t]`` so
 the rule normalises only the variants written with ordinary spaces («и т.п.»
--> «и т. п.») and leaves the already-correct ones alone."""
+-> «и т. п.») and leaves the already-correct ones alone.
+
+«оловянный» doubled the н before any letter but н, и and щ, so the town of
+«Оловянск» became «Оловяннск» in the text and in link labels. The word's
+own forms with one н missing all go on with a vowel (оловяный, оловяная,
+оловяное, оловяную), and only those are corrected now. «стеклянный» had
+the same shape and turned the word «стеклянщик» into «стекляннщик»; it is
+narrowed the same way.
+
+«-ём» (днем -> днём, своем -> своём) puts in an ё the orthography does not
+require, and with a capital letter the word may be a name: «Конем», «Путем».
+Owner's decision: the rule stays, for words written with a small letter
+only."""
+
+RIDE_ALONG = ("опечатка: nbsp",)
+"""Rules whose change no reader sees: ``&nbsp;`` becomes the non-breaking
+space it stands for. Owner's decision: kept, but never an edit on its own
+(`wt.worth_an_edit`), the same as the cosmetics of the `cosmetic` flag."""
 
 Options = wt.Options
 """The flags of one pass live in wikitools: both language modules and the
@@ -214,6 +247,18 @@ SELF_TEST = [
     ("Большое колличество людей.", "Большое количество людей.",
      "опечатка: количество"),
     ("Он придти не смог.", "Он прийти не смог.", "опечатка: прийти"),
+    ("Оловяный солдатик.", "Оловянный солдатик.", "опечатка: оловянный"),
+    ("Стекляный шар.", "Стеклянный шар.", "опечатка: стеклянный"),
+    ("Работал стеклянщиком на Стеклянской улице.",
+     "Работал стеклянщиком на Стеклянской улице.",
+     "стеклянный: стеклянщик и имя собственное не трогаем"),
+    ("Он пришёл днем на своем коне.", "Он пришёл днём на своём коне.",
+     "опечатка: -ём"),
+    ("Днем позже явился Конем.", "Днем позже явился Конем.",
+     "-ём: со строчной буквы только, заглавная может быть именем"),
+    ("Живёт в Оловянске, у Оловянской гавани.",
+     "Живёт в Оловянске, у Оловянской гавани.",
+     "оловянный: имя собственное не трогаем"),
 
     ("[[Категория:Абанент]]", "[[Категория:Абанент]]", "категория"),
     ("[[Файл:Учасник.jpg|мини|Учасник]]", "[[Файл:Учасник.jpg|мини|Учасник]]",
@@ -257,6 +302,15 @@ SELF_TEST_COSMETIC = [
      "калибры в начале строки"),
     ("Итого , 5 штук .", "Итого, 5 штук.",
      "запятая перед пробелом и цифрой — правим"),
+    ("с якорем ,а на шее ;шарф", "с якорем, а на шее; шарф",
+     "пробел не с той стороны знака переносим, а не склеиваем слова"),
+    ("Мирта ,ты где ?Ответь", "Мирта, ты где? Ответь",
+     "то же для «?»"),
+    ("Форматы .png и .gif", "Форматы .png и .gif",
+     "расширение файла после пробела не приклеиваем"),
+    ("{| class=\"wikitable\"\n! № !! Сцена !! Хронометраж\n|}",
+     "{| class=\"wikitable\"\n! № !! Сцена !! Хронометраж\n|}",
+     "«!!» в заголовке таблицы — разметка, не знак"),
     ("Число 3 . 14 тут", "Число 3. 14 тут",
      "точка с пробелом после — обычная пунктуация"),
 
@@ -264,6 +318,11 @@ SELF_TEST_COSMETIC = [
     ("Раз   два    три", "Раз два три", "три и четыре пробела"),
     ("Иван  -  директор", "Иван — директор",
      "двойные пробелы вокруг тире схлопываются"),
+    ("1990 - 2000, 00:00 - 03:12, XIX - XX вв.",
+     "1990 - 2000, 00:00 - 03:12, XIX - XX вв.",
+     "диапазон чисел и римских чисел не трогаем"),
+    ("Глава 3 - Шторм, а шрам - след", "Глава 3 — Шторм, а шрам — след",
+     "число только с одной стороны — обычное тире"),
     ("<pre>\nа  б\n</pre>", "<pre>\nа  б\n</pre>",
      "внутри <pre> пробелы значимы — не трогаем"),
     ("<nowiki>а  б</nowiki>", "<nowiki>а  б</nowiki>",
@@ -275,6 +334,9 @@ SELF_TEST_COSMETIC = [
      "в ячейке таблицы схлопываем"),
     ("  Отступ  внутри\n", "Отступ внутри\n",
      "отступ снимается, внутренний двойной схлопывается"),
+    ("<poem>\nВетер рвёт канаты.\n  А мы всё плывём.\n</poem>",
+     "<poem>\nВетер рвёт канаты.\n  А мы всё плывём.\n</poem>",
+     "отступ строки в <poem> читатель видит — не трогаем"),
 ]
 
 SELF_TEST_NBSP = [
@@ -299,6 +361,13 @@ SELF_TEST_PUNCT = [
      "nowiki"),
     ("Цена 1,5 рубля", "Цена 1,5 рубля", "дробь"),
 ]
+
+SELF_TEST_EDIT = [
+    ("==Раздел==\nТекст  тут", False, "одна косметика — не правка"),
+    ("Всего 10&nbsp;000 штук.", False, "один &nbsp; — не правка"),
+    ("Он учасник, 10&nbsp;000 штук.", True, "опечатка — правка, &nbsp; заодно"),
+]
+"""Whether the change of a pass with the cosmetics on is worth an edit."""
 
 SUMMARY_TEST = [
     ("==Раздел==", SUMMARY_COSMETIC, "только косметика"),
@@ -376,6 +445,12 @@ def self_test(rules=None, punct_level="safe"):
         )
         summaries = [(src, want, why)
                      for (src, _old, why), want in zip(SUMMARY_TEST, expected)]
+    for src, edit, why in SELF_TEST_EDIT:
+        _text, changes = process(src, rules, cosm)
+        if wt.worth_an_edit(changes, RIDE_ALONG) != edit:
+            failures.append("правка [%s]: вход %r, надо %s"
+                            % (why, src, "править" if edit else "не править"))
+
     for src, want, why in summaries:
         _text, changes = process(src, rules, cosm)
         got = wt.make_summary(changes, SUMMARY_PARTS)
@@ -402,7 +477,7 @@ def prepare(ctx):
         level = "commas"
     elif FLAG_PUNCT_TYPO in flags:
         level = "typo"
-    rules = build_rules(punct_level=level, quotes=FLAG_QUOTES in flags)
+    rules = build_rules(punct_level=level)
     failures = self_test(rules, punct_level=level)
     if failures:
         raise ValueError("самопроверка правил не прошла:\n" + "\n".join(failures[:5]))
@@ -412,10 +487,15 @@ def prepare(ctx):
                             skip_refs=FLAG_SKIP_REFS in flags)}
 
 def apply(ctx, page, text):
-    """One page's text corrected. -> (text, the names of what was changed)."""
+    """One page's text corrected. -> (text, the names of what was changed).
+
+    The cosmetics of the flag and RIDE_ALONG come along with a real
+    correction and make no edit on their own."""
+    if page is not None and skipped_title(page.title()):
+        return text, []
     state = ctx.state.get(SPEC.code) or {}
     new, changes = process(text, state["rules"], state["opts"])
-    if new == text:
+    if new == text or not wt.worth_an_edit(changes, RIDE_ALONG):
         return text, []
     return new, [name for name, _was, _now in changes]
 
@@ -430,6 +510,8 @@ FLAG_PUNCT_OFF = "punct_off"
 FLAG_PUNCT_TYPO = "punct_typo"
 FLAG_PUNCT_COMMAS = "punct_commas"
 FLAG_QUOTES = "quotes"
+"""No longer offered and no longer read, for the reason punct_ru.FLAG_QUOTES
+gives: quoted text is masked before the rules run."""
 FLAG_LABELS = "labels"
 FLAG_SKIP_REFS = "skip_refs"
 
@@ -443,7 +525,6 @@ SPEC = mech.Mechanic(
             (FLAG_COSMETIC, "flag_cosmetic"),
             (FLAG_PUNCT_TYPO, "flag_punct_typo"),
             (FLAG_PUNCT_COMMAS, "flag_punct_commas"),
-            (FLAG_QUOTES, "flag_quotes"),
             (FLAG_PUNCT_OFF, "flag_punct_off"),
             (FLAG_LABELS, "flag_fix_labels"),
             (FLAG_SKIP_REFS, "flag_skip_refs"),

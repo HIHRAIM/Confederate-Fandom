@@ -10,7 +10,7 @@ The source channel is resolved once and remembered. config.SOURCE_CHANNEL may
 be a @name or a numeric id, but an update carries only the numeric one, so the
 bot asks Telegram what the configured channel is and keeps the answer both in
 memory (`_source`, the module-level cache below) and in the database, where
-/status reads it and where it survives a restart. The @name is kept for the
+/bot_status reads it and where it survives a restart. The @name is kept for the
 same trip: it is what the link under every news picture is built from.
 """
 import logging

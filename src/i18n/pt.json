@@ -37,19 +37,19 @@
   },
   "backfill_done": {
     "status": "unverified",
-    "text": "Da pré-visualização: {added} adicionadas, {updated} atualizadas, de {seen}."
+    "text": "Da prévia: {added} adicionadas, {updated} atualizadas, de {seen}."
   },
   "backfill_failed": {
     "status": "unverified",
-    "text": "Não foi possível ler a pré-visualização: {error}"
+    "text": "Não foi possível ler a prévia: {error}"
   },
   "backfill_no_channel": {
     "status": "unverified",
-    "text": "O canal de origem não tem um @nome público, por isso não há pré-visualização para ler."
+    "text": "O canal de origem não tem um @nome público, por isso não há prévia para ler."
   },
   "backfill_started": {
     "status": "unverified",
-    "text": "A ler a pré-visualização pública do canal…"
+    "text": "Lendo a prévia pública do canal…"
   },
   "backup_failed": {
     "status": "unverified",
@@ -57,11 +57,11 @@
   },
   "backup_no_key": {
     "status": "unverified",
-    "text": "BACKUP_KEY não está definida: não há com que cifrar a cópia, e o bot não envia a base de dados sem cifrar."
+    "text": "BACKUP_KEY não está definida: não há com que criptografar a cópia, e o bot não envia o banco de dados sem criptografia."
   },
   "backup_private_only": {
     "status": "unverified",
-    "text": "Peça a cópia numa conversa privada: é toda a base de dados e não deve ir parar a um grupo, nem sequer de administradores."
+    "text": "Peça a cópia em uma conversa privada: ela contém todo o banco de dados e não deve parar em um grupo, nem mesmo de administradores."
   },
   "category_action_add": {
     "status": "unverified",
@@ -77,96 +77,96 @@
   },
   "cmd_backfill": {
     "status": "unverified",
-    "text": "/backfill — ler a pré-visualização web do canal; com «all», atualizar também o que o bot ouviu por si"
+    "text": "/news_backfill — ler a prévia web do canal; com «all», atualizar também o que o bot recebeu por conta própria"
   },
   "cmd_backup_dc": {
     "status": "unverified",
-    "text": "/backup — uma cópia cifrada da base de dados; a resposta é só sua"
+    "text": "/bot backup — uma cópia criptografada do banco de dados; só você vê a resposta"
   },
   "cmd_backup_tg": {
     "status": "unverified",
-    "text": "/backup — uma cópia cifrada da base de dados; apenas em conversas privadas"
+    "text": "/bot_backup — uma cópia criptografada do banco de dados; só em conversas privadas"
   },
   "cmd_go_dc": {
     "status": "unverified",
-    "text": "/go task_id: <número> — iniciar uma tarefa preparada; com dry: true — ver primeiro, sem escrever nada"
+    "text": "/task go task_id: <número> — iniciar uma tarefa preparada; com dry: true — ver antes a prévia, sem gravar nada"
   },
   "cmd_go_tg": {
     "status": "unverified",
-    "text": "/go <número> — iniciar uma tarefa preparada; /go <número> dry — ver primeiro, sem escrever nada"
+    "text": "/task_go <número> — iniciar uma tarefa preparada; /task_go <número> dry — ver antes a prévia, sem gravar nada"
   },
   "cmd_jobs": {
     "status": "unverified",
-    "text": "/jobs — o que está a correr e como acabaram as últimas tarefas"
+    "text": "/task queue — o que está sendo executado e como terminaram as últimas tarefas"
   },
   "cmd_lang_dc": {
     "status": "unverified",
-    "text": "/lang code: <idioma> — o idioma em que o bot lhe responde; sem ele, mostra o atual"
+    "text": "/account lang code: <idioma> — o idioma em que o bot responde a você; sem ele, mostra o atual"
   },
   "cmd_lang_tg": {
     "status": "unverified",
-    "text": "/lang <código> — o idioma em que o bot lhe responde: en, es, pl, pt, ru, uk; /lang sozinho mostra o atual"
+    "text": "/account_lang <código> — o idioma em que o bot responde a você: en, es, pl, pt, ru, uk; /account_lang sozinho mostra o atual"
   },
   "cmd_remwikiadmin_dc": {
     "status": "unverified",
-    "text": "/remwikiadmin user: <quem> — retirar a nomeação"
+    "text": "/wikiadmin remove user: <quem> — retirar a nomeação"
   },
   "cmd_remwikiadmin_tg": {
     "status": "unverified",
-    "text": "/remwikiadmin <@nome ou ID> — retirar a nomeação"
+    "text": "/wikiadmin_remove <@nome ou ID> — retirar a nomeação"
   },
   "cmd_run_dc": {
     "status": "unverified",
-    "text": "/run what: [números ou códigos] — preparar uma execução; o bot pergunta qual wiki, de onde vêm as páginas e o que fazer"
+    "text": "/task run what: [números ou códigos] — preparar uma execução; o bot pergunta qual wiki, de onde vêm as páginas e o que fazer"
   },
   "cmd_run_tg": {
     "status": "unverified",
-    "text": "/run [números ou códigos] — preparar uma execução; o bot pergunta qual wiki, de onde vêm as páginas e o que fazer"
+    "text": "/task_run [números ou códigos] — preparar uma execução; o bot pergunta qual wiki, de onde vêm as páginas e o que fazer"
   },
   "cmd_schedule_dc": {
     "status": "unverified",
-    "text": "/schedule — as execuções repetidas; action: on|off|del com schedule_id: <número> altera uma"
+    "text": "/schedule list — as execuções periódicas; /schedule on|off|remove schedule_id: <número> altera uma"
   },
   "cmd_schedule_tg": {
     "status": "unverified",
-    "text": "/schedule — as execuções repetidas; /schedule on|off|del <número> altera uma"
+    "text": "/schedule_list — as execuções periódicas; /schedule_on, /schedule_off, /schedule_remove <número> altera uma"
   },
   "cmd_status": {
     "status": "unverified",
-    "text": "/status — o estado das notícias e da fila de tarefas"
+    "text": "/bot status — o estado das notícias e da fila de tarefas"
   },
   "cmd_stop_dc": {
     "status": "unverified",
-    "text": "/stop task_id: <número> — parar uma tarefa"
+    "text": "/task stop task_id: <número> — parar uma tarefa"
   },
   "cmd_stop_tg": {
     "status": "unverified",
-    "text": "/stop <número> — parar uma tarefa"
+    "text": "/task_stop <número> — parar uma tarefa"
   },
   "cmd_tasks": {
     "status": "unverified",
-    "text": "/tasks — a lista numerada de tarefas que se podem dar ao bot"
+    "text": "/task list — a lista numerada de tarefas que podem ser dadas ao bot"
   },
   "cmd_update": {
     "status": "unverified",
-    "text": "/update — refazer as notícias agora; com «force», também as imagens"
+    "text": "/news_update — refazer as notícias agora; com «force», também as imagens"
   },
   "cmd_wikiadmin_dc": {
     "status": "unverified",
-    "text": "/wikiadmin — quem é administrador de wiki; user: <quem> wiki_user: <conta Fandom> nomeia um"
+    "text": "/wikiadmin list — quem é administrador de wiki; /wikiadmin add user: <quem> wiki_user: <conta do Fandom> nomeia um"
   },
   "cmd_wikiadmin_tg": {
     "status": "unverified",
-    "text": "/wikiadmin — quem é administrador de wiki; /wikiadmin <@nome ou ID> <conta Fandom> nomeia um"
+    "text": "/wikiadmin_list — quem é administrador de wiki; /wikiadmin_add <@nome ou ID> <conta do Fandom> nomeia um"
   },
-  "cmd_claimwikiadmin_tg": {"status": "unverified", "text": "/claimwikiadmin — verifica o teu convite no Telegram ou mostra o teu ID numérico"},
+  "cmd_claimwikiadmin_tg": {"status": "unverified", "text": "/wikiadmin_claim — verifica seu convite no Telegram ou mostra seu ID numérico"},
   "command_failed": {
     "status": "unverified",
-    "text": "O comando não funcionou — os detalhes estão no registo do bot."
+    "text": "O comando não funcionou — os detalhes estão no registro do bot."
   },
   "dialog_bad_choice": {
     "status": "unverified",
-    "text": "Não há tal número na lista. Responda com um deles."
+    "text": "Esse número não está na lista. Responda com um dos números dela."
   },
   "dialog_bad_flags": {
     "status": "unverified",
@@ -178,11 +178,11 @@
   },
   "dialog_bad_time": {
     "status": "unverified",
-    "text": "A hora escreve-se «HH:MM», por exemplo «20:00»."
+    "text": "O horário é escrito como «HH:MM», por exemplo «20:00»."
   },
   "dialog_bad_value": {
     "status": "unverified",
-    "text": "Não percebi a resposta. Tente outra vez."
+    "text": "Não entendi a resposta. Tente de novo."
   },
   "dialog_bad_weekdays": {
     "status": "unverified",
@@ -202,11 +202,11 @@
   },
   "dialog_limit": {
     "status": "unverified",
-    "text": "No máximo quantas páginas? «0» significa todas."
+    "text": "Quantas páginas no máximo? «0» significa todas."
   },
   "dialog_namespaces": {
     "status": "unverified",
-    "text": "De que espaços nominais tirar as páginas? Números separados por vírgulas, por exemplo «0, 14»: 0 — artigos, 2 — utilizadores, 4 — páginas do projeto, 6 — ficheiros, 10 — predefinições, 14 — categorias, 828 — módulos. «todos» — todos os espaços nominais."
+    "text": "De quais espaços nominais tirar as páginas? Números separados por vírgulas, por exemplo «0, 14»: 0 — artigos, 2 — usuários, 4 — páginas do projeto, 6 — arquivos, 10 — predefinições, 14 — categorias, 828 — módulos. «todos» — todos os espaços nominais."
   },
   "dialog_opened": {
     "status": "unverified",
@@ -222,27 +222,27 @@
   },
   "dialog_source_argument_backlinks": {
     "status": "unverified",
-    "text": "A que página devem ligar?"
+    "text": "Para qual página elas devem ter link?"
   },
   "dialog_source_argument_category": {
     "status": "unverified",
-    "text": "Que categoria? Sem o prefixo."
+    "text": "Qual categoria? Sem o prefixo."
   },
   "dialog_source_argument_fileuse": {
     "status": "unverified",
-    "text": "Que ficheiro? Sem o prefixo."
+    "text": "Qual arquivo? Sem o prefixo."
   },
   "dialog_source_argument_links": {
     "status": "unverified",
-    "text": "De que página tirar as ligações?"
+    "text": "De qual página tirar os links?"
   },
   "dialog_source_argument_pairs": {
     "status": "unverified",
-    "text": "Envie as renomeações, uma por linha: título_antigo título_novo. Um espaço no título escreve-se com um sublinhado; no Discord envolva a lista toda em ``` para não ficar em itálico."
+    "text": "Envie as renomeações, uma por linha: título_antigo título_novo. Um espaço no título é escrito como sublinhado; no Discord, coloque a lista toda entre ``` para ela não virar itálico."
   },
   "dialog_source_argument_prefix": {
     "status": "unverified",
-    "text": "Por que começa o título?"
+    "text": "Como começa o título?"
   },
   "dialog_source_argument_search": {
     "status": "unverified",
@@ -250,7 +250,7 @@
   },
   "dialog_source_argument_template": {
     "status": "unverified",
-    "text": "Que predefinição? Sem o prefixo."
+    "text": "Qual predefinição? Sem o prefixo."
   },
   "dialog_source_argument_titles": {
     "status": "unverified",
@@ -258,7 +258,7 @@
   },
   "dialog_summary": {
     "status": "unverified",
-    "text": "O resumo da edição? «0» e o bot escreve o que fez de facto."
+    "text": "O resumo da edição? «0» e o bot escreve o que realmente fez."
   },
   "dialog_when": {
     "status": "unverified",
@@ -266,7 +266,7 @@
   },
   "dialog_when_minutes": {
     "status": "unverified",
-    "text": "A que minutos da hora? Por exemplo «0,30»."
+    "text": "Em quais minutos da hora? Por exemplo «0,30»."
   },
   "dialog_when_time": {
     "status": "unverified",
@@ -274,15 +274,15 @@
   },
   "dialog_when_weekdays": {
     "status": "unverified",
-    "text": "Em que dias da semana? Números separados por vírgulas: 1 — segunda-feira … 7 — domingo. Por exemplo «1, 4»."
+    "text": "Em quais dias da semana? Números separados por vírgulas: 1 — segunda-feira … 7 — domingo. Por exemplo «1, 4»."
   },
   "dialog_wiki": {
     "status": "unverified",
-    "text": "Em que wiki? O domínio completo, por exemplo telepedia.fandom.com/ru — uma ligação a um artigo também serve."
+    "text": "Em qual wiki? O domínio completo, por exemplo telepedia.fandom.com/ru — um link para um artigo também serve."
   },
   "dialog_wiki_checking": {
     "status": "unverified",
-    "text": "A verificar a wiki…"
+    "text": "Verificando a wiki…"
   },
   "dialog_wiki_failed": {
     "status": "unverified",
@@ -290,7 +290,7 @@
   },
   "error_addtext_no_text": {
     "status": "unverified",
-    "text": "Não foi indicado o texto a acrescentar."
+    "text": "O texto a adicionar não foi informado."
   },
   "error_bad_regex": {
     "status": "unverified",
@@ -298,27 +298,27 @@
   },
   "error_category_no_name": {
     "status": "unverified",
-    "text": "Não foi indicada a categoria."
+    "text": "A categoria não foi informada."
   },
   "error_category_no_target": {
     "status": "unverified",
-    "text": "Não foi indicado para que categoria mover."
+    "text": "A categoria de destino não foi informada."
   },
   "error_delete_no_reason": {
     "status": "unverified",
-    "text": "Para eliminar é preciso um motivo: vai para o registo de eliminações. Indique-o como resumo da edição."
+    "text": "Para excluir é preciso um motivo: ele vai para o registro de exclusões. Informe-o como resumo da edição."
   },
   "error_delinker_log": {
     "status": "unverified",
-    "text": "Não foi possível ler o registo de eliminações: {error}"
+    "text": "Não foi possível ler o registro de exclusões: {error}"
   },
   "error_graph_no_root": {
     "status": "unverified",
-    "text": "Não foi indicada a categoria por onde começar."
+    "text": "A categoria inicial não foi informada."
   },
   "error_image_no_file": {
     "status": "unverified",
-    "text": "Não foi indicado o ficheiro a trocar ou retirar."
+    "text": "O arquivo a trocar ou remover não foi informado."
   },
   "error_interwiki_map": {
     "status": "unverified",
@@ -326,11 +326,11 @@
   },
   "error_move_list_source": {
     "status": "unverified",
-    "text": "Renomear por lista tira de uma só lista as páginas e os novos títulos — escolha a origem de páginas «{source}»."
+    "text": "A renomeação por lista tira de uma só lista as páginas e os novos títulos — escolha a origem de páginas «{source}»."
   },
   "error_move_no_argument": {
     "status": "unverified",
-    "text": "Não foi indicado o que acrescentar, retirar ou procurar no título."
+    "text": "Não foi informado o que adicionar, remover ou procurar no título."
   },
   "error_move_no_pairs": {
     "status": "unverified",
@@ -338,15 +338,15 @@
   },
   "error_no_mechanics": {
     "status": "unverified",
-    "text": "A tarefa ficou sem nenhuma mecânica."
+    "text": "Não restou nenhuma mecânica na tarefa."
   },
   "error_replace_no_find": {
     "status": "unverified",
-    "text": "Não foi indicado o que procurar."
+    "text": "Não foi informado o que procurar."
   },
   "error_revert_no_user": {
     "status": "unverified",
-    "text": "Não foi indicado de quem desfazer as edições."
+    "text": "Não foi informado de quem desfazer as edições."
   },
   "error_source_needs_argument": {
     "status": "unverified",
@@ -358,7 +358,7 @@
   },
   "error_templatecount_none": {
     "status": "unverified",
-    "text": "Não foi indicada nenhuma predefinição."
+    "text": "Nenhuma predefinição foi informada."
   },
   "error_unknown_mechanics": {
     "status": "unverified",
@@ -370,7 +370,7 @@
   },
   "error_unlink_no_title": {
     "status": "unverified",
-    "text": "Não foi indicada a página cujas ligações retirar."
+    "text": "A página cujos links devem ser removidos não foi informada."
   },
   "error_wiki_bad_address": {
     "status": "unverified",
@@ -382,15 +382,15 @@
   },
   "error_wiki_empty": {
     "status": "unverified",
-    "text": "Não foi indicada a wiki."
+    "text": "A wiki não foi informada."
   },
   "error_wiki_no_lang": {
     "status": "unverified",
-    "text": "Não foi indicada a secção de idioma da wiki {family}."
+    "text": "A seção de idioma da wiki {family} não foi informada."
   },
   "error_wiki_no_section": {
     "status": "unverified",
-    "text": "A wiki {family} não tem a secção «{lang}»; tem: {langs}."
+    "text": "A wiki {family} não tem a seção «{code}»; tem: {langs}."
   },
   "error_wiki_not_mediawiki": {
     "status": "unverified",
@@ -398,7 +398,7 @@
   },
   "error_wiki_unknown_family": {
     "status": "unverified",
-    "text": "O bot não conhece a wiki «{family}» — indique o domínio completo."
+    "text": "O bot não conhece a wiki «{family}» — informe o domínio completo."
   },
   "family_file_conflict": {
     "status": "verified",
@@ -426,15 +426,15 @@
   },
   "flag_extra_components": {
     "status": "unverified",
-    "text": "os componentes estrangeiros discutíveis (веб-, топ- e os restantes)"
+    "text": "os componentes estrangeiros discutíveis (веб-, топ- e os demais)"
   },
   "flag_fix_labels": {
     "status": "unverified",
-    "text": "corrigir também os rótulos das ligações [[Alvo|rótulo]]"
+    "text": "corrigir também os rótulos dos links [[Destino|rótulo]]"
   },
   "flag_iw_sort_only": {
     "status": "unverified",
-    "text": "não acrescentar nada: apenas mover o bloco para o fim da página e ordená-lo"
+    "text": "não adicionar nada: só mover o bloco para o fim da página e ordená-lo"
   },
   "flag_list_categories": {
     "status": "unverified",
@@ -466,7 +466,7 @@
   },
   "flag_no_typos": {
     "status": "unverified",
-    "text": "sem a lista de gralhas, só as regras ortográficas"
+    "text": "sem a lista de erros de digitação, só as regras ortográficas"
   },
   "flag_nocase": {
     "status": "unverified",
@@ -474,11 +474,11 @@
   },
   "flag_piv_solid": {
     "status": "unverified",
-    "text": "separar o «пів» junto (півгодини -> пів години)"
+    "text": "separar o «пів» junto (півгодини → пів години)"
   },
   "flag_protect": {
     "status": "unverified",
-    "text": "não mexer em ligações, predefinições, tabelas nem nomes de ficheiros"
+    "text": "não mexer em links, predefinições, tabelas nem nomes de arquivos"
   },
   "flag_punct_commas": {
     "status": "unverified",
@@ -492,17 +492,13 @@
     "status": "unverified",
     "text": "tipografia: reticências, sinais repetidos"
   },
-  "flag_quotes": {
-    "status": "unverified",
-    "text": "aspas retas para «angulares» (arriscado com um número ímpar delas)"
-  },
   "flag_regex": {
     "status": "unverified",
     "text": "expressão regular (\\1, \\2 funcionam na substituição)"
   },
   "flag_rollback": {
     "status": "unverified",
-    "text": "por reversão rápida (mais rápido, requer o direito de rollback)"
+    "text": "por reversão rápida (mais rápido; se o bot não tiver o direito de reversão, ele desfaz com edições normais)"
   },
   "flag_skip_refs": {
     "status": "unverified",
@@ -518,11 +514,11 @@
   },
   "flag_unlink_bold": {
     "status": "unverified",
-    "text": "pôr o texto a negrito em vez da ligação"
+    "text": "colocar o texto em negrito no lugar do link"
   },
   "go_usage": {
     "status": "unverified",
-    "text": "Como funciona: /go <número da tarefa> executa, /go <número> dry pré-visualiza sem editar."
+    "text": "Como funciona: /task_go <número da tarefa> executa, /task_go <número> dry mostra a prévia sem editar."
   },
   "grant_createeditmovepage": {
     "status": "verified",
@@ -562,11 +558,11 @@
   },
   "graph_shape_dot": {
     "status": "unverified",
-    "text": "um ficheiro .dot para o Graphviz"
+    "text": "um arquivo .dot para o Graphviz"
   },
   "graph_shape_tree": {
     "status": "unverified",
-    "text": "uma lista indentada"
+    "text": "uma lista com recuos"
   },
   "help_access": {
     "status": "unverified",
@@ -574,7 +570,7 @@
   },
   "help_footer": {
     "status": "unverified",
-    "text": "Os comandos são para os administradores do bot; o trabalho na wiki também para os administradores de wiki com permissões nessa wiki."
+    "text": "Os comandos de acesso são para os administradores do bot. O trabalho na wiki é para eles, para os administradores de wiki onde tiverem permissões e para os patrocinadores nas wikis que vincularam; os dois últimos só podem pedir o que poderiam fazer lá por conta própria."
   },
   "help_intro": {
     "status": "unverified",
@@ -590,7 +586,7 @@
   },
   "help_you": {
     "status": "unverified",
-    "text": "As suas definições"
+    "text": "Suas configurações"
   },
   "job_archive": {
     "status": "unverified",
@@ -626,7 +622,7 @@
   },
   "jobs_header": {
     "status": "unverified",
-    "text": "A correr agora: {running}\nNa fila: {waiting}"
+    "text": "Em execução agora: {running}\nNa fila: {waiting}"
   },
   "jobs_task": {
     "status": "unverified",
@@ -638,11 +634,11 @@
   },
   "lang_current": {
     "status": "unverified",
-    "text": "Idioma das respostas do bot para si: {name}. Para mudar: {how}. Disponíveis: {langs}."
+    "text": "Idioma das respostas do bot para você: {name}. Para mudar: {how}. Disponíveis: {langs}."
   },
   "lang_set": {
     "status": "unverified",
-    "text": "Feito. Idioma das respostas do bot: {name}."
+    "text": "Pronto. Idioma das respostas do bot: {name}."
   },
   "lang_unknown": {
     "status": "unverified",
@@ -670,7 +666,7 @@
   },
   "mech_category_graph_desc": {
     "status": "unverified",
-    "text": "a árvore de subcategorias a partir de uma: em texto ou num ficheiro .dot"
+    "text": "a árvore de subcategorias a partir de uma: em texto ou em um arquivo .dot"
   },
   "mech_cosmetic": {
     "status": "unverified",
@@ -678,39 +674,39 @@
   },
   "mech_cosmetic_desc": {
     "status": "unverified",
-    "text": "só a marcação, sem mexer nas palavras: espaços nos títulos, indentação, linhas em branco a mais, travessão em vez de hífen"
+    "text": "só a marcação, sem mexer nas palavras: espaços nos títulos, recuos, linhas em branco a mais, travessão no lugar do hífen"
   },
   "mech_delete": {
     "status": "unverified",
-    "text": "Eliminar páginas"
+    "text": "Excluir páginas"
   },
   "mech_delete_desc": {
     "status": "unverified",
-    "text": "elimina as páginas de uma lista"
+    "text": "exclui as páginas de uma lista"
   },
   "mech_delinker": {
     "status": "unverified",
-    "text": "Ficheiros eliminados"
+    "text": "Arquivos excluídos"
   },
   "mech_delinker_desc": {
     "status": "unverified",
-    "text": "retira das páginas os ficheiros já eliminados da wiki; não mexe nas ligações para páginas"
+    "text": "remove das páginas os arquivos já excluídos da wiki; não mexe nos links para páginas"
   },
   "mech_image": {
     "status": "unverified",
-    "text": "Ficheiros nos artigos"
+    "text": "Arquivos nos artigos"
   },
   "mech_image_desc": {
     "status": "unverified",
-    "text": "substitui um ficheiro por outro ou retira-o das páginas"
+    "text": "substitui um arquivo por outro ou o remove das páginas"
   },
   "mech_interwiki": {
     "status": "unverified",
-    "text": "Ligações interlínguas"
+    "text": "Links interlínguas"
   },
   "mech_interwiki_desc": {
     "status": "unverified",
-    "text": "completar as ligações para outras versões de idioma, reuni-las no fim e ordená-las — ou construir uma tabela de artigos correspondentes para revisão e colocar as ligações a partir dela"
+    "text": "completar os links para outras versões de idioma, reuni-los no fim e ordená-los — ou montar uma tabela de artigos correspondentes para revisão e colocar os links a partir dela"
   },
   "mech_listpages": {
     "status": "unverified",
@@ -718,7 +714,7 @@
   },
   "mech_listpages_desc": {
     "status": "unverified",
-    "text": "escrever a lista de páginas num ficheiro; não altera nada"
+    "text": "salvar a lista de páginas em um arquivo; não altera nada"
   },
   "mech_movepages": {
     "status": "unverified",
@@ -734,7 +730,7 @@
   },
   "mech_pravopys_uk_desc": {
     "status": "unverified",
-    "text": "§35, §36 e §126 da ortografia ucraniana de 2019, e gralhas de uma lista de 172 regras"
+    "text": "§35, §36 e §126 da ortografia ucraniana de 2019, e erros de digitação de uma lista de 172 regras"
   },
   "mech_protect": {
     "status": "unverified",
@@ -742,7 +738,7 @@
   },
   "mech_protect_desc": {
     "status": "unverified",
-    "text": "protege as páginas de edição, de renomeação e do envio de uma nova versão de um ficheiro, ou retira a proteção"
+    "text": "protege as páginas contra edição, renomeação e envio de uma nova versão de um arquivo, ou remove a proteção"
   },
   "mech_punct_ru": {
     "status": "unverified",
@@ -758,7 +754,7 @@
   },
   "mech_redirect_desc": {
     "status": "unverified",
-    "text": "corrige os redirecionamentos duplos, aponta as ligações diretamente ao destino, encontra os que não levam a lado nenhum"
+    "text": "corrige os redirecionamentos duplos, aponta os links diretamente para o destino, encontra os que não levam a lugar nenhum"
   },
   "mech_replace": {
     "status": "unverified",
@@ -774,7 +770,7 @@
   },
   "mech_revertbot_desc": {
     "status": "unverified",
-    "text": "desfaz as últimas edições consecutivas de uma mesma conta"
+    "text": "desfaz as últimas edições consecutivas de uma mesma conta; quem pede precisa do direito de reversão nessa wiki"
   },
   "mech_templatecount": {
     "status": "unverified",
@@ -782,7 +778,7 @@
   },
   "mech_templatecount_desc": {
     "status": "unverified",
-    "text": "quantas páginas usam um modelo, vários de uma vez; a lista em si a pedido"
+    "text": "quantas páginas usam uma predefinição, várias de uma vez; a lista em si, a pedido"
   },
   "mech_typos_ru": {
     "status": "unverified",
@@ -790,15 +786,15 @@
   },
   "mech_typos_ru_desc": {
     "status": "unverified",
-    "text": "corrige gralhas com uma lista de 607 regras; os espaços junto aos sinais vêm incluídos, as vírgulas e a cosmética a pedido"
+    "text": "corrige erros de digitação com uma lista de 607 regras; os espaços junto aos sinais estão incluídos, as vírgulas e a cosmética, a pedido"
   },
   "mech_unlink": {
     "status": "unverified",
-    "text": "Remover ligações"
+    "text": "Remover links"
   },
   "mech_unlink_desc": {
     "status": "unverified",
-    "text": "remover as ligações para uma página e deixar o texto"
+    "text": "remover os links para uma página e deixar o texto"
   },
   "move_mode_list": {
     "status": "unverified",
@@ -830,19 +826,19 @@
   },
   "not_admin": {
     "status": "unverified",
-    "text": "Este comando é apenas para os administradores do bot."
+    "text": "Este comando é para os administradores do bot. O trabalho na wiki também está aberto aos administradores de wiki e, nas comunidades que vincularam, aos patrocinadores."
   },
   "note_delinker_count": {
     "status": "unverified",
-    "text": "Ficheiros eliminados no período: {count}"
+    "text": "Arquivos excluídos no período: {count}"
   },
   "note_delinker_none": {
     "status": "unverified",
-    "text": "Nesse período não se eliminou nenhum ficheiro — não há nada a retirar."
+    "text": "Nenhum arquivo foi excluído nesse período — não há nada a remover."
   },
   "note_graph_cut": {
     "status": "unverified",
-    "text": "A árvore foi cortada em {count} categorias."
+    "text": "A árvore foi cortada ao chegar a {count} categorias."
   },
   "note_graph_size": {
     "status": "unverified",
@@ -850,11 +846,11 @@
   },
   "note_interwiki_clash": {
     "status": "unverified",
-    "text": "«{title}» liga duas vezes o mesmo idioma — fica como está."
+    "text": "«{title}» tem dois links para o mesmo idioma — fica como está."
   },
   "note_interwiki_elsewhere": {
     "status": "unverified",
-    "text": "Noutro host: {langs} — o bot lê-as sem iniciar sessão."
+    "text": "Em outro host: {langs} — o bot as lê sem fazer login."
   },
   "note_interwiki_langs": {
     "status": "unverified",
@@ -862,7 +858,7 @@
   },
   "note_interwiki_none": {
     "status": "unverified",
-    "text": "Esta wiki não declara nenhuma versão de idioma — não há para onde ligar."
+    "text": "Esta wiki não declara nenhuma versão de idioma — não há para onde criar links."
   },
   "note_interwiki_unreachable": {
     "status": "unverified",
@@ -874,7 +870,7 @@
   },
   "note_no_pages": {
     "status": "unverified",
-    "text": "Esta origem não encontrou nenhuma página."
+    "text": "Nenhuma página foi encontrada nesta origem."
   },
   "note_redirect_broken": {
     "status": "unverified",
@@ -890,15 +886,15 @@
   },
   "page_delete_gone": {
     "status": "unverified",
-    "text": "a página já não existe"
+    "text": "a página não existe mais"
   },
   "page_delete_talk_kept": {
     "status": "unverified",
-    "text": "a página foi eliminada, a discussão não: {error}"
+    "text": "a página foi excluída, a discussão não: {error}"
   },
   "page_delete_will": {
     "status": "unverified",
-    "text": "seria eliminada"
+    "text": "seria excluída"
   },
   "page_move_empty": {
     "status": "unverified",
@@ -914,11 +910,11 @@
   },
   "page_next": {
     "status": "unverified",
-    "text": "Seguinte ▶"
+    "text": "Próxima ▶"
   },
   "page_not_yours": {
     "status": "unverified",
-    "text": "Estas páginas pertencem a quem executou o comando — execute-o você mesmo para as poder navegar."
+    "text": "Estas páginas pertencem a quem executou o comando — execute-o você mesmo para navegar por elas."
   },
   "page_of": {
     "status": "unverified",
@@ -962,7 +958,7 @@
   },
   "pageset_backlinks": {
     "status": "unverified",
-    "text": "as páginas que ligam a uma dada página"
+    "text": "as páginas que têm link para uma determinada página"
   },
   "pageset_category": {
     "status": "unverified",
@@ -970,11 +966,11 @@
   },
   "pageset_fileuse": {
     "status": "unverified",
-    "text": "as páginas que usam um ficheiro"
+    "text": "as páginas que usam um arquivo"
   },
   "pageset_links": {
     "status": "unverified",
-    "text": "as páginas a que uma dada página liga"
+    "text": "as páginas para as quais uma determinada página tem link"
   },
   "pageset_new": {
     "status": "unverified",
@@ -986,7 +982,7 @@
   },
   "pageset_prefix": {
     "status": "unverified",
-    "text": "as páginas cujo título começa por"
+    "text": "as páginas cujo título começa com"
   },
   "pageset_recent": {
     "status": "unverified",
@@ -1002,7 +998,7 @@
   },
   "pageset_titles": {
     "status": "unverified",
-    "text": "uma lista de títulos que eu enviarei"
+    "text": "uma lista de títulos que vou enviar"
   },
   "param_add_flags": {
     "status": "unverified",
@@ -1010,7 +1006,7 @@
   },
   "param_add_text": {
     "status": "unverified",
-    "text": "Que texto adicionar? Podem ser várias linhas."
+    "text": "Qual texto adicionar? Podem ser várias linhas."
   },
   "param_add_where": {
     "status": "unverified",
@@ -1022,11 +1018,11 @@
   },
   "param_category_name": {
     "status": "unverified",
-    "text": "Que categoria? Sem o prefixo «Categoria:»."
+    "text": "Qual categoria? Sem o prefixo «Categoria:»."
   },
   "param_category_to": {
     "status": "unverified",
-    "text": "Mudar para que categoria?"
+    "text": "Trocar por qual categoria?"
   },
   "param_cosmetic_flags": {
     "status": "unverified",
@@ -1034,15 +1030,15 @@
   },
   "param_delete_flags": {
     "status": "unverified",
-    "text": "Que mais eliminar?"
+    "text": "O que mais excluir?"
   },
   "param_delinker_days": {
     "status": "unverified",
-    "text": "Quantos dias do registo de eliminações ler?"
+    "text": "Quantos dias do registro de exclusões ler?"
   },
   "param_find": {
     "status": "unverified",
-    "text": "O que procurar? (Texto simples ou expressão regular — ligada por uma opção abaixo.)"
+    "text": "O que procurar? (Texto simples ou expressão regular — ativada por uma opção abaixo.)"
   },
   "param_graph_depth": {
     "status": "unverified",
@@ -1050,23 +1046,23 @@
   },
   "param_graph_root": {
     "status": "unverified",
-    "text": "Começar em que categoria? Sem o prefixo."
+    "text": "Começar por qual categoria? Sem o prefixo."
   },
   "param_graph_shape": {
     "status": "unverified",
-    "text": "Em que forma?"
+    "text": "Em qual formato?"
   },
   "param_image_from": {
     "status": "unverified",
-    "text": "Que ficheiro trocar ou remover? Sem o prefixo «Ficheiro:»."
+    "text": "Qual arquivo trocar ou remover? Sem o prefixo «Arquivo:»."
   },
   "param_image_to": {
     "status": "unverified",
-    "text": "Trocar por que ficheiro? «0» remove-o de todo."
+    "text": "Trocar por qual arquivo? «0» o remove por completo."
   },
   "param_interwiki_flags": {
     "status": "unverified",
-    "text": "Como tratar as ligações interlínguas?"
+    "text": "Como tratar os links interlínguas?"
   },
   "param_list_flags": {
     "status": "unverified",
@@ -1078,7 +1074,7 @@
   },
   "param_move_flags": {
     "status": "unverified",
-    "text": "Que mais deve fazer a movimentação?"
+    "text": "O que mais fazer ao mover?"
   },
   "param_move_mode": {
     "status": "unverified",
@@ -1086,7 +1082,7 @@
   },
   "param_move_to": {
     "status": "unverified",
-    "text": "Substituir o encontrado no título por quê? \\1, \\2 funcionam; «0» remove o encontrado."
+    "text": "Pelo que substituir o trecho encontrado no título? \\1, \\2 funcionam; «0» remove o trecho."
   },
   "param_pravopys_uk_flags": {
     "status": "unverified",
@@ -1094,7 +1090,7 @@
   },
   "param_protect_expiry": {
     "status": "unverified",
-    "text": "Por quanto tempo? «infinite» significa para sempre."
+    "text": "Por quanto tempo? «infinite» significa por tempo indeterminado."
   },
   "param_protect_level": {
     "status": "unverified",
@@ -1114,7 +1110,7 @@
   },
   "param_replace": {
     "status": "unverified",
-    "text": "Substituir por quê? «0» apaga o que foi encontrado."
+    "text": "Substituir pelo quê? «0» apaga o que foi encontrado."
   },
   "param_replace_flags": {
     "status": "unverified",
@@ -1130,51 +1126,51 @@
   },
   "param_template_flags": {
     "status": "unverified",
-    "text": "Que mais é preciso?"
+    "text": "O que mais é preciso?"
   },
   "param_templates": {
     "status": "unverified",
-    "text": "Que predefinições contar? Separadas por vírgulas, sem «Predefinição:»."
+    "text": "Quais predefinições contar? Separadas por vírgulas, sem «Predefinição:»."
   },
   "param_typos_ru_flags": {
     "status": "unverified",
-    "text": "Que mais fazer além dos erros de escrita?"
+    "text": "O que mais fazer além dos erros de digitação?"
   },
   "param_unlink_flags": {
     "status": "unverified",
-    "text": "O que fazer com o texto da ligação?"
+    "text": "O que fazer com o texto do link?"
   },
   "param_unlink_title": {
     "status": "unverified",
-    "text": "A que página remover as ligações?"
+    "text": "Remover os links para qual página?"
   },
   "presence_busy": {
     "status": "unverified",
-    "text": "A trabalhar: {job}"
+    "text": "Trabalhando: {job}"
   },
   "presence_editing": {
     "status": "unverified",
-    "text": "A editar {wiki}"
+    "text": "Editando {wiki}"
   },
   "presence_idle": {
     "status": "unverified",
-    "text": "À espera de trabalho"
+    "text": "Aguardando trabalho"
   },
   "presence_news": {
     "status": "unverified",
-    "text": "A atualizar as notícias da TeleRadiopedia"
+    "text": "Atualizando as notícias da TeleRadiopedia"
   },
   "presence_next": {
     "status": "unverified",
-    "text": "A seguir: {job}, daqui a {when}."
+    "text": "A seguir: {job}, em {when}."
   },
   "presence_next_run": {
     "status": "unverified",
-    "text": "A seguir: uma execução em {wiki}, daqui a {when}."
+    "text": "A seguir: uma execução em {wiki}, em {when}."
   },
   "protect_level_all": {
     "status": "unverified",
-    "text": "a todos — ou seja, levantar a proteção"
+    "text": "a todos — ou seja, remover a proteção"
   },
   "protect_level_autoconfirmed": {
     "status": "unverified",
@@ -1194,15 +1190,15 @@
   },
   "protect_what_upload": {
     "status": "unverified",
-    "text": "enviar uma nova versão do ficheiro (para ficheiros, o essencial)"
+    "text": "enviar uma nova versão do arquivo (para arquivos, o principal)"
   },
   "queue_place": {
     "status": "unverified",
-    "text": "A tarefa {id} está na fila: lugar {position}."
+    "text": "A tarefa {id} está na fila: posição {position}."
   },
   "queue_place_eta": {
     "status": "unverified",
-    "text": "A tarefa {id} está na fila: lugar {position}. Deve começar em cerca de {eta}."
+    "text": "A tarefa {id} está na fila: posição {position}. Deve começar em cerca de {eta}."
   },
   "redirect_mode_broken": {
     "status": "unverified",
@@ -1214,15 +1210,23 @@
   },
   "redirect_mode_links": {
     "status": "unverified",
-    "text": "apontar as ligações que passam por um redirecionamento ao destino"
+    "text": "apontar para o destino os links que passam por um redirecionamento"
   },
   "refusal_bot_no_status": {
     "status": "unverified",
-    "text": "Em {wiki} o bot não tem o estatuto de bot, nem o de moderador de conteúdo, nem o de administrador{current}. Sem um deles não começa a trabalhar: cem edições de uma conta sem estatuto é o que dá bloqueio."
+    "text": "Em {wiki} o bot não tem o status de bot, nem o de moderador de conteúdo, nem o de administrador{current}. Sem um deles ele não começa a trabalhar: cem edições de uma conta sem status são motivo de bloqueio."
+  },
+  "refusal_caller_missing_basic_rights": {
+    "status": "unverified",
+    "text": "{user} não tem em {wiki} os direitos de um usuário comum que isto exige, por isso o bot não o fará em seu nome."
+  },
+  "refusal_caller_missing_rights": {
+    "status": "unverified",
+    "text": "{user} não pode fazer isto em {wiki} por conta própria{current}, por isso o bot não o fará em seu nome. É preciso o status: {groups}."
   },
   "refusal_caller_no_standing": {
     "status": "unverified",
-    "text": "{user} não tem direitos especiais em {wiki}{current}. Só quem tiver nessa wiki um destes estatutos pode pôr o bot a trabalhar lá: {groups}."
+    "text": "{user} não tem direitos especiais em {wiki}{current}. Só quem tem nessa wiki um destes status pode colocar o bot para trabalhar lá: {groups}."
   },
   "refusal_current_groups": {
     "status": "unverified",
@@ -1230,11 +1234,19 @@
   },
   "refusal_no_fandom_account": {
     "status": "unverified",
-    "text": "A sua conta do Fandom não está registada — peça a um administrador do bot que o nomeie de novo, indicando o nome da conta."
+    "text": "Sua conta do Fandom não está registrada — peça a um administrador do bot que nomeie você de novo, informando o nome da conta."
   },
   "refusal_rights_unreadable": {
     "status": "unverified",
-    "text": "Não foi possível verificar os seus direitos em {wiki}: {error}"
+    "text": "Não foi possível verificar seus direitos em {wiki}: {error}"
+  },
+  "refusal_starter": {
+    "status": "unverified",
+    "text": "A tarefa foi iniciada por {who}, que não pode executá-la lá: {reason}"
+  },
+  "refusal_starter_not_appointed": {
+    "status": "unverified",
+    "text": "A tarefa foi iniciada por {who}, que não é mais administrador de wiki no bot; só um administrador nomeado pode iniciar a tarefa de outra pessoa."
   },
   "report_diff_done": {
     "status": "unverified",
@@ -1242,7 +1254,7 @@
   },
   "report_diff_dry": {
     "status": "unverified",
-    "text": "Pré-visualização das edições (nada foi escrito)"
+    "text": "Prévia das edições (nada foi gravado)"
   },
   "report_diff_wiki": {
     "status": "unverified",
@@ -1290,23 +1302,23 @@
   },
   "run_unknown": {
     "status": "unverified",
-    "text": "Não existe tal mecânica: {what}. A lista completa é /tasks."
+    "text": "Não existe tal mecânica: {what}. A lista completa é /task list."
   },
   "schedule_already_decided": {
     "status": "unverified",
-    "text": "O agendamento {id} já foi decidido, ou já não existe."
+    "text": "O agendamento {id} já foi decidido ou não existe mais."
   },
   "schedule_approval_request": {
     "status": "unverified",
-    "text": "Pedido de execução periódica {id} de {who} ({platform}).\nWiki: {wiki}\nMecânicas: {mechanics}\nQuando: {when}\nResumo da edição: {summary}\nPôr a correr?"
+    "text": "Pedido de execução periódica {id} de {who} ({platform}).\nWiki: {wiki}\nMecânicas: {mechanics}\nQuando: {when}\nResumo da edição: {summary}\nAprovar a execução?"
   },
   "schedule_approval_unavailable": {
     "status": "unverified",
-    "text": "Aqui as execuções periódicas só começam depois de aprovadas por um administrador do bot, e não há canal onde lhe perguntar. O agendamento não foi criado — contacte um administrador do bot."
+    "text": "Aqui as execuções periódicas só começam depois de aprovadas por um administrador do bot, e não há canal para perguntar a ele. O agendamento não foi criado — fale com um administrador do bot."
   },
   "schedule_approved": {
     "status": "unverified",
-    "text": "A execução periódica {id} foi aprovada e vai correr: {wiki}, {mechanics}, {when}."
+    "text": "A execução periódica {id} foi aprovada e será executada: {wiki}, {mechanics}, {when}."
   },
   "schedule_approved_by": {
     "status": "unverified",
@@ -1334,19 +1346,19 @@
   },
   "schedule_deleted": {
     "status": "unverified",
-    "text": "Agendamento {id} eliminado."
+    "text": "Agendamento {id} excluído."
   },
   "schedule_empty": {
     "status": "unverified",
-    "text": "Não há execuções regulares."
+    "text": "Não há execuções periódicas."
   },
   "schedule_header": {
     "status": "unverified",
-    "text": "Execuções regulares:"
+    "text": "Execuções periódicas:"
   },
   "schedule_hourly": {
     "status": "unverified",
-    "text": "a cada hora aos minutos {minutes}"
+    "text": "a cada hora, nos minutos {minutes}"
   },
   "schedule_line": {
     "status": "unverified",
@@ -1362,7 +1374,7 @@
   },
   "schedule_pending": {
     "status": "unverified",
-    "text": "O agendamento {id} ({wiki}, {mechanics}, {when}) foi enviado a um administrador do bot para aprovação. Não será executado até ser aprovado; o bot comunicar-lhe-á a decisão em mensagem privada."
+    "text": "O agendamento {id} ({wiki}, {mechanics}, {when}) foi enviado a um administrador do bot para aprovação. Ele não será executado até ser aprovado; o bot avisará você da decisão por mensagem direta."
   },
   "schedule_rejected": {
     "status": "unverified",
@@ -1382,7 +1394,7 @@
   },
   "schedule_state_pending": {
     "status": "unverified",
-    "text": "a aguardar aprovação"
+    "text": "aguardando aprovação"
   },
   "schedule_summary_by_bot": {
     "status": "unverified",
@@ -1394,19 +1406,19 @@
   },
   "schedule_usage_discord": {
     "status": "unverified",
-    "text": "Como funciona: /schedule lista; /schedule action: on|off|del schedule_id: <número> altera um."
+    "text": "Como funciona: /schedule list mostra a lista; /schedule on|off|remove schedule_id: <número> altera uma."
   },
   "schedule_usage_telegram": {
     "status": "unverified",
-    "text": "Como funciona: /schedule lista, /schedule on|off|del <número>."
+    "text": "Como funciona: /schedule_list mostra a lista, /schedule_on, /schedule_off, /schedule_remove <número>."
   },
   "schedule_weekly": {
     "status": "unverified",
-    "text": "às {days} às {time}"
+    "text": "{days}, às {time}"
   },
   "service_archive_done": {
     "status": "unverified",
-    "text": "Arquivo de páginas ({repo}): ficheiros novos — {created}, atualizados — {updated}. Não encontradas na wiki: {missing}. Erros: {errors}"
+    "text": "Arquivo de páginas ({repo}): arquivos novos — {created}, atualizados — {updated}. Não encontradas na wiki: {missing}. Erros: {errors}"
   },
   "service_archive_failed": {
     "status": "unverified",
@@ -1418,7 +1430,7 @@
   },
   "service_archive_stopped": {
     "status": "unverified",
-    "text": "{page}: o GitHub pediu para reduzir a frequência dos pedidos, por isso a passagem parou aqui; as restantes páginas serão guardadas na próxima passagem ({error})"
+    "text": "{page}: o GitHub pediu para reduzir a frequência das solicitações, por isso a passagem parou aqui; as páginas restantes serão salvas na próxima passagem ({error})"
   },
   "service_channel_failed": {
     "status": "unverified",
@@ -1426,7 +1438,7 @@
   },
   "service_publish_done": {
     "status": "unverified",
-    "text": "Notícias atualizadas: predefinições — {templates}, ficheiros — {files}. A mais recente: {link}"
+    "text": "Notícias atualizadas: predefinições — {templates}, arquivos — {files}. A mais recente: {link}"
   },
   "service_publish_failed": {
     "status": "unverified",
@@ -1434,7 +1446,7 @@
   },
   "service_species_done": {
     "status": "unverified",
-    "text": "Nomes de Pokémon: {checked} páginas percorridas, {edited} corrigidas, {replaced} substituições, {failed} falhas. Formas para rever à mão: {unknown}"
+    "text": "Nomes de Pokémon: {checked} páginas percorridas, {edited} corrigidas, {replaced} substituições, {failed} falhas. Formas para revisar à mão: {unknown}"
   },
   "service_species_failed": {
     "status": "unverified",
@@ -1442,7 +1454,7 @@
   },
   "service_species_no_flag": {
     "status": "unverified",
-    "text": "A passagem noturna pelos nomes de Pokémon foi ignorada: a conta não tem o sinalizador de bot em {wiki}, e centenas de edições sem sinalizador inundariam as mudanças recentes. São precisos o grupo bot na wiki e a permissão «Alta quantidade de acessos (robô)» na BotPassword."
+    "text": "A passagem noturna pelos nomes de Pokémon foi ignorada: a conta não tem a marca de bot em {wiki}, e centenas de edições sem marca lotariam as mudanças recentes. São necessários o grupo bot na wiki e a permissão «Alta quantidade de acessos (robô)» na BotPassword."
   },
   "service_started": {
     "status": "unverified",
@@ -1454,7 +1466,7 @@
   },
   "slash_backup": {
     "status": "unverified",
-    "text": "enviar uma cópia de segurança da base (administradores do bot)"
+    "text": "enviar uma cópia de segurança do banco de dados (administradores do bot)"
   },
   "slash_go": {
     "status": "unverified",
@@ -1462,7 +1474,7 @@
   },
   "slash_go_dry": {
     "status": "unverified",
-    "text": "só pré-visualização, sem edições"
+    "text": "só a prévia, sem edições"
   },
   "slash_help": {
     "status": "unverified",
@@ -1470,11 +1482,11 @@
   },
   "slash_jobs": {
     "status": "unverified",
-    "text": "o que o bot está a fazer agora"
+    "text": "o que o bot está fazendo agora"
   },
   "slash_lang": {
     "status": "unverified",
-    "text": "o idioma em que o bot lhe responde"
+    "text": "o idioma em que o bot responde a você"
   },
   "slash_lang_code": {
     "status": "unverified",
@@ -1490,7 +1502,7 @@
   },
   "slash_run": {
     "status": "unverified",
-    "text": "iniciar um trabalho numa wiki"
+    "text": "iniciar um trabalho em uma wiki"
   },
   "slash_run_what": {
     "status": "unverified",
@@ -1499,10 +1511,6 @@
   "slash_schedule": {
     "status": "unverified",
     "text": "execuções periódicas"
-  },
-  "slash_schedule_action": {
-    "status": "unverified",
-    "text": "list, on, off ou del"
   },
   "slash_schedule_id": {
     "status": "unverified",
@@ -1522,7 +1530,7 @@
   },
   "slash_tasks": {
     "status": "unverified",
-    "text": "escolher uma tarefa para o bot"
+    "text": "a lista numerada de tarefas que o bot sabe fazer"
   },
   "slash_wikiadmin": {
     "status": "unverified",
@@ -1538,7 +1546,7 @@
   },
   "status": {
     "status": "unverified",
-    "text": "Canal de origem: {channel}\nWiki: {wiki}\nPublicações guardadas: {posts}\nAs notícias são atualizadas aos {schedule} de cada hora.\nÚltima passagem: {last_pass}{error}\n\n{slots}"
+    "text": "Canal de origem: {channel}\nWiki: {wiki}\nPublicações salvas: {posts}\nAs notícias são atualizadas aos {schedule} de cada hora.\nÚltima passagem: {last_pass}{error}\n\n{slots}"
   },
   "status_error": {
     "status": "unverified",
@@ -1550,11 +1558,11 @@
   },
   "status_queue": {
     "status": "unverified",
-    "text": "A correr agora: {running}\nNa fila: {waiting}"
+    "text": "Em execução agora: {running}\nNa fila: {waiting}"
   },
   "status_short": {
     "status": "unverified",
-    "text": "Canal de origem: {channel}\nWikis das notícias: {wiki}\nAs notícias são refeitas aos {schedule} de cada hora.\nA correr agora: {running}\nNa fila: {waiting}\nÚltimo erro: {error}"
+    "text": "Canal de origem: {channel}\nWikis das notícias: {wiki}\nAs notícias são refeitas aos {schedule} de cada hora.\nEm execução agora: {running}\nNa fila: {waiting}\nÚltimo erro: {error}"
   },
   "status_slot": {
     "status": "unverified",
@@ -1566,11 +1574,11 @@
   },
   "stop_done": {
     "status": "unverified",
-    "text": "Tarefa {id} parada. O que já foi escrito na wiki fica escrito."
+    "text": "Tarefa {id} parada. O que já foi gravado na wiki permanece."
   },
   "stop_usage": {
     "status": "unverified",
-    "text": "Como funciona: /stop <número da tarefa>."
+    "text": "Como funciona: /task_stop <número da tarefa>."
   },
   "task_by_schedule": {
     "status": "unverified",
@@ -1578,15 +1586,15 @@
   },
   "task_confirmed": {
     "status": "unverified",
-    "text": "Tarefa {id} confirmada, a iniciar."
+    "text": "Tarefa {id} confirmada, iniciando."
   },
   "task_created": {
     "status": "unverified",
-    "text": "Tarefa {id} criada: {wiki}, mecânicas — {mechanics}. A contar as páginas…"
+    "text": "Tarefa {id} criada: {wiki}, mecânicas — {mechanics}. Contando as páginas…"
   },
   "task_destructive": {
     "status": "unverified",
-    "text": "⚠ Parte disto não se desfaz editando: eliminação, movimentação, proteção, reversão."
+    "text": "⚠ Parte disto não pode ser desfeita com uma edição: exclusão, renomeação, proteção, reversão."
   },
   "task_done": {
     "status": "unverified",
@@ -1594,7 +1602,7 @@
   },
   "task_done_dry": {
     "status": "unverified",
-    "text": "✔ Tarefa {id} — {wiki} (pré-visualização, nada foi escrito)\nPáginas percorridas: {checked}, mudariam: {edited}, falhas: {failed}\n{notes}"
+    "text": "✔ Tarefa {id} — {wiki} (prévia, nada foi gravado)\nPáginas percorridas: {checked}, mudariam: {edited}, falhas: {failed}\n{notes}"
   },
   "task_failed": {
     "status": "unverified",
@@ -1602,11 +1610,11 @@
   },
   "task_go_discord": {
     "status": "unverified",
-    "text": "Executar: /go task_id: {id}\nVer primeiro o que faria, sem escrever nada: /go task_id: {id} dry: true"
+    "text": "Executar: /task go task_id: {id}\nVer antes o que ela faria, sem gravar nada: /task go task_id: {id} dry: true"
   },
   "task_go_telegram": {
     "status": "unverified",
-    "text": "Executar: /go {id}\nVer primeiro o que faria, sem escrever nada: /go {id} dry"
+    "text": "Executar: /task_go {id}\nVer antes o que ela faria, sem gravar nada: /task_go {id} dry"
   },
   "task_missing_basic_rights": {
     "status": "verified",
@@ -1614,7 +1622,7 @@
   },
   "task_missing_grants": {
     "status": "unverified",
-    "text": "Em {wiki} a conta do bot tem os direitos necessários, mas a sua BotPassword não os deixa passar. Marque em Special:BotPasswords as permissões: {grants}."
+    "text": "Em {wiki} a conta do bot tem os direitos necessários, mas a BotPassword dela não os libera. Marque em Special:BotPasswords as permissões: {grants}."
   },
   "task_missing_group_rights": {
     "status": "verified",
@@ -1639,6 +1647,10 @@
   "task_refused": {
     "status": "unverified",
     "text": "✖ Tarefa {id} — {wiki}: {reason}"
+  },
+  "task_refused_at_start": {
+    "status": "unverified",
+    "text": "✖ A tarefa {id} — {wiki} não começou: as permissões foram verificadas de novo no início e nada foi gravado. {reason}"
   },
   "task_sample_more": {
     "status": "verified",
@@ -1682,11 +1694,11 @@
   },
   "update_busy": {
     "status": "unverified",
-    "text": "Já está uma passagem a decorrer."
+    "text": "Já há uma passagem em andamento."
   },
   "update_done": {
     "status": "unverified",
-    "text": "Pronto: predefinições editadas — {templates}, ficheiros enviados — {files}."
+    "text": "Pronto: predefinições editadas — {templates}, arquivos enviados — {files}."
   },
   "update_failed": {
     "status": "unverified",
@@ -1698,11 +1710,11 @@
   },
   "update_partial": {
     "status": "unverified",
-    "text": "Só foi possível montar {have} de {count} notícias — faltam publicações com texto no canal. Os restantes lugares ficaram como estavam."
+    "text": "Só foi possível montar {have} de {count} notícias — faltam publicações com texto no canal. Os demais lugares ficaram como estavam."
   },
   "update_started": {
     "status": "unverified",
-    "text": "A atualizar as notícias…"
+    "text": "Atualizando as notícias…"
   },
   "update_unchanged": {
     "status": "unverified",
@@ -1714,11 +1726,11 @@
   },
   "when_daily": {
     "status": "unverified",
-    "text": "todos os dias, à hora indicada"
+    "text": "todos os dias, no horário indicado"
   },
   "when_hourly": {
     "status": "unverified",
-    "text": "a cada hora, aos minutos indicados"
+    "text": "a cada hora, nos minutos indicados"
   },
   "when_once": {
     "status": "unverified",
@@ -1726,20 +1738,20 @@
   },
   "when_weekly": {
     "status": "unverified",
-    "text": "nos dias da semana indicados, à hora indicada"
+    "text": "nos dias da semana indicados, no horário indicado"
   },
   "wikiadmin_added": {
     "status": "unverified",
-    "text": "{name} ({user_id}) é agora administrador de wiki, conta no Fandom: {wiki_user}. Os direitos em cada wiki são verificados antes de cada execução."
+    "text": "{name} ({user_id}) agora é administrador de wiki, conta no Fandom: {wiki_user}. Os direitos em cada wiki são verificados antes de cada execução."
   },
   "wikiadmin_claimed": {
     "status": "unverified",
-    "text": "O convite para @{username} foi aceite: o bot recebeu uma mensagem dessa conta e guardou o seu ID, {user_id}. Conta no Fandom: {wiki_user}."
+    "text": "O convite para @{username} foi aceito: o bot recebeu uma mensagem dessa conta e guardou o ID dela, {user_id}. Conta no Fandom: {wiki_user}."
   },
-  "wikiadmin_claim_confirmed": {"status": "unverified", "text": "O teu ID de Telegram {user_id} está confirmado como administrador de wiki. Conta Fandom: {wiki_user}."},
-  "wikiadmin_claim_missing": {"status": "unverified", "text": "Não há convite pendente para o teu nome de utilizador atual no Telegram, @{username}. Pede a um administrador do bot que convide exatamente esse nome ou te nomeie pelo ID numérico {user_id}."},
-  "wikiadmin_claim_no_username": {"status": "unverified", "text": "A tua conta de Telegram não tem @nome, por isso não pode aceitar um convite pelo nome. Pede a um administrador do bot que te nomeie pelo ID numérico {user_id}."},
-  "wikiadmin_claim_private": {"status": "unverified", "text": "Envia /claimwikiadmin numa conversa privada com este bot."},
+  "wikiadmin_claim_confirmed": {"status": "unverified", "text": "Seu ID do Telegram {user_id} está confirmado como administrador de wiki. Conta no Fandom: {wiki_user}."},
+  "wikiadmin_claim_missing": {"status": "unverified", "text": "Não há convite pendente para seu nome de usuário atual no Telegram, @{username}. Peça a um administrador do bot que convide exatamente esse nome ou nomeie você pelo ID numérico {user_id}."},
+  "wikiadmin_claim_no_username": {"status": "unverified", "text": "Sua conta do Telegram não tem @nome, por isso não pode aceitar um convite pelo nome. Peça a um administrador do bot que nomeie você pelo ID numérico {user_id}."},
+  "wikiadmin_claim_private": {"status": "unverified", "text": "Envie /wikiadmin_claim em uma conversa privada com este bot."},
   "wikiadmin_empty": {
     "status": "unverified",
     "text": "Ainda não há administradores de wiki."
@@ -1750,7 +1762,7 @@
   },
   "wikiadmin_invite_line": {
     "status": "unverified",
-    "text": "telegram: @{username} — no Fandom: {wiki_user} (à espera da primeira mensagem ao bot, até {until})"
+    "text": "telegram: @{username} — no Fandom: {wiki_user} (aguardando a primeira mensagem ao bot, até {until})"
   },
   "wikiadmin_invite_removed": {
     "status": "unverified",
@@ -1758,7 +1770,7 @@
   },
   "wikiadmin_invited": {
     "status": "unverified",
-    "text": "Convite para @{username} guardado, conta no Fandom: {wiki_user}. Peça a essa pessoa que envie /claimwikiadmin a este bot numa conversa privada antes de {until}. A resposta confirma a nomeação ou mostra o nome de utilizador do Telegram e o ID numérico para uma nomeação direta."
+    "text": "Convite para @{username} salvo, conta no Fandom: {wiki_user}. Peça a essa pessoa que envie /wikiadmin_claim a este bot em uma conversa privada antes de {until}. A resposta confirma a nomeação ou mostra o nome de usuário do Telegram e o ID numérico para uma nomeação direta."
   },
   "wikiadmin_line": {
     "status": "unverified",
@@ -1766,145 +1778,145 @@
   },
   "wikiadmin_no_user": {
     "status": "unverified",
-    "text": "Não ficou claro de quem se trata. Dê o @nome no Telegram ou o ID numérico."
+    "text": "Não ficou claro de quem se trata. Informe o @nome no Telegram ou o ID numérico."
   },
   "wikiadmin_no_wiki_user": {
     "status": "unverified",
-    "text": "É preciso também o nome da conta dessa pessoa no Fandom — é isso que o bot verifica na wiki."
+    "text": "Também é preciso o nome da conta dessa pessoa no Fandom — é isso que o bot verifica na wiki."
   },
-  "slash_sponsor": {"status": "unverified", "text": "Show your sponsorship and Fandom work budget"},
-  "slash_sponsor_wiki": {"status": "unverified", "text": "Claim a wiki where you are Fandom staff"},
-  "slash_sponsor_unwiki": {"status": "unverified", "text": "Release your wiki claim"},
-  "sponsor_status": {"status": "unverified", "text": "Tier {tier}. Subscribe: {url}"},
-  "sponsor_not_active": {"status": "unverified", "text": "No active Patreon role was found. Subscribe at {url} and connect Patreon to Discord."},
-  "sponsor_wiki_invalid": {"status": "unverified", "text": "The wiki or Fandom account could not be verified."},
-  "sponsor_wiki_staff": {"status": "unverified", "text": "This Fandom account needs staff rights on that wiki."},
-  "sponsor_wiki_taken": {"status": "unverified", "text": "Another sponsor has claimed this wiki."},
-  "sponsor_wiki_limit": {"status": "unverified", "text": "Your subscription has reached its wiki limit."},
-  "sponsor_wiki_claimed": {"status": "unverified", "text": "Wiki {wiki} claimed. You can run page-based mechanics there."},
-  "sponsor_wiki_not_owned": {"status": "unverified", "text": "That wiki is not claimed by your account."},
-  "sponsor_wiki_released": {"status": "unverified", "text": "Wiki claim released. Existing task records remain."},
-  "sponsor_wiki_required": {"status": "unverified", "text": "Your subscription can run tasks only on a wiki you claimed: {wiki}."},
-  "sponsor_standalone_disabled": {"status": "unverified", "text": "Standalone mechanics are unavailable on sponsor plans because their work cannot be counted by page."},
-  "sponsor_task_limit": {"status": "unverified", "text": "Your daily task allowance is used. Try again after midnight UTC."},
-  "sponsor_page_limit": {"status": "unverified", "text": "This task exceeds your available daily page budget. Try a smaller page set or wait for the next UTC day."},
+  "slash_sponsor": {"status": "unverified", "text": "seu nível, suas vagas e os limites de hoje"},
+  "slash_sponsor_wiki": {"status": "unverified", "text": "vincular à assinatura uma wiki onde você é reversor, moderador ou administrador"},
+  "slash_sponsor_unwiki": {"status": "unverified", "text": "desvincular uma wiki da sua assinatura"},
+  "sponsor_status": {"status": "unverified", "text": "Nível: {tier}. Página da assinatura: {url}"},
+  "sponsor_not_active": {"status": "unverified", "text": "Nenhum cargo ativo do Patreon foi encontrado. Assine em {url} e conecte o Patreon ao Discord."},
+  "sponsor_wiki_invalid": {"status": "unverified", "text": "Não foi possível verificar a wiki ou a conta do Fandom."},
+  "sponsor_wiki_staff": {"status": "unverified", "text": "Esta conta do Fandom não tem nenhum status nessa wiki. Ela precisa ser reversor, moderador, administrador, burocrata ou bot lá."},
+  "sponsor_wiki_taken": {"status": "unverified", "text": "Outro patrocinador já vinculou esta wiki."},
+  "sponsor_wiki_limit": {"status": "unverified", "text": "Sua assinatura atingiu o limite de wikis."},
+  "sponsor_wiki_claimed": {"status": "unverified", "text": "A wiki {wiki} está vinculada à sua assinatura. Você pode executar nela qualquer mecânica que trabalhe com uma lista de páginas."},
+  "sponsor_wiki_not_owned": {"status": "unverified", "text": "Essa wiki não está vinculada à sua assinatura."},
+  "sponsor_wiki_released": {"status": "unverified", "text": "A wiki não está mais vinculada à sua assinatura. Os registros das tarefas anteriores foram mantidos."},
+  "sponsor_wiki_required": {"status": "unverified", "text": "Você não vinculou {wiki}. Um patrocinador só pode executar tarefas nas wikis que vinculou."},
+  "sponsor_standalone_disabled": {"status": "unverified", "text": "A contagem de predefinições e a árvore de categorias não estão disponíveis na assinatura: elas não têm lista de páginas, por isso o bot não consegue estimar a duração com antecedência."},
+  "sponsor_task_limit": {"status": "unverified", "text": "Você esgotou o limite diário de tarefas. Tente de novo depois das 00:00 UTC."},
+  "sponsor_page_limit": {"status": "unverified", "text": "Esta tarefa ultrapassa as páginas que restam para você hoje. Tente com menos páginas ou espere o próximo dia UTC."},
   "wikiadmin_not_found": {
     "status": "unverified",
     "text": "{user_id} não era administrador de wiki."
   },
   "wikiadmin_removed": {
     "status": "unverified",
-    "text": "{user_id} já não é administrador de wiki."
+    "text": "{user_id} não é mais administrador de wiki."
   },
   "wikiadmin_updated": {
     "status": "unverified",
-    "text": "{name} ({user_id}) tem agora a conta {wiki_user} no Fandom."
+    "text": "{name} ({user_id}) agora tem a conta {wiki_user} no Fandom."
   },
   "wikiadmin_welcome": {
     "status": "unverified",
-    "text": "Foi nomeado administrador de wiki neste bot, conta no Fandom: {wiki_user}. Os seus direitos em cada wiki são verificados antes de cada execução. O que o bot sabe fazer: /tasks; iniciar uma tarefa: /run."
+    "text": "Você foi nomeado administrador de wiki neste bot, conta no Fandom: {wiki_user}. Seus direitos em cada wiki são verificados antes de cada execução. O que o bot sabe fazer: /task_list; iniciar uma tarefa: /task_run."
   },
   "sponsor_grace_active": {"status": "unverified", "text": "O pagamento terminou; todas as funções de patrocinador continuam por mais {days} dia(s)."},
-  "sponsor_link_code": {"status": "unverified", "text": "Numa conversa privada do Telegram, envie /sponsor_link {code} em 10 minutos. Não partilhe o código."},
-  "sponsor_link_usage": {"status": "unverified", "text": "Numa conversa privada, envie /sponsor_link CÓDIGO. Obtenha o código com /sponsor-link no Discord."},
-  "sponsor_link_private": {"status": "unverified", "text": "Associe as contas numa conversa privada com o bot."},
-  "sponsor_linked": {"status": "unverified", "text": "Contas Discord e Telegram associadas."},
+  "sponsor_link_code": {"status": "unverified", "text": "Em uma conversa privada com o bot no Telegram, envie `/account_link {code}` em até 10 minutos. Não compartilhe o código."},
+  "sponsor_link_usage": {"status": "unverified", "text": "Em uma conversa privada, envie /account_link CÓDIGO. Obtenha o código com /account link no Discord."},
+  "sponsor_link_private": {"status": "unverified", "text": "Vincule as contas em uma conversa privada com o bot."},
+  "sponsor_linked": {"status": "unverified", "text": "Contas do Discord e do Telegram vinculadas."},
   "sponsor_link_invalid": {"status": "unverified", "text": "O código é inválido ou expirou. Peça outro no Discord."},
-  "sponsor_unlinked": {"status": "unverified", "text": "Contas desassociadas."},
-  "sponsor_link_missing": {"status": "unverified", "text": "Não há contas associadas. Use primeiro /sponsor-link no Discord."},
-  "sponsor_wiki_identity_unavailable": {"status": "unverified", "text": "Não foi possível consultar o perfil Fandom. Tente novamente mais tarde."},
-  "sponsor_wiki_identity": {"status": "unverified", "text": "Indique o seu nome de utilizador Discord no campo Discord do perfil Fandom e volte a associar a wiki."},
-  "help_sponsors": {"status": "unverified", "text": "Subscrição"},
-  "cmd_sponsor": {"status": "unverified", "text": "/sponsor — subscrição e limites partilhados"},
-  "cmd_sponsor_wiki": {"status": "unverified", "text": "/sponsor-wiki — associar uma wiki que administra"},
-  "cmd_sponsor_unwiki": {"status": "unverified", "text": "/sponsor-unwiki — libertar uma wiki"},
-  "cmd_sponsor_link_dc": {"status": "unverified", "text": "/sponsor-link — obter código para Telegram"},
-  "cmd_sponsor_link_tg": {"status": "unverified", "text": "/sponsor_link CÓDIGO — associar Telegram ao Discord"},
-  "cmd_sponsor_unlink_dc": {"status": "unverified", "text": "/sponsor-unlink — desassociar Telegram"},
-  "cmd_sponsor_unlink_tg": {"status": "unverified", "text": "/sponsor_unlink — desassociar esta conta Telegram"},
-  "slash_sponsor_community": {"status": "unverified", "text": "Assign this community to your subscription"},
-  "slash_sponsor_uncommunity": {"status": "unverified", "text": "Release this community assignment"},
-  "sponsor_community_here": {"status": "unverified", "text": "Run this command in a Discord server or Telegram group."},
-  "sponsor_community_manage": {"status": "unverified", "text": "You must manage this server or group to assign it."},
-  "sponsor_community_claimed": {"status": "unverified", "text": "This community is assigned to your subscription."},
-  "sponsor_community_taken": {"status": "unverified", "text": "Another active sponsor or bot administrator owns this community."},
-  "sponsor_community_limit": {"status": "unverified", "text": "Your subscription has reached its community limit."},
-  "sponsor_community_released": {"status": "unverified", "text": "This community assignment was released."},
-  "sponsor_community_not_owned": {"status": "unverified", "text": "This community is not assigned to you."},
-  "sponsor_community_required": {"status": "unverified", "text": "Assign this community to your subscription before starting work here."},
-  "cmd_sponsor_community_dc": {"status": "unverified", "text": "/sponsor-community — assign this server"},
-  "cmd_sponsor_community_tg": {"status": "unverified", "text": "/sponsor_community — assign this group"},
-  "cmd_sponsor_uncommunity_dc": {"status": "unverified", "text": "/sponsor-uncommunity — release this server"},
-  "cmd_sponsor_uncommunity_tg": {"status": "unverified", "text": "/sponsor_uncommunity — release this group"},
-  "sponsor_tier_community": {"status": "unverified", "text": "Community role"},
-  "sponsor_community_pending": {"status": "unverified", "text": "Community-role benefits start in about {days} day(s) after the role was first observed."},
-  "sponsor_community_grace": {"status": "unverified", "text": "Community role lost; benefits continue for {days} more day(s)."},
-  "sponsor_retention_warning": {"status": "unverified", "text": "The working grace period ended. Another active sponsor or bot administrator can take over; otherwise the bot leaves and the community data is deleted 30 days after grace ends."},
-  "sponsor_community_usage": {"status": "unverified", "text": "Communities: {communities}/{limit}."},
-  "sponsor_slot_wait": {"status": "unverified", "text": "After releasing a wiki or community, wait {days} more day(s) before assigning a new one."},
-  "mech_importfiles": {"status": "unverified", "text": "Import files from another wiki"},
-  "mech_importfiles_desc": {"status": "unverified", "text": "Import files from a public HTTPS MediaWiki wiki; choose descriptions and whether to overwrite existing files (up to 80 MiB each)."},
-  "param_file_source": {"status": "unverified", "text": "Source wiki page or API URL (public HTTPS MediaWiki):"},
-  "param_file_scope": {"status": "unverified", "text": "Which files should be imported?"},
-  "file_scope_list": {"status": "unverified", "text": "Names I provide"},
-  "file_scope_all": {"status": "unverified", "text": "Browse source files from a starting name"},
-  "param_file_names": {"status": "unverified", "text": "File names, one per line; paste text or attach a UTF-8 .txt file (up to 128 KiB):"},
-  "param_file_start": {"status": "unverified", "text": "Start at this file name, or 0 for the beginning:"},
-  "param_file_limit": {"status": "unverified", "text": "Maximum number of files to plan (1–500):"},
-  "param_file_description": {"status": "unverified", "text": "How should destination file-page text be set?"},
-  "file_description_copy": {"status": "unverified", "text": "Copy the source file-page text"},
-  "file_description_source_link": {"status": "unverified", "text": "Use a link to the source file page"},
-  "param_file_existing": {"status": "unverified", "text": "If a file already exists on the destination wiki:"},
-  "file_existing_skip": {"status": "unverified", "text": "Skip it"},
-  "file_existing_overwrite": {"status": "unverified", "text": "Overwrite its binary and file-page text"},
-  "note_file_import_overwrite": {"status": "unverified", "text": "Overwrite selected: existing file binaries and file-page text may be replaced after confirmation."},
-  "error_file_import_alone": {"status": "unverified", "text": "Run file import as its own task."},
-  "error_file_import_source": {"status": "unverified", "text": "Could not read the source wiki: {reason}"},
-  "error_file_import_count": {"status": "unverified", "text": "A file import can plan at most {limit} files."},
-  "file_import_existing": {"status": "unverified", "text": "A file or its page already exists; skipped."},
-  "file_import_same": {"status": "unverified", "text": "The destination already has the same file binary; skipped."},
-  "file_import_missing": {"status": "unverified", "text": "The source file does not exist."},
-  "file_import_preview": {"status": "unverified", "text": "File is available for import; dry run only."},
-  "file_import_done": {"status": "unverified", "text": "File imported."},
-  "file_import_description_done": {"status": "unverified", "text": "Descrição da página do ficheiro atualizada; o ficheiro idêntico não foi reenviado."},
-  "file_import_failed": {"status": "unverified", "text": "The destination rejected the file upload."},
-  "file_scope_page": {"status": "unverified", "text": "Files used on one source page"},
-  "file_scope_pages": {"status": "unverified", "text": "Files used on pages in a list"},
-  "file_scope_category": {"status": "unverified", "text": "Files directly in one source category"},
-  "file_scope_categories": {"status": "unverified", "text": "Files directly in categories in a list"},
-  "param_file_page": {"status": "unverified", "text": "Source page title:"},
-  "param_file_pages": {"status": "unverified", "text": "Source page titles, one per line; paste text or attach a UTF-8 .txt file (up to 128 KiB):"},
-  "param_file_category": {"status": "unverified", "text": "Source category name:"},
-  "param_file_categories": {"status": "unverified", "text": "Source category names, one per line; paste text or attach a UTF-8 .txt file (up to 128 KiB):"},
-  "dialog_file_list_invalid": {"status": "unverified", "text": "Send a nonempty UTF-8 .txt file up to 128 KiB, or paste the list as text."},
-  "slash_limit": {"status": "unverified", "text": "Show your current subscription usage"},
-  "cmd_limit": {"status": "unverified", "text": "/limit — your current subscription usage (sponsors only)."},
-  "limit_sponsors_only": {"status": "unverified", "text": "This command is available only to active sponsors, including working grace. Link Telegram to the subscribing Discord account first."},
-  "limit_status": {"status": "unverified", "text": "Wiki slots: {wikis}/{wiki_limit} ({names}); communities: {communities}/{community_limit}.\nTasks admitted today UTC: estimated >5 min {over5}/{cap5}; >10 min {over10}/{cap10}; >30 min {over30}/{cap30}. Tasks up to 5 min have no daily quota. A longer task also uses every lower threshold. Daily budgets reset at 00:00 UTC and are shared by linked accounts.\nLoad restriction: {load}; active people: {people}. Your admitted unfinished tasks: {queued}; cooldown remaining: {wait} s. Under load: one admission per 60 seconds and at most two admitted unfinished tasks."},
-  "limit_load_on": {"status": "unverified", "text": "active"},
-  "limit_load_off": {"status": "unverified", "text": "inactive"},
-  "sponsor_duration_limit": {"status": "unverified", "text": "Your estimated-duration task allowance is used for today UTC. Tasks over 5, 10 and 30 minutes use nested daily budgets. Retry /go after 00:00 UTC."},
-  "sponsor_load_limit": {"status": "unverified", "text": "The bot is busy with several users. Under load you may admit one task per 60 seconds and keep up to two admitted unfinished tasks. Use /limit to check, then retry /go."},
-  "task_estimate": {"status": "unverified", "text": "Estimated worker time: {duration}, excluding queue waits. This estimate uses measured matching passes or a conservative per-page default; actual duration can differ."},
+  "sponsor_unlinked": {"status": "unverified", "text": "Contas desvinculadas."},
+  "sponsor_link_missing": {"status": "unverified", "text": "Não há contas vinculadas. Use primeiro /account link no Discord."},
+  "sponsor_wiki_identity_unavailable": {"status": "unverified", "text": "Não foi possível consultar o perfil do Fandom. Tente de novo mais tarde."},
+  "sponsor_wiki_identity": {"status": "unverified", "text": "Informe seu nome de usuário do Discord no campo Discord do seu perfil do Fandom e vincule a wiki de novo."},
+  "help_sponsors": {"status": "unverified", "text": "Assinatura"},
+  "cmd_sponsor": {"status": "unverified", "text": "/sponsor info — assinatura e limites compartilhados"},
+  "cmd_sponsor_wiki": {"status": "unverified", "text": "/sponsor wiki-add wiki: <endereço> wiki_user: <conta do Fandom> — vincular uma wiki onde você tem um status"},
+  "cmd_sponsor_unwiki": {"status": "unverified", "text": "/sponsor wiki-remove wiki: <chave> — desvincular uma wiki"},
+  "cmd_sponsor_link_dc": {"status": "unverified", "text": "/account link — obter um código para vincular seu Telegram à assinatura"},
+  "cmd_sponsor_link_tg": {"status": "unverified", "text": "/account_link <código> — vincular esta conta do Telegram à sua assinatura do Discord"},
+  "cmd_sponsor_unlink_dc": {"status": "unverified", "text": "/account unlink — desvincular o Telegram"},
+  "cmd_sponsor_unlink_tg": {"status": "unverified", "text": "/account_unlink — desvincular esta conta do Telegram"},
+  "slash_sponsor_community": {"status": "unverified", "text": "vincular este servidor à sua assinatura"},
+  "slash_sponsor_uncommunity": {"status": "unverified", "text": "desvincular este servidor e liberar a vaga"},
+  "sponsor_community_here": {"status": "unverified", "text": "Use este comando em um servidor do Discord ou em um grupo do Telegram."},
+  "sponsor_community_manage": {"status": "unverified", "text": "Um servidor do Discord só pode ser vinculado por alguém com a permissão «Gerenciar servidor», e um grupo do Telegram, por um administrador do grupo."},
+  "sponsor_community_claimed": {"status": "unverified", "text": "Esta comunidade está vinculada à sua assinatura."},
+  "sponsor_community_taken": {"status": "unverified", "text": "Outro patrocinador ativo ou um administrador do bot já vinculou esta comunidade."},
+  "sponsor_community_limit": {"status": "unverified", "text": "Sua assinatura atingiu o limite de comunidades."},
+  "sponsor_community_released": {"status": "unverified", "text": "Esta comunidade não está mais vinculada à sua assinatura."},
+  "sponsor_community_not_owned": {"status": "unverified", "text": "Esta comunidade não está vinculada à sua assinatura."},
+  "sponsor_community_required": {"status": "unverified", "text": "Vincule esta comunidade à sua assinatura antes de começar a trabalhar aqui."},
+  "cmd_sponsor_community_dc": {"status": "unverified", "text": "/sponsor claim — vincular este servidor à sua assinatura"},
+  "cmd_sponsor_community_tg": {"status": "unverified", "text": "/sponsor_claim — vincular este grupo à sua assinatura"},
+  "cmd_sponsor_uncommunity_dc": {"status": "unverified", "text": "/sponsor release — desvincular este servidor e liberar a vaga"},
+  "cmd_sponsor_uncommunity_tg": {"status": "unverified", "text": "/sponsor_release — desvincular este grupo e liberar a vaga"},
+  "sponsor_tier_community": {"status": "unverified", "text": "Cargo da comunidade"},
+  "sponsor_community_pending": {"status": "unverified", "text": "O cargo da comunidade começará a valer em cerca de {days} dia(s): antes é preciso mantê-lo por sete dias seguidos."},
+  "sponsor_community_grace": {"status": "unverified", "text": "Você perdeu o cargo da comunidade; as funções de patrocinador continuam por mais {days} dia(s)."},
+  "sponsor_retention_warning": {"status": "unverified", "text": "O período de tolerância terminou. Enquanto você não renovar a assinatura, outro patrocinador ativo ou um administrador do bot pode vincular suas wikis e comunidades. 30 dias após o fim do período de tolerância, o bot apaga seus vínculos e tarefas e sai das comunidades."},
+  "sponsor_community_usage": {"status": "unverified", "text": "Comunidades: {communities}/{limit}."},
+  "sponsor_slot_wait": {"status": "unverified", "text": "Você desvinculou uma wiki ou comunidade há pouco. Poderá vincular outra em {days} dia(s)."},
+  "mech_importfiles": {"status": "unverified", "text": "Importar arquivos de outra wiki"},
+  "mech_importfiles_desc": {"status": "unverified", "text": "copiar as versões atuais dos arquivos de uma wiki pública do MediaWiki (HTTPS), até 80 MiB cada; o texto das páginas e a substituição são opcionais"},
+  "param_file_source": {"status": "unverified", "text": "Página da wiki de origem ou URL da API (MediaWiki pública por HTTPS):"},
+  "param_file_scope": {"status": "unverified", "text": "Quais arquivos importar?"},
+  "file_scope_list": {"status": "unverified", "text": "Os de uma lista de nomes que vou enviar"},
+  "file_scope_all": {"status": "unverified", "text": "Os arquivos da origem em ordem, a partir de um nome"},
+  "param_file_names": {"status": "unverified", "text": "Nomes dos arquivos, um por linha; cole o texto ou anexe um arquivo .txt em UTF-8 (até 128 KiB):"},
+  "param_file_start": {"status": "unverified", "text": "A partir de qual nome de arquivo começar? «0» significa do início."},
+  "param_file_limit": {"status": "unverified", "text": "No máximo quantos arquivos (1–500)?"},
+  "param_file_description": {"status": "unverified", "text": "O que escrever na página do arquivo na wiki de destino?"},
+  "file_description_copy": {"status": "unverified", "text": "Copiar o texto da página do arquivo de origem"},
+  "file_description_source_link": {"status": "unverified", "text": "Colocar um link para a página do arquivo de origem"},
+  "param_file_existing": {"status": "unverified", "text": "Se o arquivo já existir na wiki de destino:"},
+  "file_existing_skip": {"status": "unverified", "text": "Ignorá-lo"},
+  "file_existing_overwrite": {"status": "unverified", "text": "Substituir o arquivo e o texto da página dele"},
+  "note_file_import_overwrite": {"status": "unverified", "text": "A substituição foi escolhida: depois da confirmação, os arquivos existentes e o texto das páginas deles podem ser substituídos."},
+  "error_file_import_alone": {"status": "unverified", "text": "A importação de arquivos é executada como tarefa separada, sem outras mecânicas."},
+  "error_file_import_source": {"status": "unverified", "text": "Não foi possível ler a wiki de origem: {reason}"},
+  "error_file_import_count": {"status": "unverified", "text": "Máximo de arquivos por importação: {limit}."},
+  "file_import_existing": {"status": "unverified", "text": "O arquivo ou a página dele já existe; foi ignorado."},
+  "file_import_same": {"status": "unverified", "text": "A wiki de destino já tem o mesmo arquivo; foi ignorado."},
+  "file_import_missing": {"status": "unverified", "text": "O arquivo não existe na wiki de origem."},
+  "file_import_preview": {"status": "unverified", "text": "O arquivo pode ser importado; isto é só uma prévia."},
+  "file_import_done": {"status": "unverified", "text": "Arquivo importado."},
+  "file_import_description_done": {"status": "unverified", "text": "Descrição da página do arquivo atualizada; o arquivo idêntico não foi reenviado."},
+  "file_import_failed": {"status": "unverified", "text": "A wiki de destino recusou o envio do arquivo."},
+  "file_scope_page": {"status": "unverified", "text": "Os arquivos usados em uma página da origem"},
+  "file_scope_pages": {"status": "unverified", "text": "Os arquivos usados nas páginas de uma lista"},
+  "file_scope_category": {"status": "unverified", "text": "Os arquivos de uma categoria da origem, sem subcategorias"},
+  "file_scope_categories": {"status": "unverified", "text": "Os arquivos das categorias de uma lista, sem subcategorias"},
+  "param_file_page": {"status": "unverified", "text": "Título da página de origem:"},
+  "param_file_pages": {"status": "unverified", "text": "Títulos das páginas de origem, um por linha; cole o texto ou anexe um arquivo .txt em UTF-8 (até 128 KiB):"},
+  "param_file_category": {"status": "unverified", "text": "Nome da categoria de origem:"},
+  "param_file_categories": {"status": "unverified", "text": "Nomes das categorias de origem, um por linha; cole o texto ou anexe um arquivo .txt em UTF-8 (até 128 KiB):"},
+  "dialog_file_list_invalid": {"status": "unverified", "text": "Envie um arquivo .txt em UTF-8 que não esteja vazio, de até 128 KiB, ou cole a lista como texto."},
+  "slash_limit": {"status": "unverified", "text": "quanto você já usou dos limites da sua assinatura"},
+  "cmd_limit": {"status": "unverified", "text": "/sponsor limit — quanto você já usou dos limites da sua assinatura (só para patrocinadores)"},
+  "limit_sponsors_only": {"status": "unverified", "text": "Este comando é para patrocinadores ativos, inclusive no período de tolerância. No Telegram, vincule antes sua conta à conta do Discord do assinante."},
+  "limit_status": {"status": "unverified", "text": "Wikis: {wikis}/{wiki_limit} ({names}); comunidades: {communities}/{community_limit}.\nTarefas iniciadas hoje (UTC), por duração estimada: mais de 5 min — {over5}/{cap5}; mais de 10 min — {over10}/{cap10}; mais de 30 min — {over30}/{cap30}. Tarefas de até 5 min não têm limite. Uma tarefa de mais de 30 min conta nos três limites. Os limites são renovados às 00:00 UTC e valem em conjunto para as contas vinculadas.\nRestrição por carga: {load}; pessoas com tarefas agora: {people}. Suas tarefas não concluídas: {queued}; próximo início possível em: {wait} s. Enquanto a restrição está ativa, um patrocinador pode iniciar uma tarefa a cada 60 segundos e ter no máximo duas não concluídas."},
+  "limit_load_on": {"status": "unverified", "text": "ativa"},
+  "limit_load_off": {"status": "unverified", "text": "inativa"},
+  "sponsor_duration_limit": {"status": "unverified", "text": "O limite de hoje para tarefas tão longas acabou. Uma tarefa de mais de 30 minutos também gasta os limites de mais de 10 e de mais de 5 minutos, e uma de mais de 10, o de mais de 5. Envie /task go de novo depois das 00:00 UTC; /sponsor limit mostra o que resta."},
+  "sponsor_load_limit": {"status": "unverified", "text": "Várias pessoas estão usando o bot, por isso, no momento, um patrocinador pode iniciar uma tarefa a cada 60 segundos e ter no máximo duas não concluídas. /sponsor limit mostra quanto falta esperar; depois envie /task go de novo."},
+  "task_estimate": {"status": "unverified", "text": "Tempo de trabalho estimado: {duration}, sem contar a espera na fila. O cálculo usa execuções anteriores parecidas ou, se não houver, um valor cauteloso por página; o tempo real pode ser diferente."},
   "note_interwiki_redirect": {
     "status": "unverified",
-    "text": "Em «{page}» a ligação {code}:«{title}» leva a um redirecionamento para «{target}». Foi mantida como estava; é melhor substituí-la por uma ligação direta."
+    "text": "Em «{page}» o link {code}:«{title}» leva a um redirecionamento para «{target}». Ele foi mantido como estava; é melhor substituí-lo por um link direto."
   },
   "note_interwiki_redirect_added": {
     "status": "unverified",
-    "text": "Em «{page}» foi acrescentada a ligação direta {code}:«{target}»: a outra versão apontava para o redirecionamento «{title}»."
+    "text": "Em «{page}» foi adicionado o link direto {code}:«{target}»: a outra versão apontava para o redirecionamento «{title}»."
   },
   "param_iw_langs": {
     "status": "unverified",
-    "text": "Que versões de idioma comparar? Códigos separados por espaços (por exemplo: en uk pl) ou * para todas."
+    "text": "Quais versões de idioma comparar? Códigos separados por espaços (por exemplo: en uk pl) ou * para todas."
   },
   "param_iw_threshold": {
     "status": "unverified",
-    "text": "Quão parecidos devem ser os títulos, em percentagem (de 50 a 100)? 100 — só os que soam igual; 90 costuma ser uma boa escolha."
+    "text": "Quão parecidos devem ser os títulos, em porcentagem (de 50 a 100)? 100 — só os que soam igual; 90 costuma ser uma boa escolha."
   },
   "param_iw_scope": {
     "status": "unverified",
-    "text": "Onde colocar as ligações depois de verificada a tabela?"
+    "text": "Onde colocar os links depois de revisada a tabela?"
   },
   "iw_scope_this": {
     "status": "unverified",
@@ -1912,7 +1924,7 @@
   },
   "iw_scope_all": {
     "status": "unverified",
-    "text": "em todas as wikis da tabela — o bot cria uma tarefa para cada uma, e em cada uma são precisas as suas permissões"
+    "text": "em todas as wikis da tabela — o bot cria uma tarefa para cada uma, e em cada uma são necessárias as suas permissões"
   },
   "param_interwiki_table_flags": {
     "status": "unverified",
@@ -1932,15 +1944,15 @@
   },
   "iwtable_howto": {
     "status": "unverified",
-    "text": "Verifique as células coloridas — foram sugeridas pelo bot. Corrija uma célula errada, limpe uma a mais, preencha uma em falta: com uma ligação ou só com o título do artigo — o idioma vem da coluna. Uma célula vazia significa que não há artigo nesse idioma. Apague a linha inteira que não deva ser tocada. Para retirar uma ligação existente, limpe a sua célula. Acrescente as linhas novas sem número."
+    "text": "Verifique as células coloridas — elas foram sugeridas pelo bot. Corrija uma célula errada, limpe uma que sobra, preencha uma que falta: com um link ou só com o título do artigo — o idioma vem da coluna. Uma célula vazia significa que não há artigo nesse idioma. Apague a linha inteira que não deva ser alterada. Para remover um link existente, limpe a célula dele. Adicione as linhas novas sem número."
   },
   "iwtable_legend": {
     "status": "unverified",
-    "text": "Cores: azul — encontrado pelas ligações de outros artigos; amarelo — coincidiu o título ou o seu som; verde — encontrado no dicionário do bot; laranja — título parecido (passe o cursor para ver a percentagem); vermelho — a ligação leva a um artigo que não existe. As células sem cor são ligações que já existem."
+    "text": "Cores: azul — encontrado pelos links de outros artigos; amarelo — o título ou o som dele coincidiu; verde — encontrado no dicionário do bot; laranja — título parecido (passe o cursor para ver a porcentagem); vermelho — o link leva a um artigo que não existe. As células sem cor são links que já existem."
   },
   "iwtable_go": {
     "status": "unverified",
-    "text": "Quando terminar todas as partes, envie ao bot /go {id}. Ele verifica a tabela e coloca as ligações; se encontrar erros, responde com a lista e a tarefa espera pelas correções."
+    "text": "Quando terminar todas as partes, envie ao bot /task go task_id: {id}. Ele verifica a tabela e coloca os links; se encontrar erros, responde com a lista e a tarefa espera pelas correções."
   },
   "iwtable_parts": {
     "status": "unverified",
@@ -1952,11 +1964,11 @@
   },
   "iwcell_back": {
     "status": "unverified",
-    "text": "a versão {code} liga para este artigo"
+    "text": "a versão {code} tem link para este artigo"
   },
   "iwcell_chain": {
     "status": "unverified",
-    "text": "encontrado pelas ligações de outras versões"
+    "text": "encontrado pelos links de outras versões"
   },
   "iwcell_same": {
     "status": "unverified",
@@ -1980,27 +1992,27 @@
   },
   "iwcell_via": {
     "status": "unverified",
-    "text": "a ligação levava ao redirecionamento «{via}»"
+    "text": "o link levava ao redirecionamento «{via}»"
   },
   "iwdoubt_broken": {
     "status": "unverified",
-    "text": "Linha {row}: «{title}» liga para {code}:«{target}», mas esse artigo não existe. Escreva na célula o artigo certo ou limpe-a — então o bot retira a ligação quebrada."
+    "text": "Linha {row}: «{title}» tem link para {code}:«{target}», mas esse artigo não existe. Escreva na célula o artigo certo ou limpe-a — então o bot remove o link quebrado."
   },
   "iwdoubt_redirect": {
     "status": "unverified",
-    "text": "Linha {row}: a ligação para {code}:«{target}» leva a um redirecionamento para «{final}». O bot substitui-a por uma ligação direta; se isso estiver errado, corrija a célula."
+    "text": "Linha {row}: o link para {code}:«{target}» leva a um redirecionamento para «{final}». O bot o substituirá por um link direto; se isso estiver errado, corrija a célula."
   },
   "iwdoubt_mismatch": {
     "status": "unverified",
-    "text": "Linha {row}: «{title}» liga para {code}:«{target}», mas esse artigo liga de volta para «{back}». Uma das duas ligações está errada. Se o par desta linha estiver certo, mantenha-o — o bot corrige a ligação em {code}:«{target}»; se não, corrija a célula."
+    "text": "Linha {row}: «{title}» tem link para {code}:«{target}», mas esse artigo tem link de volta para «{back}». Um dos dois links está errado. Se o par desta linha estiver certo, mantenha-o — o bot corrige o link em {code}:«{target}»; se não, corrija a célula."
   },
   "iwdoubt_back_many": {
     "status": "unverified",
-    "text": "Linha {row}: vários artigos da versão {code} ligam para «{title}»: {options}. Escreva o certo na célula {code}; corrija à mão as ligações a mais nos outros."
+    "text": "Linha {row}: vários artigos da versão {code} têm link para «{title}»: {options}. Escreva o certo na célula {code}; corrija à mão os links que sobram nos outros."
   },
   "iwdoubt_chain": {
     "status": "unverified",
-    "text": "Linha {row}: as ligações de outros idiomas dão artigos {code} diferentes para «{title}»: {options}. Escreva o certo na célula {code}."
+    "text": "Linha {row}: os links de outros idiomas dão artigos {code} diferentes para «{title}»: {options}. Escreva o certo na célula {code}."
   },
   "iwdoubt_several": {
     "status": "unverified",
@@ -2008,7 +2020,7 @@
   },
   "iwdoubt_taken": {
     "status": "unverified",
-    "text": "Linha {row}: o artigo {code} «{candidate}» parece corresponder, mas já está ligado a «{other}». Se essa ligação estiver errada, escreva «{candidate}» nesta linha; caso contrário, deixe a célula vazia."
+    "text": "Linha {row}: o artigo {code} «{candidate}» parece corresponder, mas já está ligado a «{other}». Se essa associação estiver errada, escreva «{candidate}» nesta linha; caso contrário, deixe a célula vazia."
   },
   "iwdoubt_short": {
     "status": "unverified",
@@ -2032,11 +2044,11 @@
   },
   "note_iwtable_written": {
     "status": "unverified",
-    "text": "A tabela foi escrita: {pages}. Linhas: {rows}; questões para decidir à mão: {doubts}. Verifique-a e corrija-a se for preciso, depois envie /go — o bot tira da tabela as páginas a editar."
+    "text": "A tabela foi gravada: {pages}. Linhas: {rows}; questões para decidir à mão: {doubts}. Verifique-a e corrija-a se for preciso, depois envie /task go — o bot tira da tabela as páginas a editar."
   },
   "note_iwtable_nothing": {
     "status": "unverified",
-    "text": "Não há nada a sugerir: os artigos escolhidos já têm as suas ligações ou não se encontraram pares. Para preencher pares à mão, lance a tarefa com a opção «artigos sem sugestão»."
+    "text": "Não há nada a sugerir: os artigos escolhidos já têm links ou nenhum par foi encontrado. Para preencher pares à mão, inicie a tarefa com a opção «artigos sem sugestão»."
   },
   "note_iwtable_stale": {
     "status": "unverified",
@@ -2044,11 +2056,11 @@
   },
   "note_iwtable_changed": {
     "status": "unverified",
-    "text": "Em «{title}» a ligação {code} mudou depois de verificada a tabela (agora «{now}», a tabela diz «{table}») — foi mantida como está."
+    "text": "Em «{title}» o link {code} mudou depois de revisada a tabela (agora «{now}», a tabela diz «{table}») — foi mantido como está."
   },
   "note_iwtable_children": {
     "status": "unverified",
-    "text": "Foram criadas tarefas para as outras wikis: {tasks}. Cada uma arranca sozinha quando passar as verificações na sua wiki."
+    "text": "Foram criadas tarefas para as outras wikis: {tasks}. Cada uma começa sozinha quando passa nas verificações da própria wiki."
   },
   "note_iwtable_child_failed": {
     "status": "unverified",
@@ -2056,7 +2068,7 @@
   },
   "iwerr_title": {
     "status": "unverified",
-    "text": "Tarefa n.º {id}: a tabela tem erros, não foi colocada nenhuma ligação. Corrija-os e envie de novo /go {id}."
+    "text": "Tarefa n.º {id}: a tabela tem erros, nenhum link foi colocado. Corrija-os e envie /task go task_id: {id} de novo."
   },
   "iwerr_more": {
     "status": "unverified",
@@ -2072,11 +2084,11 @@
   },
   "iwerr_nothing_written": {
     "status": "unverified",
-    "text": "Não há tabela: ao construí-la, o bot não encontrou nada a sugerir. Crie a tarefa de novo com a opção «artigos sem sugestão» para a preencher à mão."
+    "text": "Não há tabela: ao montá-la, o bot não encontrou nada a sugerir. Crie a tarefa de novo com a opção «artigos sem sugestão» para preenchê-la à mão."
   },
   "iwerr_wiki_unreachable": {
     "status": "unverified",
-    "text": "A versão {code} não responde ({error}), por isso a tabela não pode ser verificada. Envie /go mais tarde."
+    "text": "A versão {code} não responde ({error}), por isso a tabela não pode ser verificada. Envie /task go mais tarde."
   },
   "iwerr_page_missing": {
     "status": "unverified",
@@ -2084,11 +2096,11 @@
   },
   "iwerr_no_mark": {
     "status": "unverified",
-    "text": "A página {page} não tem no início a linha de serviço <!-- interwiki-table … -->. Reponha-a — é por ela que o bot reconhece a sua tabela."
+    "text": "A página {page} não tem no início a linha técnica <!-- interwiki-table … -->. Coloque-a de volta — é por ela que o bot reconhece a própria tabela."
   },
   "iwerr_other_task": {
     "status": "unverified",
-    "text": "A página {page} foi reescrita pela tarefa n.º {other}, por isso esta tabela já não está completa. Crie esta tarefa de novo ou continue com a tarefa n.º {other}."
+    "text": "A página {page} foi sobrescrita pela tarefa n.º {other}, por isso esta tabela não está mais completa. Crie esta tarefa de novo ou continue com a tarefa n.º {other}."
   },
   "iwerr_no_table": {
     "status": "unverified",
@@ -2108,7 +2120,7 @@
   },
   "iwerr_cells": {
     "status": "unverified",
-    "text": "{page}, {where}: {found} células para {expected} colunas. Parece que se perdeu ou sobra uma célula — cada uma começa por |."
+    "text": "{page}, {where}: {found} células para {expected} colunas. Parece que uma célula se perdeu ou está sobrando — cada uma começa com |."
   },
   "iwerr_number": {
     "status": "unverified",
@@ -2116,7 +2128,7 @@
   },
   "iwerr_brackets": {
     "status": "unverified",
-    "text": "{page}, {where}, coluna {code}: a ligação «{text}» não está fechada — verifique [[ e ]]."
+    "text": "{page}, {where}, coluna {code}: o link «{text}» não está fechado — verifique [[ e ]]."
   },
   "iwerr_number_twice": {
     "status": "unverified",
@@ -2132,19 +2144,19 @@
   },
   "iwerr_conflict": {
     "status": "unverified",
-    "text": "{page}, {where}: {code}:«{title}» já liga para {other}:«{current}», mas a tabela diz «{wanted}». Corrija a tabela ou a ligação na página."
+    "text": "{page}, {where}: {code}:«{title}» já tem link para {other}:«{current}», mas a tabela diz «{wanted}». Corrija a tabela ou o link na página."
   },
   "iwerr_empty": {
     "status": "unverified",
-    "text": "Não há nada a fazer: a tabela não tem nenhuma linha com pelo menos dois artigos nem nenhuma ligação a retirar."
+    "text": "Não há nada a fazer: a tabela não tem nenhuma linha com pelo menos dois artigos nem nenhum link a remover."
   },
   "iwwarn_editors": {
     "status": "unverified",
-    "text": "Tarefa n.º {id}: depois do bot, a tabela foi editada por {users}. Se não foi você, verifique as edições — o bot coloca as ligações como a tabela está agora."
+    "text": "Tarefa n.º {id}: depois do bot, a tabela foi editada por {users}. Se não foi você, verifique as edições — o bot coloca os links como a tabela está agora."
   },
   "task_review_failed": {
     "status": "unverified",
-    "text": "Tarefa n.º {id}: não foi possível verificar a tabela ({error}). A tarefa espera — envie /go mais tarde."
+    "text": "Tarefa n.º {id}: não foi possível verificar a tabela ({error}). A tarefa espera — envie /task go mais tarde."
   },
   "task_review_elsewhere": {
     "status": "unverified",
@@ -2160,11 +2172,11 @@
   },
   "iw_mode_complete": {
     "status": "unverified",
-    "text": "completar e ordenar as ligações que já existem"
+    "text": "completar e ordenar os links que já existem"
   },
   "iw_mode_table": {
     "status": "unverified",
-    "text": "encontrar artigos correspondentes e publicar uma tabela para revisão; as ligações vêm depois do /go"
+    "text": "encontrar artigos correspondentes e publicar uma tabela para revisão; os links vêm depois de /task go"
   },
   "iwcell_dictionary": {
     "status": "unverified",
@@ -2172,7 +2184,7 @@
   },
   "iwnote_dict_errors": {
     "status": "unverified",
-    "text": "O dicionário do bot na versão {code}: {count} linhas têm a marcação partida e foram ignoradas."
+    "text": "O dicionário do bot na versão {code}: {count} linhas têm a marcação quebrada e foram ignoradas."
   },
   "iwnote_dict_unreadable": {
     "status": "unverified",
@@ -2188,7 +2200,7 @@
   },
   "iwdict_intro": {
     "status": "unverified",
-    "text": "Este é o dicionário que o bot usa quando constrói uma tabela de interwikis. Cada linha é um nome ou uma palavra em vários idiomas; cada coluna é um idioma (o código no cabeçalho). O bot procura um título inteiro tal como está e substitui as palavras de um título antes de comparar — «List» por «Список», «and» por «e». Acrescente linhas e colunas; células vazias são permitidas. As páginas de dicionário do bot em todas as versões comparadas são juntadas."
+    "text": "Este é o dicionário que o bot usa quando monta uma tabela de interwikis. Cada linha é um nome ou uma palavra em vários idiomas; cada coluna é um idioma (o código no cabeçalho). O bot procura um título inteiro tal como está e substitui as palavras de um título antes de comparar — «List» por «Список», «and» por «e». Adicione linhas e colunas; células vazias são permitidas. As páginas de dicionário do bot em todas as versões comparadas são reunidas."
   },
   "iwdict_example": {
     "status": "unverified",
@@ -2196,6 +2208,130 @@
   },
   "note_publog_failed": {
     "status": "unverified",
-    "text": "Não foi possível escrever a linha no registo público de tarefas: {error}"
+    "text": "Não foi possível gravar a linha no registro público de tarefas: {error}"
+  },
+  "service_medals_failed": {
+    "status": "unverified",
+    "text": "A página Medals ({page}) não foi sincronizada: {error}"
+  },
+  "job_medals": {
+    "status": "unverified",
+    "text": "os feijões da página Medals"
+  },
+  "cmd_jobs_tg": {
+    "status": "unverified",
+    "text": "/task_queue — o que está sendo executado e como terminaram as últimas tarefas"
+  },
+  "cmd_status_tg": {
+    "status": "unverified",
+    "text": "/bot_status — o estado das notícias e da fila de tarefas"
+  },
+  "cmd_tasks_tg": {
+    "status": "unverified",
+    "text": "/task_list — a lista numerada de tarefas que podem ser dadas ao bot"
+  },
+  "run_unknown_tg": {
+    "status": "unverified",
+    "text": "Não existe tal mecânica: {what}. A lista completa é /task_list."
+  },
+  "cmd_sponsor_tg": {
+    "status": "unverified",
+    "text": "/sponsor_info — assinatura e limites compartilhados"
+  },
+  "cmd_limit_tg": {
+    "status": "unverified",
+    "text": "/sponsor_limit — quanto você já usou dos limites da sua assinatura (só para patrocinadores)"
+  },
+  "sponsor_duration_limit_tg": {
+    "status": "unverified",
+    "text": "O limite de hoje para tarefas tão longas acabou. Uma tarefa de mais de 30 minutos também gasta os limites de mais de 10 e de mais de 5 minutos, e uma de mais de 10, o de mais de 5. Envie /task_go de novo depois das 00:00 UTC; /sponsor_limit mostra o que resta."
+  },
+  "sponsor_load_limit_tg": {
+    "status": "unverified",
+    "text": "Várias pessoas estão usando o bot, por isso, no momento, um patrocinador pode iniciar uma tarefa a cada 60 segundos e ter no máximo duas não concluídas. /sponsor_limit mostra quanto falta esperar; depois envie /task_go de novo."
+  },
+  "iwtable_go_tg": {
+    "status": "unverified",
+    "text": "Quando terminar todas as partes, envie ao bot /task_go {id}. Ele verifica a tabela e coloca os links; se encontrar erros, responde com a lista e a tarefa espera pelas correções."
+  },
+  "note_iwtable_written_tg": {
+    "status": "unverified",
+    "text": "A tabela foi gravada: {pages}. Linhas: {rows}; questões para decidir à mão: {doubts}. Verifique-a e corrija-a se for preciso, depois envie /task_go — o bot tira da tabela as páginas a editar."
+  },
+  "iwerr_title_tg": {
+    "status": "unverified",
+    "text": "Tarefa n.º {id}: a tabela tem erros, nenhum link foi colocado. Corrija-os e envie /task_go {id} de novo."
+  },
+  "iwerr_wiki_unreachable_tg": {
+    "status": "unverified",
+    "text": "A versão {code} não responde ({error}), por isso a tabela não pode ser verificada. Envie /task_go mais tarde."
+  },
+  "task_review_failed_tg": {
+    "status": "unverified",
+    "text": "Tarefa n.º {id}: não foi possível verificar a tabela ({error}). A tarefa espera — envie /task_go mais tarde."
+  },
+  "iw_mode_table_tg": {
+    "status": "unverified",
+    "text": "encontrar artigos correspondentes e publicar uma tabela para revisão; os links vêm depois de /task_go"
+  },
+  "slash_group_task": {
+    "status": "unverified",
+    "text": "tarefas em wikis: o que o bot faz, iniciar, prévia, fila, parar"
+  },
+  "slash_group_schedule": {
+    "status": "unverified",
+    "text": "execuções periódicas: ver, ativar, desativar, remover"
+  },
+  "slash_group_wikiadmin": {
+    "status": "unverified",
+    "text": "administradores de wiki neste bot (só para administradores do bot)"
+  },
+  "slash_group_sponsor": {
+    "status": "unverified",
+    "text": "sua assinatura: limites, comunidades e wikis"
+  },
+  "slash_group_account": {
+    "status": "unverified",
+    "text": "sua conta: idioma do bot, vincular o Telegram"
+  },
+  "slash_group_bot": {
+    "status": "unverified",
+    "text": "o próprio bot: estado e cópia de segurança do banco de dados"
+  },
+  "slash_wikiadmin_list": {
+    "status": "unverified",
+    "text": "quem é administrador de wiki e quem foi convidado"
+  },
+  "slash_schedule_on": {
+    "status": "unverified",
+    "text": "ativar uma execução periódica"
+  },
+  "slash_schedule_off": {
+    "status": "unverified",
+    "text": "desativar uma execução periódica sem tirá-la da lista"
+  },
+  "slash_schedule_remove": {
+    "status": "unverified",
+    "text": "remover uma execução periódica"
+  },
+  "slash_sponsor_link": {
+    "status": "unverified",
+    "text": "obter um código para vincular seu Telegram à sua assinatura"
+  },
+  "slash_sponsor_unlink": {
+    "status": "unverified",
+    "text": "desvincular o Telegram da sua assinatura"
+  },
+  "slash_sponsor_wiki_url": {
+    "status": "unverified",
+    "text": "endereço da wiki do Fandom"
+  },
+  "slash_sponsor_wiki_user": {
+    "status": "unverified",
+    "text": "nome da sua conta no Fandom"
+  },
+  "slash_sponsor_unwiki_wiki": {
+    "status": "unverified",
+    "text": "chave da wiki, por exemplo family:en"
   }
 }

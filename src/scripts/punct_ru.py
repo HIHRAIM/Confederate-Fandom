@@ -15,8 +15,9 @@ is closed by an explicit test.
 
 **typo — typography.** Ellipses and doubled marks. It changes how the text
 looks, not what it says. Turning straight quotes into «ёлочки» is NOT part of
-it — that lives behind its own `quotes` flag, because with an odd number of
-quotation marks the pair is assembled wrongly (see QUOTE_RULES).
+it, and the mechanics no longer offer it at all: with an odd number of
+quotation marks the pair is assembled wrongly, and the quoted text is masked
+before any rule runs anyway (see QUOTE_RULES and FLAG_QUOTES).
 
 **commas — placing commas.** Only where a comma is required regardless of how
 the sentence parses: before «но» and «зато» in mid-sentence. Everything else
@@ -288,6 +289,10 @@ def self_test():
 FLAG_TYPO = "typo"
 FLAG_COMMAS = "commas"
 FLAG_QUOTES = "quotes"
+"""No longer offered in the dialog and no longer read. The mechanic runs with
+quoted text masked (`skip_quotes`), so QUOTE_RULES never saw a straight quote
+of up to 120 characters and the flag changed nothing. A task stored with it
+runs as if it were not there."""
 
 def prepare(ctx):
     """The punctuation rules of this run, checked before the first edit.
@@ -302,7 +307,7 @@ def prepare(ctx):
     if failures:
         raise ValueError("самопроверка правил не прошла:\n" + "\n".join(failures[:5]))
     return [wt.Rule(name, rx.pattern, repl, engine=wt.engine())
-            for name, rx, repl in build_rules(level, FLAG_QUOTES in flags)]
+            for name, rx, repl in build_rules(level)]
 
 def apply(ctx, page, text):
     """One page's punctuation tidied. -> (text, the names of what changed).
@@ -330,7 +335,6 @@ SPEC = mech.Mechanic(
         Param("punct_ru_flags", FLAGS, "param_punct_ru_flags", options=(
             (FLAG_TYPO, "flag_punct_typo"),
             (FLAG_COMMAS, "flag_punct_commas"),
-            (FLAG_QUOTES, "flag_quotes"),
         )),
     ),
 )

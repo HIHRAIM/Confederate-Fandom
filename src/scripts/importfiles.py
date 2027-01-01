@@ -360,6 +360,14 @@ def act(ctx, page):
     return ("done", localized("file_import_done", ctx.reader)) if uploaded else (
         "fail", localized("file_import_failed", ctx.reader))
 
+def option_rights(params):
+    """The rights the chosen options use beyond `upload` and `edit`
+    (Mechanic.rights_used): overwriting a file that may be somebody else's
+    uses `reupload`."""
+    if params.get("file_existing") == "overwrite":
+        return ["reupload"]
+    return []
+
 def finish(ctx):
     """Release the source HTTP connection after the last planned file."""
     state = ctx.state.get(SPEC.code) or {}

@@ -1,10 +1,12 @@
 # Confederate Fandom
 
-Confederate Fandom is a bot for automating work on the wikis of the Fandom farm from Discord and Telegram. The people its operator appoints set it to work with a command and a short dialog: twenty mechanics — find and replace, Russian and Ukrainian spelling and punctuation, markup cleanup, categories, interlanguage links (completed, or found and reviewed in a table), redirects, files, renames, protection, deletion, undoing a run of edits, page lists, template counts, category trees and file import from other MediaWiki wikis — over any Fandom wiki named by its address. File import is a one-time task; the other eligible mechanics can run once or on a schedule. Every run is planned before it writes anything: the pages are counted and the first twenty shown, a preview returns every diff as a file without touching the wiki, the rights of both the bot and the person who asked are checked on that very wiki, and the run ends with a report. Everything goes through one queue, so a walk of nine thousand articles and the work that cannot wait never stand in each other's way. The bot speaks six languages, and each person chooses their own with `/lang`; English until they do. Beside the work it is asked for, the bot can run standing modules on schedules of their own: it keeps the news block on the main pages of Telepedia and Radiopedia in step with a Telegram channel, standardises the Russian names of Pokémon species on the Pokémon Wiki once a night, and commits chosen wiki pages to a GitHub repository every midnight. The modules ship switched off: a bot set up for wiki work alone never mentions them and spends nothing on them.
+Confederate Fandom is a bot for automating work on the wikis of the Fandom farm from Discord and Telegram. The people its operator appoints set it to work with a command and a short dialog: twenty mechanics — find and replace, Russian and Ukrainian spelling and punctuation, markup cleanup, categories, interlanguage links (completed, or found and reviewed in a table), redirects, files, renames, protection, deletion, undoing a run of edits, page lists, template counts, category trees and file import from other MediaWiki wikis — over any Fandom wiki named by its address. File import is a one-time task; the other eligible mechanics can run once or on a schedule. Every run is planned before it writes anything: the pages are counted and the first twenty shown, a preview returns every diff as a file without touching the wiki, the rights of both the bot and the person who asked are checked on that very wiki, and the run ends with a report. Everything goes through one queue, in which a long run steps aside for a news pass. The bot speaks six languages, and each person chooses their own with `/account lang`; English until they do. Beside the work it is asked for, the bot can run four standing modules on schedules of their own: it keeps the news block on the main pages of Telepedia and Radiopedia in step with a Telegram channel, standardises the Russian names of Pokémon species on the Pokémon Wiki once a night, commits chosen wiki pages to a GitHub repository every midnight, and every hour writes the beans and cosmetics dem_bot keeps to a wiki's Medals page. The modules ship switched off, and a module that is off registers no job.
+
+Commands in this file are written the way Discord takes them, `/task go`; on Telegram the space and any hyphen become underscores, `/task_go`. Where the two differ in more than that, both are given.
 
 ## Sponsorship
 
-Bot Admins and appointed wiki administrators retain their existing access. A sponsor can claim Fandom wikis where their Fandom account has staff standing and its public profile names their authenticated Discord username. They can run page-based tasks only on those wikis. The bot checks its own standing and rights before a run. Standalone mechanics are outside the sponsor plan because they have no page count. A sponsor cannot start, stop or schedule another account's tasks.
+Bot Admins and appointed wiki administrators retain their existing access. A sponsor can claim Fandom wikis where their Fandom account has staff standing and its public profile names their authenticated Discord username. They can run page-based tasks only on those wikis. Before each run the bot checks its own standing and rights, and that the claim's Fandom account holds every right the run will use on that wiki — deleting, protecting or renaming pages takes the group that grants it, not only staff standing. The account is checked when the task is planned and again before its first page. Standalone mechanics are outside the sponsor plan because they have no page count. A sponsor cannot start, stop or schedule another account's tasks.
 
 | One subscription | Community role | €1 | €3 | €5 |
 |---|---:|---:|---:|---:|
@@ -15,15 +17,15 @@ Bot Admins and appointed wiki administrators retain their existing access. A spo
 | Of those, tasks over 10 minutes | 5 | 5 | 15 | 25 |
 | Of those, tasks over 30 minutes | 2 | 2 | 6 | 10 |
 
-The three duration thresholds are nested: a task over 30 minutes uses all three budgets. The bot settles the page list once and shows an approximate worker-time estimate before `/go`. It uses recent matching wiki/mechanic passes in the same preview mode; without measurements it allows ten seconds per page and one additional second per extra mechanic. Queue waits and pauses for other jobs are excluded. Estimates can differ from actual duration. There is no daily page-count quota. Budgets reset at 00:00 UTC and are reserved once when `/go` admits the task; previews and scheduled runs count too. Rejected or repeated starts consume nothing; stopping an admitted task does not refund it.
+The three duration thresholds are nested: a task over 30 minutes uses all three budgets. The bot settles the page list once and shows an approximate worker-time estimate before `/task go`. It uses recent matching wiki/mechanic passes in the same preview mode; without measurements it allows ten seconds per page and one additional second per extra mechanic. Queue waits and pauses for other jobs are excluded. Estimates can differ from actual duration. There is no daily page-count quota. Budgets reset at 00:00 UTC and are reserved once when `/task go` admits the task; previews and scheduled runs count too. Rejected or repeated starts consume nothing. A task that never began costs nothing either: if an admitted task fails or is stopped before the bot takes its first page — the rights check at the start refuses it, the wiki will not log the bot in, someone uses `/task stop` — its reservation goes back to the UTC day it was taken from, even when that day has already ended. Once the first page is in work the task keeps its cost, however it ends.
 
-When at least six distinct people have open task dialogs or unfinished tasks admitted for execution, sponsor admission also allows one start per 60 seconds and at most two admitted unfinished tasks per person. Linked accounts count as one person. Finishing or cancelling a dialog, and completing or stopping a task, immediately removes it from the load count. With one active person this load restriction stays off regardless of how many tasks they submit. A refused manual task remains ready for a later `/go`; a scheduled occurrence refused by either budget is skipped until the schedule's next occurrence. Bot Admins and explicitly appointed wiki administrators retain their separate task access.
+When at least six distinct people have open task dialogs or unfinished tasks admitted for execution, sponsor admission also allows one start per 60 seconds and at most two admitted unfinished tasks per person. Linked accounts count as one person. Finishing or cancelling a dialog, and completing or stopping a task, immediately removes it from the load count. With one active person this load restriction stays off regardless of how many tasks they submit. A refused manual task remains ready for a later `/task go`; a scheduled occurrence refused by either budget is skipped until the schedule's next occurrence. Bot Admins and explicitly appointed wiki administrators retain their separate task access.
 
-Use `/limit` on either platform to see current slot usage, all three daily counters and the current load restriction. Only active sponsors, including working grace, may use it.
+Use `/sponsor limit` on either platform to see current slot usage, all three daily counters and the current load restriction. Only active sponsors, including working grace, may use it.
 
-Use `/sponsor`, `/sponsor-wiki` and `/sponsor-community` on Discord to claim wikis and communities you administer. On Telegram, claim an administered group with `/sponsor_community`. Releasing a wiki or community starts a 30-day pause before that sponsor can assign a new slot, preventing one subscription from serving a rotating queue. To use the same allowance on Telegram, run `/sponsor-link` on Discord and send the one-use code to the bot in a private Telegram chat with `/sponsor_link CODE` within ten minutes. Either account can unlink; a link shares one budget. Bot Admins can work in a sponsor's community. Either community role on the Patreon server grants the €1 allowance after seven days of continuous observed membership, with one day of continued work after loss. Paid roles have 30 days of continued work after loss. Thirty days after working grace ends, unsupported wiki claims and their tasks are erased; unsupported communities' scoped tasks are erased and the bot leaves them. Another sponsor or a Bot Admin can take over a community before that deadline.
+On Discord, claim a wiki with `/sponsor wiki-add` and a server you manage with `/sponsor claim`; on Telegram, claim a group you administer with `/sponsor_claim`. `/sponsor info` shows your tier and what you have used. `/sponsor wiki-remove` and `/sponsor release` give a wiki or a community up. Releasing a wiki or community starts a 30-day pause before that sponsor can assign a new slot, preventing one subscription from serving a rotating queue. To use the same allowance on Telegram, run `/account link` on Discord and send the one-use code to the bot in a private Telegram chat with `/account_link CODE` within ten minutes. Either account can unlink with `/account unlink`; a link shares one budget. Bot Admins can work in a sponsor's community. Either community role on the Patreon server grants the €1 allowance after seven days of continuous observed membership, with one day of continued work after loss. Paid roles have 30 days of continued work after loss. Each lost tier keeps its own window from the loss of that role, and a later change never extends a higher tier lost earlier: after 2 → 1 on day 0 and 1 → 0 on day 10, tier-2 limits last until day 30 and tier-1 limits until day 40. Thirty days after working grace ends, unsupported wiki claims and their tasks are erased; unsupported communities' scoped tasks are erased and the bot leaves them. Another sponsor or a Bot Admin can take over a community before that deadline.
 
-For a Telegram `/wikiadmin @name <Fandom account>` invitation, the invited person should send `/claimwikiadmin` to this bot in a private chat. The reply confirms their Fandom account or shows the Telegram username and numeric ID the bot actually received. If the username differs from the invitation, a Bot Admin can issue `/wikiadmin <numeric ID> <Fandom account>` instead. A claimed invitation is saved together with the appointment in one database transaction.
+For a Telegram `/wikiadmin_add @name <Fandom account>` invitation, the invited person should send `/wikiadmin_claim` to this bot in a private chat. The reply confirms their Fandom account or shows the Telegram username and numeric ID the bot actually received. If the username differs from the invitation, a Bot Admin can issue `/wikiadmin_add <numeric ID> <Fandom account>` instead. A claimed invitation is saved together with the appointment in one database transaction.
 
 ## Requirements
 
@@ -74,14 +76,17 @@ For a Telegram `/wikiadmin @name <Fandom account>` invitation, the invited perso
    Environment variables that are already set take precedence over the file. `src/.env` must never be committed; neither must `src/botconfig/user-password.cfg`, which the bot writes from these values for Pywikibot to read (see [The wiki login](#the-wiki-login)).
 
 6. **Fill in the configuration.** Copy `src/config.example.py` to `src/config.py` and edit. The bot itself:
-   - `ADMINS["telegram"]` and `ADMINS["discord"]` — the numeric user IDs of the bot's own administrators, on each messenger, as lists: the first Discord id is the one pinged when a repeating run waits for approval. They are not stored in the database on purpose: no mishap there can hand out or take away control of the bot. Everybody else who is to run wiki work is appointed at runtime with `/wikiadmin`.
+   - `ADMINS["telegram"]` and `ADMINS["discord"]` — the numeric user IDs of the bot's own administrators, on each messenger, as lists: the first Discord id is the one pinged when a repeating run waits for approval. They are not stored in the database on purpose: no mishap there can hand out or take away control of the bot. Everybody else who is to run wiki work is appointed at runtime with `/wikiadmin add`.
    - `SERVICE_CHATS["telegram"]` and `SERVICE_CHATS["discord"]` — where the bot reports what it did and what failed: Telegram chats as `"<chat_id>:<thread_id>"` (thread `0` is the plain group), Discord channels as numeric ids. Every report goes to both. Empty sets leave the log as the only record.
    - `BACKUP_CHATS["telegram"]` and `BACKUP_CHATS["discord"]` — where the encrypted database copies go, in the same shape as `SERVICE_CHATS`. Deliberately a separate setting rather than a default to it: the file is the whole database, and the chat that reads status lines is rarely the chat that should keep one. Empty sets (the default) mean no automatic backups.
-   - `SERVICE_LANG` — the language those reports are written in. It is the service chats' language and nobody else's: every person reads the bot in the language they chose with `/lang`, English until they choose.
+   - `SERVICE_LANG` — the language those reports are written in. It is the service chats' language and nobody else's: every person reads the bot in the language they chose with `/account lang`, English until they choose.
    - `SCHEDULE_APPROVAL` — whether a repeating run set up by a wiki administrator waits for a bot administrator's yes (see [Once, or on a schedule](#once-or-on-a-schedule)). `True` by default; `False` lets wiki administrators set up repeating runs on their own.
    - `WIKI_PUT_THROTTLE` — seconds Pywikibot waits between two edits. `0`, and deliberately so: an account with the bot flag is expected to edit at speed and the wiki throttles it on its own. Raise it for a wiki that asks.
 
-   The three modules follow, each off until it is set up: `config.example.py` ships them switched off, and a `config.py` that does not name their settings at all starts just the same.
+   - `PUBLIC_LOG` — the message wall, the Discord link and the Telegram link named at the top of [the public task log](#the-public-task-log). `None`, the default, means no log.
+   - `PATREON_GUILD_ID`, `PATREON_TIER_ROLES`, `COMMUNITY_SPONSOR_ROLE_IDS`, `SPONSOR_URL` — the Discord server whose roles decide a sponsor's tier, the role of each paid tier, the community roles, and the Patreon page a person without a subscription is pointed to (see [Sponsorship](#sponsorship)).
+
+   The four modules follow, each off until it is set up: `config.example.py` ships them switched off, and a `config.py` that does not name their settings at all starts just the same.
 
    The news module (see [The news module](#the-news-module)) — on when `SOURCE_CHANNEL` and `WIKIS` are both set:
    - `SOURCE_CHANNEL` — the channel to follow, as `@name` or as the numeric id.
@@ -101,7 +106,10 @@ For a Telegram `/wikiadmin @name <Fandom account>` invitation, the invited perso
    The archive module (see [The archive module](#the-archive-module)) — on when `MYARCHIVE` is set and `MYARCHIVE_GITHUB_TOKEN` is in `.env`:
    - `MYARCHIVE` — a dict: `repo`, the `pages` to archive, the Fandom `owner` whose lone edits make a plain update, `coauthors` (Fandom account → GitHub login), the commit `messages`, what the file of an `empty` page says, and optionally `branch`, `at`, `timezone` and `main_pages`. `config.example.py` shows its shape.
 
-7. **Set up the Discord application.** In the Developer Portal, on the *Bot* page, switch on the **Message Content Intent**: the dialogs are answered with ordinary messages, and without it every answer arrives empty. Invite the application with both `bot` and `applications.commands`, or the slash commands never appear. The tree is synced once when the gateway comes up, so a new command shows after a restart.
+   The beans module (see [The beans module](#the-beans-module)) — on when `FDMEDALS` is set:
+   - `FDMEDALS` — a dict: the `wiki`, the Medals `page`, the `medal` that counts the beans, the `cosmetics` of the page, and optionally the `exchange` file shared with dem_bot (by default its `src/economy/modules/fdmedals/exchange.db`, found beside this repository) and the edit `summary` ("Synchronization" by default). `config.example.py` shows its shape.
+
+7. **Set up the Discord application.** In the Developer Portal, on the *Bot* page, switch on the **Message Content Intent**: the dialogs need it (see [Requirements](#requirements)). Invite the application with both `bot` and `applications.commands`, or the slash commands never appear. The tree is synced once when the gateway comes up, so a new command shows after a restart.
 
 8. **Add a family file per module wiki.** A wiki named in a task needs nothing: it is looked up once and its Pywikibot family file generated (`wiki/families.py`). Only the wikis of `WIKIS` and `SPECIES_WIKI` need a file written by hand, at `src/botconfig/families/<family>_family.py`, mapping the language code to the host and the script path. The ones shipped with the project are the example to copy:
 
@@ -130,7 +138,7 @@ For a Telegram `/wikiadmin @name <Fandom account>` invitation, the invited perso
 
 The bot is meant to run unattended, as a `systemd` unit with `WorkingDirectory=` pointing at `src/`. Its output goes to the journal — `journalctl -u fd_bot -f` — because nothing in the code opens a log file.
 
-Stopping is orderly. aiogram answers `SIGTERM` by stopping its polling, and `main()` ends on the first of its tasks to finish, cancels the others, tells the service chats that the bot is stopping and closes both clients, so `TimeoutStopSec=` can stay at its default. A killed process is not a disaster — nothing is written mid-edit — but it leaves the database's log to be replayed at the next start, which is exactly the state worth not being in when files are being swapped.
+Stopping is orderly. aiogram answers `SIGTERM` by stopping its polling, and `main()` ends on the first of its tasks to finish, cancels the others, tells the service chats that the bot is stopping and closes both clients, so `TimeoutStopSec=` can stay at its default. A killed process loses no edit, but it leaves the database's write-ahead log to be replayed at the next start, so do not replace files after one.
 
 **Stop the service before you replace files.** `src/fd.db` is open by the running process. Replacing it underneath leaves the process writing through its old handle into a file nobody will read again — and the write-ahead log (`fd.db-wal`) beside it belongs to the file that was there when it was written. Never delete a `-wal` file to "clean up": it holds the newest rows, and SQLite folds it back in on the next open. `systemctl stop fd_bot`, copy, `systemctl start fd_bot`.
 
@@ -152,6 +160,7 @@ src/
   utils.py             localization runtime, the admin check, service and
                        backup chats, paging, durations
   richtext.py          Telegram's formatting carried over into wikitext
+  sponsors.py          Patreon tiers, slots and daily task budgets
   backup_crypto.py     encrypted database snapshots
   restore_backup.py    their restore tool
 
@@ -165,10 +174,11 @@ src/
     runner.py            the plan, the chunks, the edits
     report.py            the files that come back
     notify.py            answering the person, and the service log
-    queue.py             the job that drives it all; places and estimates
+    queue.py             the job that drives it all, and a task's place in it
+    estimates.py         how long a task will take, for the sponsor budgets
     publiclog.py         the public log of started tasks on each wiki
-    lists.py             what /tasks, /jobs, /schedule, /help and
-                         /wikiadmin say, for both messengers
+    lists.py             what /task list, /task queue, /schedule list, /help
+                         and /wikiadmin list say, for both messengers
 
   scripts/             the twenty mechanics, each named after its script
     wikitools.py         masking, cosmetics, the AWB rule format, summaries
@@ -183,33 +193,36 @@ src/
     families.py          a Pywikibot family generated from a domain
     anon.py              reading a wiki's api.php without logging in
     rights.py            groups and rights
+    identity.py          the Discord username on a Fandom profile
     pages.py             writing the news templates and files
 
   modules/             the standing work
     teleradiopedia/      the news: settings, news, publisher, preview, backfill
     pokemon/             the species names: names, rules, walk, data/
     myarchive/           the page archive: fandom, github, archive
+    fdmedals/            the beans of a Medals page: exchange, page, sync
 
   db/                  SQLite layer: one connection, one module per domain
     __init__.py          connection (conn/cur), init(), the whole public API
     schema.py            every CREATE TABLE + additive migrations
     admins.py            wiki administrators and Telegram invitations
-    tasks.py  schedules.py  posts.py  slots.py
+    tasks.py  schedules.py  posts.py  slots.py  users.py  sponsors.py
 
   telegram_bot/        the Telegram half
     client.py            bot, dispatcher, router, the followed channel
     people.py            @name invitations turned into appointments
     channel.py           the posts of the followed channel
     dialogs.py  pages.py  files.py
-    commands/            user, tasks, admins
+    commands/            user, tasks, admins, sponsors
     catchall.py          feeds the dialogs; registered last
 
   discord_bot/         the Discord half
     client.py            the client, the command tree, the log channels
+    groups.py            the command groups: /task, /schedule, /sponsor…
     dialogs.py  pages.py
     status.py            the presence line
     approvals.py         the buttons that approve a repeating run
-    commands/            tasks, admins
+    commands/            tasks, admins, sponsors
 
   i18n/                the six localization files
   botconfig/           Pywikibot's directory: its config, the family files,
@@ -224,53 +237,76 @@ src/
 Permission roles used below:
 
 - **Everyone** — any user who can see the bot.
-- **Wiki Admins** — users appointed with `/wikiadmin`, by their account on the messenger and their account on Fandom (see [Wiki administrators](#wiki-administrators)). The appointment is global and deliberately cheap to give: it is not what grants anything by itself.
+- **Sponsors** — holders of an active Patreon subscription or community role (see [Sponsorship](#sponsorship)). They work on the wikis they have claimed, in the communities they have claimed and in a private chat with the bot, and see and change only their own tasks and schedules.
+- **Wiki Admins** — users appointed with `/wikiadmin add`, by their account on the messenger and their account on Fandom (see [Wiki administrators](#wiki-administrators)). The appointment is global, but it grants nothing by itself.
 - **Bot Admins** — global admins defined in `config.py` (`ADMINS`); they hold Wiki Admin rights everywhere plus the bot-wide commands.
 
 > Notes:
 > - Being a Wiki Admin is not what lets a run happen. Before a task starts the bot asks *that wiki* whether the person holds rollback, content moderator, discussions moderator, administrator, bureaucrat or bot there, and refuses if they do not — see [Who may ask, and what the bot checks](#who-may-ask-and-what-the-bot-checks).
 > - The bot checks itself the same way: it must hold bot, content moderator or administrator on that wiki, and a missing right is reported as the *group* that would grant it, never as the bare right.
-> - `/update` and `/backfill` exist on Telegram only: the news module is administered from the messenger the followed channel lives on.
-> - `/backup` answers privately — ephemeral on Discord, where it is also allowed in a DM, and in private chats only on Telegram.
-> - `/help` and `/status` are open to more people on Discord than on Telegram; the tables below say which.
+> - On Telegram every command has a hyphenated spelling too (`/task-go`), and the names used before 25 December 2026 keep working: `/tasks`, `/run`, `/go`, `/jobs`, `/stop`, `/schedule [on|off|del <id>]`, `/status`, `/update`, `/backfill`, `/wikiadmin`, `/claimwikiadmin`, `/remwikiadmin`, `/backup`, `/lang`, `/limit`, `/sponsor`, `/sponsor_community`, `/sponsor_uncommunity`, `/sponsor_link`, `/sponsor_unlink`.
+> - `/news_update` and `/news_backfill` exist on Telegram only: the news module is administered from the messenger the followed channel lives on.
+> - `/bot backup` answers privately — ephemeral on Discord, where it is also allowed in a DM, and in private chats only on Telegram.
+> - `/help` and `/bot status` are open to more people on Discord than on Telegram; the tables below say which.
 > - Anything long — the task list, the queue, the repeating runs, `/help` — comes back as a page with arrows under it when it does not fit on one: an embed with buttons on Discord, a message with an inline keyboard on Telegram.
-> - Replies come in the language each person chose for themselves with `/lang` — English until they choose one. See [Localization](#localization).
+> - Replies come in the language each person chose for themselves with `/account lang` — English until they choose one. See [Localization](#localization).
 
 ### Discord commands
 
-| Command | Purpose | Everyone | Wiki Admins | Bot Admins |
-|---|---|:---:|:---:|:---:|
-| `/tasks` | The numbered list of tasks the bot can be set to: the name, the code, and what each one does | ❌ | ✅ | ✅ |
-| `/run [what]` | Set up a run, in a dialog in this channel. `/run what: 1 4` and `/run what: replace typos-ru` skip the first question | ❌ | ✅ | ✅ |
-| `/go <task_id> [dry]` | Confirm a prepared task and start it. With `dry` it writes nothing: every diff is computed and sent back as a file, the wiki untouched | ❌ | ✅ | ✅ |
-| `/jobs` | What is running, what is queued, and how the last few tasks ended | ❌ | ✅ | ✅ |
-| `/stop <task_id>` | Stop a task. What it has already written stays written | ❌ | ✅ | ✅ |
-| `/schedule [action] [schedule_id]` | The repeating runs; `action` is `list`, `on`, `off` or `del`. A run waiting for approval cannot be switched on | ❌ | ✅ | ✅ |
-| `/status` | The followed channel, the news wikis and their schedule, what is running and waiting, and the last error | ❌ | ✅ | ✅ |
-| `/help` | What the bot does and which commands it takes | ✅ | ✅ | ✅ |
-| `/wikiadmin [user] [wiki_user]` | Appoint a Wiki Admin by Discord user and Fandom account; with no arguments, list who is appointed and which Telegram invitations are still waiting | ❌ | ❌ | ✅ |
-| `/remwikiadmin <user>` | Take the appointment away | ❌ | ❌ | ✅ |
-| `/backup` | Send an encrypted copy of the database, right now, to the person who asked and nobody else | ❌ | ❌ | ✅ |
-| `/lang [code]` | The language the bot answers you in, picked from a list; without a choice, which one it is now | ✅ | ✅ | ✅ |
+| Command | Purpose | Everyone | Sponsors | Wiki Admins | Bot Admins |
+|---|---|:---:|:---:|:---:|:---:|
+| `/task list` | The numbered list of tasks the bot can be set to: the name, the code, and what each one does | ❌ | ✅ | ✅ | ✅ |
+| `/task run [what]` | Set up a run, in a dialog in this channel. `/task run what: 1 4` and `/task run what: replace typos-ru` skip the first question | ❌ | ✅ | ✅ | ✅ |
+| `/task go <task_id> [dry]` | Confirm a prepared task and start it. With `dry` it writes nothing: every diff is computed and sent back as a file, the wiki untouched | ❌ | ✅ | ✅ | ✅ |
+| `/task queue` | What is running, what is queued, and how the last few tasks ended | ❌ | ✅ | ✅ | ✅ |
+| `/task stop <task_id>` | Stop a task. What it has already written stays written | ❌ | ✅ | ✅ | ✅ |
+| `/schedule list` | The repeating runs, the ones waiting for approval included | ❌ | ✅ | ✅ | ✅ |
+| `/schedule on <schedule_id>` · `/schedule off <schedule_id>` | Switch a repeating run on or off. A run waiting for approval cannot be switched | ❌ | ✅ | ✅ | ✅ |
+| `/schedule remove <schedule_id>` | Delete a repeating run | ❌ | ✅ | ✅ | ✅ |
+| `/bot status` | The followed channel, the news wikis and their schedule, what is running and waiting, and the last error; without the news module, only what is running and waiting | ❌ | ✅ | ✅ | ✅ |
+| `/help` | The commands the bot takes, by section | ✅ | ✅ | ✅ | ✅ |
+| `/wikiadmin list` | Who is appointed, and which Telegram invitations are still waiting | ❌ | ❌ | ❌ | ✅ |
+| `/wikiadmin add <user> <wiki_user>` | Appoint a Wiki Admin by Discord user and Fandom account, or correct the account of one already appointed | ❌ | ❌ | ❌ | ✅ |
+| `/wikiadmin remove <user>` | Take the appointment away | ❌ | ❌ | ❌ | ✅ |
+| `/bot backup` | Send an encrypted copy of the database, right now, to the person who asked and nobody else | ❌ | ❌ | ❌ | ✅ |
+| `/account lang [code]` | The language the bot answers you in, picked from a list; without a choice, which one it is now | ✅ | ✅ | ✅ | ✅ |
+| `/account link` | A one-use code, valid for ten minutes, that joins your Telegram account to your subscription | ✅ | ✅ | ✅ | ✅ |
+| `/account unlink` | Break that link | ✅ | ✅ | ✅ | ✅ |
+| `/sponsor info` | Your tier, your slots, today's task budgets, and how long a lapsed role keeps working | ✅ | ✅ | ✅ | ✅ |
+| `/sponsor limit` | Your slots, today's task budgets and the load restriction | ❌ | ✅ | ❌ | ❌ |
+| `/sponsor claim` | Claim this server for your subscription; needs **Manage Server** here | ❌ | ✅ | ❌ | ✅ |
+| `/sponsor release` | Give this server's slot up | ❌ | ✅ | ❌ | ✅ |
+| `/sponsor wiki-add <wiki> <wiki_user>` | Claim a wiki where the Fandom account `wiki_user` has a staff group and names your Discord username on its profile | ❌ | ✅ | ❌ | ✅ |
+| `/sponsor wiki-remove <wiki>` | Give a wiki's slot up; `wiki` is the short name `/sponsor wiki-add` answered with, such as `pokemon:ru` | ❌ | ✅ | ❌ | ✅ |
 
 ### Telegram commands
 
-| Command | Purpose | Everyone | Wiki Admins | Bot Admins |
-|---|---|:---:|:---:|:---:|
-| `/tasks` | The numbered list of tasks the bot can be set to: the name, the code, and what each one does | ❌ | ✅ | ✅ |
-| `/run [numbers or codes]` | Set up a run, in a dialog in this chat. `/run 1 4` and `/run replace typos-ru` skip the first question | ❌ | ✅ | ✅ |
-| `/go <id> [dry]` | Confirm a prepared task and start it. With `dry` it writes nothing: every diff is computed and sent back as a file, the wiki untouched | ❌ | ✅ | ✅ |
-| `/jobs` | What is running, what is queued, and how the last few tasks ended | ❌ | ✅ | ✅ |
-| `/stop <id>` | Stop a task. What it has already written stays written | ❌ | ✅ | ✅ |
-| `/schedule [on\|off\|del <id>]` | The repeating runs; with no arguments, list them. A run waiting for approval cannot be switched on | ❌ | ✅ | ✅ |
-| `/status` | The channel, the news wikis, how many posts are stored, when the last pass ran and what it left behind, and what each slot holds | ❌ | ❌ | ✅ |
-| `/update [force]` | Run a news pass now instead of waiting for the next one. With `force`, ignore which picture each slot already holds and upload every file again — the answer to a file changed or deleted on a wiki behind the bot's back | ❌ | ❌ | ✅ |
-| `/backfill [all]` | Read the channel's public web preview now: recover the posts published before the bot was added and pick up their edits. With `all`, also refresh the posts the bot heard from Telegram itself, for one edited while the bot was down | ❌ | ❌ | ✅ |
-| `/help` | What the bot does and which commands it takes | ❌ | ❌ | ✅ |
-| `/wikiadmin [<who> <Fandom account>]` | Appoint a Wiki Admin; *who* is an `@name` or a numeric id. An `@name` the bot has not heard from yet waits as an invitation until that account first writes to the bot. With no arguments, list who is appointed and who is invited | ❌ | ❌ | ✅ |
-| `/remwikiadmin <who>` | Take the appointment away, or withdraw a waiting invitation | ❌ | ❌ | ✅ |
-| `/backup` | Send an encrypted copy of the database, right now. Private chats only | ❌ | ❌ | ✅ |
-| `/lang [en\|es\|pl\|pt\|ru\|uk]` | The language the bot answers you in; with no code, which one it is now | ✅ | ✅ | ✅ |
+| Command | Purpose | Everyone | Sponsors | Wiki Admins | Bot Admins |
+|---|---|:---:|:---:|:---:|:---:|
+| `/task_list` | The numbered list of tasks the bot can be set to: the name, the code, and what each one does | ❌ | ✅ | ✅ | ✅ |
+| `/task_run [numbers or codes]` | Set up a run, in a dialog in this chat. `/task_run 1 4` and `/task_run replace typos-ru` skip the first question | ❌ | ✅ | ✅ | ✅ |
+| `/task_go <id> [dry]` | Confirm a prepared task and start it. With `dry` it writes nothing: every diff is computed and sent back as a file, the wiki untouched | ❌ | ✅ | ✅ | ✅ |
+| `/task_queue` | What is running, what is queued, and how the last few tasks ended | ❌ | ✅ | ✅ | ✅ |
+| `/task_stop <id>` | Stop a task. What it has already written stays written | ❌ | ✅ | ✅ | ✅ |
+| `/schedule_list` | The repeating runs, the ones waiting for approval included | ❌ | ✅ | ✅ | ✅ |
+| `/schedule_on <id>` · `/schedule_off <id>` | Switch a repeating run on or off. A run waiting for approval cannot be switched | ❌ | ✅ | ✅ | ✅ |
+| `/schedule_remove <id>` | Delete a repeating run | ❌ | ✅ | ✅ | ✅ |
+| `/bot_status` | The channel, the news wikis, how many posts are stored, when the last pass ran and what it left behind, and what each slot holds; without the news module, only what is running and waiting | ❌ | ❌ | ❌ | ✅ |
+| `/news_update [force]` | Run a news pass now instead of waiting for the next one. With `force`, ignore which picture each slot already holds and upload every file again — for a file changed or deleted on a wiki behind the bot's back | ❌ | ❌ | ❌ | ✅ |
+| `/news_backfill [all]` | Read the channel's public web preview now: recover the posts published before the bot was added and pick up their edits. With `all`, also refresh the posts the bot heard from Telegram itself, for one edited while the bot was down | ❌ | ❌ | ❌ | ✅ |
+| `/help` | The commands the bot takes, by section | ❌ | ❌ | ❌ | ✅ |
+| `/wikiadmin_list` | Who is appointed, and who is invited | ❌ | ❌ | ❌ | ✅ |
+| `/wikiadmin_add <who> <Fandom account>` | Appoint a Wiki Admin; *who* is an `@name` or a numeric id. An `@name` the bot has not heard from yet waits as an invitation until that account first writes to the bot | ❌ | ❌ | ❌ | ✅ |
+| `/wikiadmin_claim` | Confirm that an invitation reached you, or see the numeric id to be appointed by. Private chats only | ✅ | ✅ | ✅ | ✅ |
+| `/wikiadmin_remove <who>` | Take the appointment away, or withdraw a waiting invitation | ❌ | ❌ | ❌ | ✅ |
+| `/bot_backup` | Send an encrypted copy of the database, right now. Private chats only | ❌ | ❌ | ❌ | ✅ |
+| `/account_lang [en\|es\|pl\|pt\|ru\|uk]` | The language the bot answers you in; with no code, which one it is now | ✅ | ✅ | ✅ | ✅ |
+| `/account_link <code>` | Join this account to the Discord account that got the code from `/account link`. Private chats only | ✅ | ✅ | ✅ | ✅ |
+| `/account_unlink` | Break that link | ✅ | ✅ | ✅ | ✅ |
+| `/sponsor_info` | The same as `/sponsor info` on Discord, for the linked account | ✅ | ✅ | ✅ | ✅ |
+| `/sponsor_limit` | Your slots, today's task budgets and the load restriction | ❌ | ✅ | ❌ | ❌ |
+| `/sponsor_claim` | Claim this group for the linked subscription; needs administrator rights in the group | ❌ | ✅ | ❌ | ✅ |
+| `/sponsor_release` | Give this group's slot up | ❌ | ✅ | ❌ | ✅ |
 
 ---
 
@@ -280,7 +316,7 @@ Everything Confederate Fandom does, in one place.
 
 ### Tasks on any Fandom wiki
 
-Twenty mechanics, each a Pywikibot script (or one of the operator's own) with its command line replaced by a dialog. `/tasks` prints them numbered; `/run` sets one going.
+Twenty mechanics, each a Pywikibot script (or one of the operator's own) with its command line replaced by a dialog. `/task list` prints them numbered; `/task run` sets one going.
 
 | # | Code | What it does | Rights it needs |
 |---|---|---|---|
@@ -299,15 +335,15 @@ Twenty mechanics, each a Pywikibot script (or one of the operator's own) with it
 | 13 | `movepages` | Rename from a list of pairs, or by a prefix, a suffix or a regular expression | move |
 | 14 | `protect` | Set or lift protection on editing, moving, re-uploading | protect |
 | 15 | `delete` | Delete a list of pages | delete |
-| 16 | `revertbot` | Undo an account's contribution: every page where its edit is still the latest | edit |
+| 16 | `revertbot` | Undo an account's contribution: every page where its edit is still the latest. Whoever asks needs rollback on that wiki | edit |
 | 17 | `listpages` | Write the page list to a file | — |
 | 18 | `templatecount` | How many pages use the templates, and which | — |
 | 19 | `category-graph` | The tree of subcategories, as text or as a `.dot` file | — |
 | 20 | `importfiles` | Import current files from a public HTTPS MediaWiki wiki into the selected Fandom wiki, with a choice of file-page text and whether to overwrite existing files | upload, edit |
 
-`importfiles` runs on its own as a one-time task. Choose file names, the files used on one page or a list of pages, the files directly in one category or a list of categories, or a browse of all source files from a starting name. Lists can be pasted into the dialog or supplied as UTF-8 `.txt` attachments up to 128 KiB; a plan contains at most 500 files. Category subcategories are not traversed. The dialog asks whether to copy each source file-page text or use a source link, then whether to skip existing files or replace their binary and page text. The plan marks replacement as destructive and requires `/go` to start. Identical binaries are not uploaded again; in overwrite mode their file-page text can still be updated. Files larger than 80 MiB are rejected. The import transfers current versions only, not revision history, and cannot use a private or HTTP-only source wiki. Source-specific templates and links in copied descriptions are not rewritten for the destination.
+`importfiles` runs on its own as a one-time task. Choose file names, the files used on one page or a list of pages, the files directly in one category or a list of categories, or a browse of all source files from a starting name. Lists can be pasted into the dialog or supplied as UTF-8 `.txt` attachments up to 128 KiB; a plan contains at most 500 files. Category subcategories are not traversed. The dialog asks whether to copy each source file-page text or use a source link, then whether to skip existing files or replace their binary and page text. The plan marks replacement as destructive and requires `/task go` to start. Identical binaries are not uploaded again; in overwrite mode their file-page text can still be updated. Files larger than 80 MiB are rejected. The import transfers current versions only, not revision history, and cannot use a private or HTTP-only source wiki. Source-specific templates and links in copied descriptions are not rewritten for the destination.
 
-**They compose.** Everything that rewrites wikitext runs over the same page in one pass and saves once: `replace` + `typos-ru` + `cosmetic` is one line in the history, with a summary built from what all three actually did. `/run replace typos-ru cosmetic` is how that is asked for.
+**They compose.** Everything that rewrites wikitext runs over the same page in one pass and saves once: `replace` + `typos-ru` + `cosmetic` is one line in the history, with a summary built from what all three actually did. `/task run what: replace typos-ru cosmetic` on Discord, or `/task_run replace typos-ru cosmetic` on Telegram, asks for that.
 
 **Any Fandom wiki, by domain.** The dialog asks for the wiki and takes anything a person is likely to paste — `telepedia.fandom.com/ru`, a link to an article, or the `family:lang` shorthand the bot prints. A wiki the bot has never seen is looked up once (`meta=siteinfo`) and a Pywikibot family file is generated for it; from then on it costs nothing.
 
@@ -317,13 +353,13 @@ Twenty mechanics, each a Pywikibot script (or one of the operator's own) with it
 
 `interwiki` (9) has two modes; the dialog asks which.
 
-**Complete** fills in the links an article already has. It reads the pages it links to in the other language versions and brings back the languages they know and it does not, through as many hops as there are, and every link it adds is checked to exist first. It never pairs articles by their titles. A link to a redirect on another wiki is followed to its article: a link brought back is written to the article itself, and one the page already had is kept as written and reported, so that a person can make it direct. Language versions on another Fandom host — a Japanese version on its own domain, say — are read without logging in, followed and added like the others. One run edits one wiki.
+**Complete** fills in the links an article already has. It reads the pages it links to in the other language versions and brings back the languages they know and it does not, through as many hops as there are, and every link it adds is checked to exist first. It never pairs articles by their titles. A link to a redirect on another wiki is followed to its article: a link brought back is written to the article itself, and one the page already had is kept as written and reported, so that a person can make it direct. Language versions on another Fandom host — a Japanese version on its own domain, say — are read without logging in, followed and added like the others. One run edits one wiki. On a template the block stays inside its `<noinclude>`, where it was; a page whose links stand inside some other transclusion section is left alone. A page whose links are already complete, sorted and last is not edited, whatever the blank lines around them.
 
-**Table** is for the articles that have no links yet, which *complete* cannot help. It works in three steps, with `/go` in the last one:
+**Table** is for the articles that have no links yet, which *complete* cannot help. It works in three steps, with `/task go` in the last one:
 
 1. **The table.** Besides the usual questions — the wiki, where the pages come from — the dialog then asks which language versions to compare (codes such as `en uk pl`, or `*` for every one the wiki declares), how alike titles must be (50–100 %), and where the links go once the table is checked: on this wiki only, or on every wiki of the table. As soon as the dialog ends, before anything is confirmed, the bot reads the chosen pages and language versions and writes a table to `User:<bot>/Interwiki/1`, `/2`… — 200 rows a page, one row per article, one column per language, each cell a `[[w:c:…]]` link. It then names the pages it wrote, and any higher-numbered page left over from an earlier, larger table, which this task does not read.
 2. **Review.** A cell the bot proposes is coloured by how it was found: blue — through the links of other articles; yellow — the same title, a redirect with that title, or the same sound; green — the bot's dictionary; orange — a similar sound, with the percentage in the tooltip; red — an existing link to an article that does not exist. Uncoloured cells are links already in place. Fix a cell, clear one, fill one in — with a link or just the title: the column gives the language. Clearing a cell that held an existing link removes that link on both sides; deleting a row leaves its article alone; a new row is added without a number. Under the table, *To decide by hand* lists what the bot was unsure of, each item saying what to do: several candidates, a candidate already linked to another article, one candidate claimed by two rows, a short title, links that disagree, a broken link, a link to a redirect.
-3. **`/go`.** The table is read back and checked: the markup, the number of cells in each row, that every named article exists (a redirect is followed to its article), that no article stands in two rows, and that no page has been given a different link since. Every problem is answered in one message, by page and row, and the task waits for the next `/go`. When the table is right, the bot sets the links on this wiki; with *every wiki* it then makes one task for each other wiki, which starts by itself once it passes the usual checks there — the bot's standing and yours on that wiki. If somebody other than the person who asked edited the table after the bot, `/go` names them.
+3. **`/task go`.** The table is read back and checked: the markup, the number of cells in each row, that every named article exists (a redirect is followed to its article), that no article stands in two rows, and that no page has been given a different link since. Every problem is answered in one message, by page and row, and the task waits for the next `/task go`. When the table is right, the bot sets the links on this wiki; with *every wiki* it then makes one task for each other wiki, which starts by itself once it passes the usual checks there — the bot's standing and yours on that wiki. If somebody other than the person who asked edited the table after the bot, `/task go` names them.
 
 **How titles are compared.** Every title is reduced to a rough phonetic key, so that one name written in different scripts meets: Russian and Ukrainian Cyrillic (Belarusian, Bulgarian and Serbian too), Latin read the English, French, German, Spanish, Polish, Portuguese, Italian and Serbian way, Japanese kana by Hepburn — the Russian Polivanov and Ukrainian Kovalenko spellings fold to the same key — and Korean Hangul. «Сибуя», «Шибуя», Shibuya and シブヤ are one key. Titles in kanji or hanzi cannot be read without a dictionary: a Japanese article whose DEFAULTSORT is written in kana is compared by it, and the rest are counted in a note under the table. A title shorter than six letters counts only when its key is equal, and such a match is listed for a person to check. Planning holds the bot's one worker, so it is bounded: reading the language versions stops after three minutes and names the versions it did not reach, and comparing similar titles stops after 90 seconds and says how many articles were left. A narrower page list or fewer languages finish in time — on pokemon:ru against the English wiki, seven thousand articles take about a minute and a half.
 
@@ -343,9 +379,9 @@ Every task that may edit leaves a line on the wiki it runs on, on `User:<bot>/Ar
 
 Short on purpose. Which mechanics, which wiki, where the pages come from, what each mechanic must be told — and then **every optional switch of every chosen mechanic in one numbered message**, answered with the numbers you want separated by spaces, or `0` for none. Four mechanics with five switches each is one question, not twenty. Then the edit summary — or `0`, and the bot writes what it actually did — and whether the run happens once or regularly.
 
-**`0` is the one answer for "nothing".** No limit on the pages, no summary of your own, no switches, a replacement that deletes what was found, a file taken out rather than swapped: every question that can be answered with nothing takes `0` and says so. Some of them used to take a dash and some a dash or a zero, and people rightly asked why there were two. Where `0` could be a real answer — a search for the digit zero — it is exactly that.
+**`0` is the one answer for "nothing".** No limit on the pages, no summary of your own, no switches, a replacement that deletes what was found, a file taken out rather than swapped: every question that can be answered with nothing takes `0` and says so. Where `0` could be a real answer — a search for the digit zero — it is exactly that.
 
-**Renaming can be a list rather than a rule.** A rule — add this prefix, strip that suffix, rewrite by a regular expression — is the right shape for a hundred pages named alike and the wrong shape for nine pages named nothing alike. So `movepages` also takes the renames themselves: page source “a list of renames I will send”, then one rename per line,
+**Renaming can be a list rather than a rule.** A rule — add this prefix, strip that suffix, rewrite by a regular expression — suits a hundred pages named alike and is no help with nine pages named differently. So `movepages` also takes the renames themselves: page source “a list of renames I will send”, then one rename per line,
 
 ```
 Список_серий Список_эпизодов
@@ -358,7 +394,7 @@ and the pages of the run are the left-hand column. A space in a title is written
 
 One numbered question, one argument where the source needs it, then the namespaces and how many pages to take at most (`0` — all of them).
 
-**The namespaces narrow every source except the two lists.** The question names the common ones by number — 0 articles, 2 users, 4 project pages, 6 files, 10 templates, 14 categories, 828 modules — so nobody has to know them by heart, and “all” (in the reader's language) takes every namespace the wiki has. A list of titles or of renames is not asked it at all, since the titles are taken as sent. The first source is called “all pages of the chosen namespace”: it used to read “every page of the wiki”, and several people chose it expecting exactly that and were then asked which namespaces, which was confusing.
+**The namespaces narrow every source except the two lists.** The question names the common ones by number — 0 articles, 2 users, 4 project pages, 6 files, 10 templates, 14 categories, 828 modules — so nobody has to know them by heart, and “all” (in the reader's language) takes every namespace the wiki has. A list of titles or of renames is not asked it at all, since the titles are taken as sent. The first source therefore lists only the chosen namespaces, not the whole wiki.
 
 **A mechanic may bring its own pages.** `revertbot` walks the contributions of the account it is told to undo, so a task of it alone asks no page source at all.
 
@@ -377,35 +413,37 @@ One numbered question, one argument where the source needs it, then the namespac
 | 11 | pages changed in the last seven days | The pages changed in the last seven days, from the newest 500 changes |
 | 12 | a list of renames I will send | The left-hand column of a list of renames (see above) |
 
-**The sources that walk the wiki list what the mechanics can work on.** All pages, a title prefix, new pages and recent changes list ordinary pages for almost every mechanic — and redirects for `redirect` fixing double or broken redirects, which has nothing to do on an article. That was once missing: every walk listed articles alone, so a run fixing double redirects on a wiki with thirteen of them was handed 212 articles, found none of them a redirect, and finished with 0 edits and no error. A task that mixes the two kinds — double redirects and a spelling pass in one run — is handed both. The other sources are not filtered: a category, a template or a list names its pages itself, and whoever named them meant them.
+**The sources that walk the wiki list what the mechanics can work on.** All pages, a title prefix, new pages and recent changes list ordinary pages for almost every mechanic — and redirects for `redirect` fixing double or broken redirects, which has nothing to do on an article. A task that mixes the two kinds — double redirects and a spelling pass in one run — is handed both. The other sources are not filtered: a category, a template or a list names its pages itself, and whoever named them meant them.
 
 ### Plan, preview, go
 
 The task is created as soon as the dialog ends, and the queue takes over: it opens the wiki, puts the person and the bot through every check, lets each mechanic prepare itself — compiling six hundred rules, reading an interwiki map, a deletion log — and settles the page list. Nothing is written in that step. It is where a bad regular expression, a missing right or a wiki the bot has no status on stops the task, and where the person is told how many pages they are about to change and shown the first twenty.
 
-Then the task waits. `/go <id>` runs it; `/go <id> dry` computes every diff and writes nothing, which is how a page list should be read before it is acted on. There is no cap on how many diffs come back — they arrive as a file. A dry run never writes, whatever else happens: the flag is read from the database before every page, so a preview asked for after the plan was made is still a preview. The mechanics that cannot be undone by an edit — renaming, protection, deletion, reverting — are marked in the catalogue and said out loud in the confirmation.
+Then the task waits. `/task go` with its number runs it; with `dry` — `/task go task_id: 2 dry: true` on Discord, `/task_go 2 dry` on Telegram — it computes every diff and writes nothing, which is how to check a page list before acting on it. There is no cap on how many diffs come back — they arrive as a file. A dry run never writes, whatever else happens: the flag is read from the database before every page, so a preview asked for after the plan was made is still a preview. The mechanics that cannot be undone by an edit — renaming, protection, deletion, reverting — are marked in the catalogue and said out loud in the confirmation.
 
-The page list is settled once, into the database. That is what makes a run countable before its first edit, interruptible by `/stop` at any page, and resumable after a restart from exactly where it stopped. The one exception is the interwiki table: its pages are known only after a person has reviewed the table, so they are settled at `/go`, from the table, before the first edit — never during the run.
+The page list is settled once, into the database. That is what makes a run countable before its first edit, interruptible by `/task stop` at any page, and resumable after a restart from exactly where it stopped. The one exception is the interwiki table: its pages are known only after a person has reviewed the table, so they are settled at `/task go`, from the table, before the first edit — never during the run.
 
 ### Who may ask, and what the bot checks
 
 **Bot administrators** are the ids in `config.ADMINS` and are not stored anywhere: no database mishap can hand out or take away control of the bot. They may do everything.
 
-**Wiki administrators** are appointed with `/wikiadmin` (see below). The appointment is global and deliberately cheap to give, because it is not what grants anything — before every run the bot asks *that wiki* whether that person holds rollback, content moderator, discussions moderator, administrator, bureaucrat or bot there. Somebody with no standing on a wiki cannot borrow the bot's.
+**Wiki administrators** are appointed with `/wikiadmin add` (see below). The appointment is global but grants nothing by itself: before every run, a scheduled one included, the bot asks *that wiki* whether that person holds rollback, content moderator, discussions moderator, administrator, bureaucrat or bot there, and whether they hold every right the run will use: deleting, protecting or renaming pages, a rename that leaves no redirect, overwriting a file, and the ordinary right to edit. Undoing an account's edits (`revertbot`) takes the rollback right whichever way it undoes them, by rollback or by ordinary edits; the right is what counts, so a content moderator or an administrator, whose groups include it, may ask too. Somebody with no standing on a wiki cannot borrow the bot's, and somebody with some cannot borrow the rights they lack: a rollbacker does not get pages deleted by a bot that is an administrator there. The refusal names the group that would grant what is missing.
+
+**The check is made when the task is planned and again when it starts.** A planned task may wait for `/task go` as long as its author likes, and they may lose a status or a right in the meantime. So before the first page the bot asks the wiki once more; if the person who asked for the task no longer holds what it needs, the task fails without writing anything and its author is told why. When somebody else confirms the task with `/task go` — an appointed wiki administrator may start another person's task — that person is checked the same way, under the Fandom account of their appointment, and must still be appointed; if they fail, the task fails the same way, and both the author and the person who confirmed it are told, each in their own language. A run that resumes after a restart is checked again. Bot administrators are not checked. A sponsor's task refused at this point costs nothing from the day's budget.
 
 **And the bot checks itself.** Before a task starts it must hold one of three statuses on that wiki — bot, content moderator or administrator — or it refuses and says so: a hundred edits from an account with no standing is what a wiki blocks. Then the rights each mechanic needs are checked against what the wiki says the session holds, and a missing one is reported as the *group* that would grant it, because “available to the following group: content moderator” is something a person can act on and a bare right such as `editprotected` is not.
 
-**A right can be missing for two reasons, and the answer says which.** The bot logs in with a BotPassword, and its session gets only the rights that are both the account's and allowed by the password's grants. When the account holds the right and the session does not, the missing thing is a grant, and the answer names it as Special:BotPasswords shows it — “Rollback changes to pages”. It used to name a group every time, and told a content moderator — a group that holds rollback — that rollback needed the rollbacker group.
+**A right can be missing for two reasons, and the answer says which.** The bot logs in with a BotPassword, and its session gets only the rights that are both the account's and allowed by the password's grants. When the account holds the right and the session does not, the missing thing is a grant, and the answer names it as Special:BotPasswords shows it — “Rollback changes to pages”.
 
 ### Wiki administrators
 
-A Bot Admin appoints one with `/wikiadmin`, naming the person on the messenger and their account on Fandom. The Fandom account is not optional and not guessed: it is what the wiki is asked about before every run, and running the command again with another account is how it is corrected. The person is remembered by the numeric id of their messenger account, never by a name — a name can change hands, and an appointment that followed it would go to whoever picked it up.
+A Bot Admin appoints one with `/wikiadmin add`, naming the person on the messenger and their account on Fandom. The Fandom account is not optional and not guessed: it is what the wiki is asked about before every run, and running the command again with another account is how it is corrected. The person is remembered by the numeric id of their messenger account, never by a name — a name can change hands, and an appointment that followed it would go to whoever picked it up.
 
-**On Discord** the person is picked from the member list — `/wikiadmin user: @someone wiki_user: Their Fandom name` — and Discord hands the id over with them.
+**On Discord** the person is picked from the member list — `/wikiadmin add user: @someone wiki_user: Their Fandom name` — and Discord hands the id over with them.
 
-**On Telegram** the person is typed in: `/wikiadmin @someone Their Fandom name`. Telegram does not tell a bot whose an `@name` is — it resolves the `@name` of a public group or channel and answers “chat not found” for a person — so an `@name` the bot has not heard from is kept as an **invitation**. Nothing is granted yet. The first message or button press the bot receives from an account holding that `@name` turns the invitation into an appointment keyed by that account's id, before the message itself is answered — so a person told to send the bot `/tasks` gets the list, not a refusal. The bot tells them they have been appointed and what to try first, and tells the Bot Admin who appointed them that the invitation was taken. From then on the `@name` does not matter: the person may change it, and whoever takes it up afterwards gets nothing.
+**On Telegram** the person is typed in: `/wikiadmin_add @someone Their Fandom name`. Telegram does not tell a bot whose an `@name` is — it resolves the `@name` of a public group or channel and answers “chat not found” for a person — so an `@name` the bot has not heard from is kept as an **invitation**. Nothing is granted yet. The first message or button press the bot receives from an account holding that `@name` turns the invitation into an appointment keyed by that account's id, before the message itself is answered — so a person told to send the bot `/task_list` gets the list straight away. The bot tells them they have been appointed and what to try first, and tells the Bot Admin who appointed them that the invitation was taken. From then on the `@name` does not matter: the person may change it, and whoever takes it up afterwards gets nothing.
 
-An invitation nobody claims lapses after seven days, because the longer it waits the likelier the `@name` is to have changed hands. `/wikiadmin` with no arguments lists the waiting invitations under the appointments, on both messengers, and `/remwikiadmin @someone` withdraws one. A numeric id is appointed at once, and so is a person with no `@name` picked from Telegram's own mention list, which carries the account itself. Replying to somebody's message is deliberately not a way to name them: a reply used to win over whatever was typed, which appointed the person replied to when the administrator had typed somebody else.
+An invitation nobody claims lapses after seven days, because the longer it waits the likelier the `@name` is to have changed hands. `/wikiadmin list` shows the waiting invitations under the appointments, on both messengers, and `/wikiadmin_remove @someone` on Telegram withdraws one. A numeric id is appointed at once, and so is a person with no `@name` picked from Telegram's own mention list, which carries the account itself. Replying to somebody's message is not a way to name them: the person appointed is the one typed in the command.
 
 ### Once, or on a schedule
 
@@ -413,9 +451,9 @@ The last question of the dialog. A repeating run stores the same three things a 
 
 The next moment is recomputed forward from *now* after every firing, so a bot that was down over its hour runs once when it comes back rather than once for every hour it missed. An answer the schedule cannot keep — «06:00» where minutes of the hour were asked for, «8» for a weekday — is asked again rather than stored.
 
-**A repeating run set up by a wiki administrator waits for a bot administrator.** It works on somebody's wiki every hour or every night for as long as nobody stops it, so it is created switched off and a message goes to the Discord channels of `SERVICE_CHATS`, pinging the first Discord id of `config.ADMINS`, with two buttons. *Approve* starts it; *Reject* deletes it and tells the person privately, in their language — or in the chat they asked from, when a private message cannot reach them. Until then `/schedule on` cannot switch it on. The buttons keep working after a restart, and only the ids in `config.ADMINS` may press them. A bot administrator's own schedules never wait, and `SCHEDULE_APPROVAL = False` switches the step off for everybody. This is the one message in the log channels that pings anybody, because it is a question waiting for one person's answer.
+**A repeating run set up by a wiki administrator waits for a bot administrator.** It works on somebody's wiki every hour or every night for as long as nobody stops it, so it is created switched off and a message goes to the Discord channels of `SERVICE_CHATS`, pinging the first Discord id of `config.ADMINS`, with two buttons. *Approve* starts it; *Reject* deletes it and tells the person privately, in their language — or in the chat they asked from, when a private message cannot reach them. Until then `/schedule on` cannot switch it on; `/schedule remove` can delete it. The buttons keep working after a restart, and only the ids in `config.ADMINS` may press them. A bot administrator's own schedules never wait, and `SCHEDULE_APPROVAL = False` switches the step off for everybody. No other message in the log channels pings anybody.
 
-**Some work is never repeated.** `revertbot` is not offered on a schedule, and the dialog does not ask “once or regularly” when it is in the task: undoing one person's edits every night is not something anybody means to ask for.
+**Some work is never repeated.** `revertbot` is not offered on a schedule, and the dialog does not ask “once or regularly” when it is in the task. Neither is the table mode of `interwiki`, or `importfiles`.
 
 ### What comes back
 
@@ -431,7 +469,7 @@ What a mechanic notes along the way — a broken redirect, a page left alone bec
 
 The files carry wiki content and nothing else. No traceback, no path on the host, no configuration: a failure is written as its type and message with anything path-shaped taken out, and the full traceback stays in the bot's own log. The files are a copy of what was already sent, and are swept after two weeks.
 
-Every task also reports to the service chats — the Discord channel and the Telegram topic of `SERVICE_CHATS` — when it starts, every five hundred pages, and when it ends, naming who asked for it by their username and id in brackets. Never by a mention: a log that pings somebody every quarter of an hour is a log people mute.
+Every task also reports to the service chats — the Discord channel and the Telegram topic of `SERVICE_CHATS` — when it starts, every five hundred pages, and when it ends, naming who asked for it by their username and id in brackets. Never by a mention.
 
 ### The queue
 
@@ -444,21 +482,23 @@ Every task also reports to the service chats — the Discord channel and the Tel
 | `species` | module | Once a day at `SPECIES_AT` | Walks the articles of `SPECIES_WIKI` and standardises the names of Pokémon species |
 | `sweep` | task | Once a day at 04:00 | Throws away the page lists and report files of runs that are long over |
 | `backup` | task | Twice a day, at 04:30 and 16:30 | Sends an encrypted copy of the database to `BACKUP_CHATS` |
+| `sponsor_roles` | task | At :03 of every hour | Reads the sponsors' roles again, erases claims past their deadline and leaves unsupported communities |
 | `archive` | background | Once a day, at midnight in Kyiv | Commits the pages of `MYARCHIVE` that changed to its GitHub repository |
+| `medals` | module | At the top of every hour | Writes the beans and cosmetics dem_bot keeps to the Medals page of `FDMEDALS` and hands back what the page shows |
 
 A module that is not set up has no row here at all: its job is not registered, and nothing about it appears in the queue or the presence line. **Background** is below everything: the archive waits until the queue is empty, a person's task included.
 
-**One at a time, always.** Not because the logins would clash — each wiki has a session and a cookie file of its own, and the bot is signed in to all of them at once — but because Pywikibot is synchronous: every job goes through the same worker thread. A job that comes due while another is running waits its turn, and a job already waiting is not queued twice.
+**One at a time, always.** Pywikibot is synchronous, so every job goes through the same worker thread. A job that comes due while another is running waits its turn, and a job already waiting is not queued twice.
 
 **The modules go first.** The news and the species walk run to a clock that somebody's readers depend on, so they are registered at module priority and jump the queue. Everything a person asks for through a command runs behind them.
 
 **And a long run gives the worker back.** A walk of nine thousand articles could not be allowed to hold the quarter-hourly news pass for an hour, so it is not one job: the task queue walks a *chunk* — fifty pages, or a minute, or until something more important arrives — and then puts itself back in the queue. A walk of a whole wiki is a hundred short jobs with the news slipping in between them, and it survives a restart, because the position is a row in the database and not a variable.
 
-**A task that has to wait is told so, and only then.** A run that the bot picks up at once says nothing about queues — being told you are first of one is noise. A run that lands behind something gets one line: which place it is in, and roughly how long until the bot reaches it, in whichever of hours, minutes and seconds are not zero (`2 h 15 min`, `8 s`). Both moments a task can be queued are covered: when `/run` creates it and when `/go` starts it while another run is still going.
+**A task that has to wait is told so, and only then.** A run that the bot picks up at once says nothing about queues. A run that lands behind something gets one line: which place it is in, and roughly how long until the bot reaches it, in whichever of hours, minutes and seconds are not zero (`2 h 15 min`, `8 s`). Both moments a task can be queued are covered: when `/task run` creates it and when `/task go` starts it while another run is still going.
 
-The estimate is exactly as good as it claims to be. It is the pages still to do in front of you divided by the rate the running task is *actually* going at — its own elapsed time over its own pages checked, which already includes every quarter of an hour it stood aside for a news pass. A task merely waiting ahead of you counts as the few seconds its planning takes, because planning is all it will do before it stops and waits for somebody to type `/go`.
+The estimate is the pages still to do in front of you divided by the rate the running task is *actually* going at — its own elapsed time over its own pages checked, which already includes every quarter of an hour it stood aside for a news pass. A task merely waiting ahead of you counts as the few seconds its planning takes, because planning is all it will do before it stops and waits for `/task go`.
 
-What each job reports differs on purpose. A task reports when it starts, every five hundred pages, and when it finishes. The news pass speaks only when it changed something or failed; four silent successes an hour are four messages nobody reads. The species walk reports however it ends, because a job that runs once a night and says nothing cannot be told from one that never ran.
+What each job reports differs on purpose. A task reports when it starts, every five hundred pages, and when it finishes. The news pass speaks only when it changed something or failed. The species walk reports however it ends.
 
 ### Presence
 
@@ -474,7 +514,7 @@ There is no ceiling on how many pages a run may touch and no delay between edits
 
 The module keeps the news block of one or several wikis' main pages in step with one Telegram channel. Four times an hour — at :00, :15, :30 and :45 — it writes the three latest posts into three templates and three files: the text of a post with its formatting and paragraphs, its date, its picture, a link back to the post under that picture, and — for a repost — where it was taken from. Nobody edits the main page by hand, and nothing is copied twice.
 
-Two things are worth checking before anything else, because the module is quiet rather than loud when either is missing:
+Two things are worth checking before anything else, because the module reports little when either is missing:
 
 - **Administrator rights in the channel.** Telegram delivers the posts of a channel to a bot only if that bot administrates it; a bot that merely subscribes receives nothing. There is also no way to *ask* for the posts made earlier: the bot hears about a post as it happens or never. A channel that was already running when the bot arrived is filled in from its public web preview instead — see [Posts from before the bot arrived](#posts-from-before-the-bot-arrived).
 - **The grants for the pictures.** Without *Edit existing pages* the templates fail, without *Upload new files* and *Upload, replace, and move files* the pictures do; the bot reports both to the service chats and tries again on the next pass. On a wiki where the three templates do not exist yet, the account also needs the right to create pages — the first pass makes them.
@@ -483,7 +523,7 @@ Two things are worth checking before anything else, because the module is quiet 
 
 A post published in the followed channel arrives as a `channel_post` update and is written to `channel_posts` — its text, its date, its album id and the largest size of its picture. Nothing is published at that moment: the wikis are written to on a schedule, so a channel having a busy morning costs the same three edits as a quiet one.
 
-A pass runs at every minute past the hour named in `PUBLISH_AT_MINUTES` and once more at start-up, so a restart is not a quarter of an hour of silence. The schedule is a clock, not a stopwatch: a bot started at twenty past still publishes at half past, and a pass that took two minutes does not push the next one two minutes late. Each pass reads the stored posts, folds them into news, and for each of the three slots uploads the picture and rewrites the template. The result is one card per template:
+A pass runs at every minute past the hour named in `PUBLISH_AT_MINUTES` and once more at start-up, so a restart is not a quarter of an hour of silence. The minutes are those of the clock: a bot started at twenty past still publishes at half past, and a pass that took two minutes does not push the next one two minutes late. Each pass reads the stored posts, folds them into news, and for each of the three slots uploads the picture and rewrites the template. The result is one card per template:
 
 ```
 <div class="tp-news__item">
@@ -506,7 +546,7 @@ Three rules, and they are all in `modules/teleradiopedia/news.py`:
 
 A post is rarely plain text, and what it is written with survives the trip: **bold**, *italics*, underline, strikethrough, `code` and links all come out as wikitext on the card. Bold becomes `<b>`, a link becomes wikitext's `[url text]` — an `<a>` tag would be stripped by MediaWiki — and the rest follow.
 
-The **paragraphs** survive too. A line break in the post becomes `<br>` in the card, and a gap of any size between two paragraphs comes out as exactly one blank line — a channel that separates two thoughts is worth following, a channel that pressed Enter eight times is not.
+The **paragraphs** survive too. A line break in the post becomes `<br>` in the card, and a gap of any size between two paragraphs comes out as exactly one blank line.
 
 What a news card has no use for keeps its text and loses its markup: spoilers, blockquotes, mentions and custom emoji. Nothing else is invented: the card shows the post, escaped so that a stray `<`, `|` or `[[` in somebody's post cannot break the page it lands in.
 
@@ -543,7 +583,7 @@ The slot's own file is not touched while that lasts: it keeps the picture it hel
 
 Telegram refusing to hand over a picture — the post is gone, the file is above the Bot API's 20 MB — is treated the same way, so that a card never shows the caption of one news above the picture of another.
 
-**A refusal is not taken for an answer the first time.** Telegram's own CDN returns the occasional `HTTP 500` for a file that is there, and a card should not lose its picture over one bad second: the download is tried three times, three seconds apart, before the card goes up without one. And when even that fails the slot is recorded as holding no picture at all, which is the same thing it would say if the news had none — so the next pass, a quarter of an hour later, asks for that picture again, uploads it and puts the image block back into the card. Nothing has to remember that a download failed; a slot that holds no picture is already the whole of the memory needed.
+**A refusal is not taken for an answer the first time.** Telegram's own CDN returns the occasional `HTTP 500` for a file that is there, and a card should not lose its picture over one bad second: the download is tried three times, three seconds apart, before the card goes up without one. And when even that fails the slot is recorded as holding no picture at all, which is the same thing it would say if the news had none — so the next pass, a quarter of an hour later, asks for that picture again, uploads it and puts the image block back into the card.
 
 #### More than one wiki
 
@@ -574,7 +614,7 @@ Note what the bot does *not* do on a new wiki: it does not touch the main page a
 
 A pass that finds nothing to do leaves no trace on any wiki:
 
-- **A file is uploaded only when it would change.** Every slot of every wiki remembers the `file_unique_id` of the picture it holds; a news whose picture is already up there is published without a byte moving. `/update force` is what overrides that.
+- **A file is uploaded only when it would change.** Every slot of every wiki remembers the `file_unique_id` of the picture it holds; a news whose picture is already up there is published without a byte moving. `/news_update force` overrides that.
 - **A template is edited only when it would change.** The page is compared with what it should say before it is saved. This also means the bot quietly undoes a hand-made edit to one of the three templates at the next pass — they belong to it.
 - **A slot is independent of the other two, and of the other wikis.** A file that will not upload fails its own slot on its own wiki; everything else goes through, and only what succeeded is recorded, so the next pass retries exactly what did not.
 - **Fewer news than slots leaves the rest alone.** A channel with two posts fills two slots; the third keeps what it had rather than being blanked.
@@ -585,9 +625,9 @@ The Bot API has no history at all: a bot is told about a channel post as it happ
 
 The same page answers a second question — **what changed** — because the Bot API is no better on edits than on history: a post corrected while the bot was down produces no update it will ever see.
 
-So the preview is read before every pass (`PREVIEW_SYNC`), and each time it is read the bot does two things: it stores the posts it does not have, and it refreshes the ones whose text, formatting or picture no longer match. The preview holds about twenty posts, which is plenty for three news; `PREVIEW_LIMIT` caps how many are considered. `/backfill` does the same on demand.
+So the preview is read before every pass (`PREVIEW_SYNC`), and each time it is read the bot does two things: it stores the posts it does not have, and it refreshes the ones whose text, formatting or picture no longer match. The preview holds about twenty posts, which is plenty for three news; `PREVIEW_LIMIT` caps how many are considered. `/news_backfill` does the same on demand.
 
-One rule keeps that from doing damage: **a post the bot heard from Telegram itself is not refreshed from the preview.** Its row carries the larger picture and the text Telegram handed over, while the preview sometimes shortens a long link — comparing the two would rewrite the templates over a difference nobody can see. Those posts are corrected by `edited_channel_post`, which arrives the moment somebody edits them. `/backfill all` is the way out of the rule when a post really was edited while the bot was away.
+One rule keeps that from doing damage: **a post the bot heard from Telegram itself is not refreshed from the preview.** Its row carries the larger picture and the text Telegram handed over, while the preview sometimes shortens a long link — comparing the two would rewrite the templates over a difference nobody can see. Those posts are corrected by `edited_channel_post`, which arrives the moment somebody edits them. `/news_backfill all` is the way out of the rule when a post really was edited while the bot was away.
 
 An album, finally, is a single block in the preview, so it arrives as one post showing the first picture of the gallery — which is what a news is anyway.
 
@@ -595,7 +635,7 @@ The limits are the preview's own: a channel with no public `@name` has no previe
 
 #### What the bot cannot see
 
-- **Deletions.** Telegram does not tell bots when a channel post is deleted, and the preview stops showing it rather than saying it is gone. A post removed from the channel stays a news until three newer posts have pushed it out; `/update` after deleting it does not help, because the bot's copy is what it publishes from. Edits, unlike deletions, do reach the wikis: through `edited_channel_post` while the bot is running, and through the preview afterwards (see above).
+- **Deletions.** Telegram does not tell bots when a channel post is deleted, and the preview stops showing it rather than saying it is gone. A post removed from the channel stays a news until three newer posts have pushed it out; `/news_update` after deleting it does not help, because the bot's copy is what it publishes from. Edits, unlike deletions, do reach the wikis: through `edited_channel_post` while the bot is running, and through the preview afterwards (see above).
 - **Anything in a channel it does not follow.** One channel is followed at a time, the one in `SOURCE_CHANNEL`.
 
 ### The species module
@@ -628,29 +668,39 @@ Every midnight in Kyiv the bot reads a list of wiki pages — site stylesheets a
 
 It reports to the service chats only when it committed something, could not reach a wiki or GitHub, or found a listed page missing — the last once per start of the bot, not every night.
 
+### The beans module
+
+Among Us Вики keeps its awards on one dev:Medals page, and one medal, «Бобы фасоли», counts beans that buy cosmetics there. dem_bot holds the beans of everybody whose Fandom account is linked to a Discord or Telegram account as one of its currencies; this module is the wiki half. At the top of every hour it reads the page, writes into each such person's entry the beans and cosmetics dem_bot keeps, and hands back what it found. People known only on the wiki are not touched.
+
+**The two bots meet in a file.** dem_bot keeps it in its module folder (`dem_bot/src/economy/modules/fdmedals/exchange.db`), and this module finds it there on its own, because the two repositories sit side by side in one folder; `FDMEDALS["exchange"]` names another file for a deployment laid out differently. Both bots run on one machine.
+
+**Nobody's edit is undone.** The page is read afresh before each attempt and saved against that revision, so an edit made in between fails the save and the pass starts again, three times at most. An entry changed by hand since the bot last wrote it keeps the change, and dem_bot applies it to the wallet. Only the medal's count and the configured cosmetics of the entries dem_bot keeps change; contest medals and the rest of the page stay byte for byte, and a page not saved in the Medals editor's compact form is not written at all.
+
+**The edits are the bot's.** Each save carries `FDMEDALS["summary"]` ("Synchronization" by default) and asks for the bot flag. The page is protected, so the account needs the right to edit protected pages there (content moderators and administrators have it on Fandom). A pass that fails says so in the service chats; a pass that changed something says it in the log only.
+
 ### Localization
 
 Every string the bot says is a key in the six files `i18n/en.json`, `es`, `pl`, `pt`, `ru` and `uk`, each entry carrying its text and its translation status. English is the reference: a key missing from a language falls back to it, and a key missing everywhere falls back to itself and to a line in the log. The files are read once at start-up, so an edit to them takes effect on the next restart.
 
-**Each person chooses their language, and English is the default.** `/lang ru` on Telegram, `/lang code:` with a list to pick from on Discord, `/lang` alone to see which one is in use. The choice belongs to the account on that messenger and to nothing else — two people in one channel may read the bot in two languages — and choosing English deletes the stored choice, since English is what everybody gets without one. It used to be guessed: Telegram answered in the language of the person's app, Discord in `SERVICE_LANG`, so the same person read the bot in two languages and could choose neither.
+**Each person chooses their language, and English is the default.** `/account_lang ru` on Telegram, `/account lang code:` with a list to pick from on Discord, and the same command alone to see which one is in use. The choice belongs to the account on that messenger and to nothing else — two people in one channel may read the bot in two languages — and choosing English deletes the stored choice, since English is what everybody gets without one.
 
-**Everything a person is told follows their choice**, not only the replies to their commands: the dialog, the plan of a task, why it was refused, the notes it made along the way, how it ended, and the headings of the files it sends back. A refusal or a note is kept as a key rather than as text, because the same one is read twice — by the person, in their language, and by the service chats, in `SERVICE_LANG`.
+**Everything a person is told follows their choice**: the replies to commands, the dialog, the plan of a task, why it was refused, the notes it made along the way, how it ended, and the headings of the files it sends back. A refusal or a note is kept as a key rather than as text, because the same one is read twice — by the person, in their language, and by the service chats, in `SERVICE_LANG`.
 
 **Two things cannot follow a person's choice**, because they are shown before the bot knows who is looking. The descriptions of the slash commands in Discord's command picker follow the language of the Discord app — English at base, the other five handed to Discord from the same i18n files. The presence line under the bot's name is English. The edit summaries on a wiki are the wiki's text, not the bot's messages, and stay as they are.
 
-Any message that spells out a command spells it the way the messenger it goes to takes it. `/help` is built from one table that lists every command with the messengers it exists on, and a hint such as “See first what it would do, writing nothing” reads `/go 2 dry` on Telegram and `/go task_id: 2 dry: true` on Discord. It once did not, and a person on Discord, told to type something Discord's command picker cannot take, left `dry` unset and got a real run where they had asked for a preview.
+Any message that spells out a command spells it the way the messenger it goes to takes it. `/help` is built from one table that lists every command with the messengers it exists on, and a hint such as “See first what it would do, writing nothing” reads `/task_go 2 dry` on Telegram and `/task go task_id: 2 dry: true` on Discord, where the command picker cannot take the first form.
 
 ### Service events and automatic backups
 
-The chats in `SERVICE_CHATS` hear about the things a person would want to know: the bot starting and stopping, every task starting, progressing and ending, a news pass that changed the main pages or failed, a species walk however it ended, and a source channel that cannot be read. A news pass that found nothing to do says nothing — a report four times an hour is a report nobody reads.
+The chats in `SERVICE_CHATS` hear about the things a person would want to know: the bot starting and stopping, every task starting, progressing and ending, a news pass that changed the main pages or failed, a species walk however it ended, and a source channel that cannot be read. A news pass that found nothing to do says nothing.
 
-The bot sends an encrypted copy of `src/fd.db` to the chats of `config.BACKUP_CHATS` twice a day, at 04:30 and 16:30 — half an hour behind the nightly sweep, so what leaves the machine is the swept database rather than one still carrying the page lists of runs that ended a month ago. `/backup` asks for the same file at any moment, and only the administrators in `config.ADMINS` may — the people appointed with `/wikiadmin` run wiki work and nothing else.
+The bot sends an encrypted copy of `src/fd.db` to the chats of `config.BACKUP_CHATS` twice a day, at 04:30 and 16:30 — half an hour behind the nightly sweep, so what leaves the machine is the swept database rather than one still carrying the page lists of runs that ended a month ago. `/bot backup` asks for the same file at any moment, and only the administrators in `config.ADMINS` may use it.
 
 **The answer goes to the person who asked and to nobody else.** On Discord the reply is ephemeral and the command is allowed in a DM; on Telegram it works in a private chat only and says so in a group. Encryption is what makes the file safe to *store*, not safe to hand round: a channel or a group keeps it for as long as it exists, and a key can leak later than the file did.
 
 **Encrypted because of where it goes.** A Telegram topic or a Discord channel keeps a file for as long as the chat exists and shows it to everybody who can read there, and `fd.db` holds who is appointed on which wiki and every task anybody has ever asked the bot to run. The snapshot is taken through SQLite's own online-backup API, so it is internally consistent even though the bot is writing while it is made, and it is encrypted before it leaves the process — an authenticated stream cipher built on BLAKE2, standard library only, no third-party crypto package. Whoever stores the file sees ciphertext they can neither read nor alter undetected. `BACKUP_KEY` is **this project's own** and belongs nowhere else; keep a copy off the server as well as on it, because a lost key makes every backup already taken unreadable for good.
 
-**Without `BACKUP_KEY` there are no backups, not plaintext ones.** Building one raises rather than falling back, `/backup` says so to the person who asked, and the twice-daily job writes one line in the log and sends nothing. A deployment that has set `BACKUP_CHATS` but no key is the only case that complains; one that has set neither is simply a deployment that does not want backups, and says nothing at all.
+**Without `BACKUP_KEY` there are no backups, not plaintext ones.** Building one raises rather than falling back, `/bot backup` says so to the person who asked, and the twice-daily job writes one line in the log and sends nothing. A deployment that has set `BACKUP_CHATS` but no key is the only case that complains; one that has set neither is simply a deployment that does not want backups, and says nothing at all.
 
 **Restoring.** `python restore_backup.py fd.db.enc fd.db` from `src/`, with `BACKUP_KEY` in the environment or in `src/.env` — the same key the file was made with. A wrong key or an altered file fails loudly rather than producing a broken database. Stop the service before putting the result in place, for the reason [Running as a service](#running-as-a-service) gives.
 
@@ -660,15 +710,15 @@ Pywikibot keeps its own directory, and the bot points it at `src/botconfig/`: th
 
 **On a wiki farm, each wiki needs a cookie jar of its own.** Pywikibot keeps one jar per process and names its file after the account, and `http.session.cookies` is that same object. Two wikis of one farm — `telepedia.fandom.com` and `radiopedia.fandom.com` — are served session cookies for `.fandom.com`, so they share it: logging in to the second replaces the first one's session, the first wiki starts answering as though a stranger were asking, and every edit there fails for a missing right while the same credentials work perfectly on the wiki that logged in last. The bot therefore gives each wiki a jar and a file of its own under `src/botconfig/cookies/`, and swaps them in before it says anything to that wiki. The sessions then live side by side, survive restarts, and no login can steal another's.
 
-**A session does not last forever, and the bot checks.** Before each pass every wiki is asked who it thinks the bot is, which costs one request and answers the question that matters: a login session expires eventually, and when it does the library goes on believing it is signed in while the wiki treats every edit as a stranger's. Left alone that state outlives the process — it once cost a full day of passes, each failing the same way — so a session the wiki no longer recognises is thrown away and made again, cookies first (a stale one makes MediaWiki refuse the login outright). The log says `the session on telepedia:ru is no longer recognised — logging in again`, and then that it was restored.
+**A session does not last forever, and the bot checks.** Before each pass every wiki is asked who it thinks the bot is, which costs one request and answers the question that matters: a login session expires eventually, and when it does the library goes on believing it is signed in while the wiki treats every edit as a stranger's. So a session the wiki no longer recognises is thrown away and made again, cookies first (a stale one makes MediaWiki refuse the login outright). The log says `the session on telepedia:ru is no longer recognised — logging in again`, and then that it was restored.
 
-**And when even that fails, the bot digs itself out.** It once did not: three days of dead news, two hundred and fifteen identical failures per wiki, and nothing but `systemctl restart fd_bot` would help. Emptying the cookie jar before the login did not survive to the request, because the library reloads the jar from disk inside `login()`; and `pywikibot.Site()` is a caching factory, so building the site "again" handed back the same object with the same stale login status, for the life of the process. Both are closed now: the clear is held until the login has gone out, and a wiki whose login fails has its cached Site, its jar and its cookie file thrown away before the second attempt — which is the state a freshly started process has, and that state was always known to work. A wiki that still refuses is then left alone for fifteen minutes, then thirty, then an hour, and tried again on its own. No pass of another wiki is affected, and no restart is needed. A wiki Pywikibot cannot address at all — a family that does not know the language — is a configuration error rather than a failed login, and is reported as one instead of being retried.
+**When that login fails too, the bot recovers without a restart.** The wiki's cached Site, its cookie jar and its cookie file are thrown away before the second attempt, which leaves the state a freshly started process has. A wiki that still refuses is then left alone for fifteen minutes, then thirty, then an hour, and tried again on its own. No pass of another wiki is affected. A wiki Pywikibot cannot address at all — a family that does not know the language — is a configuration error rather than a failed login, and is reported as one instead of being retried.
 
 **The bot flag is the wiki's to give.** Every edit and every upload asks to be marked as a bot action, but MediaWiki honours that only for an account holding the `bot` right *on that wiki*, and the right takes two things at once: the account has to be in the local **bot group** (a bureaucrat adds it at `Special:UserRights`) and the BotPassword has to carry the **High-volume (bot) access** grant. Miss either and the bot still edits — its edits simply appear in Recent changes like anybody else's. The log line written at each login says which it is: `logged in to telepedia:ru as Example Bot (bot flag: yes)`.
 
 The credentials go through Pywikibot's own password file, which the bot writes from `.env` at every start. The reason is the lifetime of the process: a login session expires eventually, and Pywikibot answers that by logging in again on its own — but only if it can find credentials. Handed nothing, it asks for a password on the console, and a bot that has been running unattended for a month would simply hang there. So `.env` stays the one place the secret is written by hand, and the generated `src/botconfig/user-password.cfg` is a runtime file, kept out of git like the cookies beside it.
 
-That file is set to mode `600` on **every** start, and not only on the start that writes it. It is the wiki password in clear, it outlives the process, and a checkout, a deployment or a copy can each hand it back readable by every local user of the machine — which is exactly what once happened, a `664` from a checkout that stood until Pywikibot noticed it and said so in a warning.
+That file is set to mode `600` on **every** start, and not only on the start that writes it. It is the wiki password in clear, it outlives the process, and a checkout, a deployment or a copy can each hand it back readable by every local user of the machine.
 
 **Pywikibot's own lines come through the bot's log.** The library keeps a logger of its own and, left alone, writes to the console through it — bare lines with no time and no level (`Logging in to telepedia:ru as ...`, `Page [[...]] saved`) in among the bot's own `2026-09-02 12:00:00,000 fd.publisher INFO ...`. In a journal that reads badly and cannot be filtered at all: a line with no level is invisible to `journalctl -p err` whatever it says. So `wiki/site.py` takes that logger over at import and lets its records travel up to the bot's own, where they arrive as `pywiki INFO Page [[...]] saved` like everything else. Anything the library says below `INFO` — its own verbose and debug chatter — is dropped rather than printed.
 
@@ -681,14 +731,16 @@ The bot stores operational data in local SQLite (`src/fd.db`) to decide who may 
 ### What data is stored
 
 - **Wiki administrators**
-  - For each person appointed with `/wikiadmin`: the messenger, their numeric id there, the name they are shown under, their account name on Fandom, and who appointed them and when.
+  - For each person appointed with `/wikiadmin add`: the messenger, their numeric id there, the name they are shown under, their account name on Fandom, and who appointed them and when.
   - For a Telegram appointment made by `@name` that no account has claimed yet: the `@name`, the Fandom account, and who made it and when.
 - **Tasks and schedules**
   - What was asked for, on which wiki, with which parameters, by whom (messenger, id, display name, Fandom account), when it ran and what it changed.
   - The page list of each run and what happened to each page.
   - For a repeating run, the same, plus when it is due and whether it still waits for approval.
+- **Sponsorship**
+  - The Discord id, the tier and when it was last checked, the claimed wikis and communities, the Fandom account behind each wiki claim, the linked Telegram account, and the daily task budgets.
 - **Language choices**
-  - For each person who chose a language other than English with `/lang`: the messenger, their numeric id there, the language, and when it was chosen.
+  - For each person who chose a language other than English with `/account lang`: the messenger, their numeric id there, the language, and when it was chosen.
 - **The news module**
   - The posts of the followed channel: the text and its formatting, the timestamp, the message and album ids, the identifiers of the picture, the channel or person a repost came from, and whether the row came from Telegram or from the channel's web preview. A channel post carries no author: it is published under the channel's name, not a person's.
   - What each slot of each wiki holds: the message it came from and the identifier of the picture uploaded into it.
@@ -698,9 +750,9 @@ Beside the database, a finished run leaves up to three files in `src/reports/` �
 
 ### Retention periods
 
-- **Wiki administrators**: until `/remwikiadmin`.
-- **Telegram invitations**: until the account holding the `@name` writes to the bot (the row then becomes an appointment keyed by the id), until withdrawn with `/remwikiadmin`, and never longer than **7 days**.
-- **Task rows and schedules**: kept, as the record of who asked the bot to do what; a schedule until `/schedule del`.
+- **Wiki administrators**: until `/wikiadmin remove`.
+- **Telegram invitations**: until the account holding the `@name` writes to the bot (the row then becomes an appointment keyed by the id), until withdrawn with `/wikiadmin_remove`, and never longer than **7 days**.
+- **Task rows and schedules**: kept, as the record of who asked the bot to do what; a schedule until `/schedule remove`.
 - **Page lists of finished runs**: deleted after **30 days**.
 - **Report files**: deleted after **14 days**.
 - **Channel posts**: the newest **60** are kept; older rows are deleted as new ones arrive, since only the head of the channel can become a news.
@@ -710,7 +762,7 @@ Beside the database, a finished run leaves up to three files in `src/reports/` �
 ### Data usage boundaries
 
 - The bot uses stored data only to decide who may ask it for work, to do that work and report on it, and to run its modules.
-- Nothing is stored about anybody who is not appointed or invited, except the language they chose themselves: a message from anyone else is answered and forgotten.
+- Nothing is stored about anybody who is not appointed, invited or a sponsor, except what they set up themselves: the language they chose, or a link between their accounts.
 - It does not implement analytics or tracking pipelines in this repository.
 - Database backups are encrypted (authenticated BLAKE2 keystream + tag, standard library only) before leaving the process; the chats that keep them only ever hold ciphertext. The key lives in `BACKUP_KEY` and must be kept out of the repository.
 
@@ -720,6 +772,6 @@ Beside the database, a finished run leaves up to three files in `src/reports/` �
 
 Fifteen of the twenty mechanics are ports of scripts that ship with **[Pywikibot](https://github.com/wikimedia/pywikibot)** by the Pywikibot team and its contributors, licensed **MIT**. What was kept is each script's model — the options it offers, the order it does things in, and the decisions it refuses to make on a person's behalf — with its command line replaced by a dialog and its page list by this bot's own. Each module names the script it came from, its authors and its licence in its own docstring; the list is `replace`, `add_text`, `unlink`, `category`, `category_graph`, `interwiki`, `redirect` (which also folds in `fixing_redirects`), `image`, `delinker`, `movepages`, `protect`, `delete`, `revertbot`, `listpages` and `templatecount`.
 
-The other four are not ports of anything third-party. `typos_ru`, `punct_ru` and `pravopys_uk`, and the masking layer under all three, come from the operator's own earlier wiki scripts; the typo lists they read are in the **AWB** format, which is a file format rather than code, and no AutoWikiBrowser source is used here. `cosmetic` is this bot's own as well, and deliberately so: Pywikibot has a `cosmetic_changes.py`, but it renames templates and rewrites links by rules that differ per project, which on somebody else's wiki is an opinion about their markup. This one touches whitespace and punctuation, which is the part nobody argues about.
+The other five are not ports of anything third-party. `typos_ru`, `punct_ru` and `pravopys_uk`, and the masking layer under all three, come from the operator's own earlier wiki scripts; the typo lists they read are in the **AWB** format, which is a file format rather than code, and no AutoWikiBrowser source is used here. `cosmetic` is this bot's own as well, and deliberately so: Pywikibot has a `cosmetic_changes.py`, but it renames templates and rewrites links by rules that differ per project, which on somebody else's wiki is an opinion about their markup. This one touches whitespace and punctuation only. `importfiles` was written for this bot over the public MediaWiki API.
 
 Confederate Fandom is licensed under **Apache-2.0**.

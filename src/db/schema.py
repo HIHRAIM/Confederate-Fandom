@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS wiki_slots (
 -- and the @name the source channel resolved to (so the bot filters updates
 -- and builds post links without asking Telegram every time), the timestamp
 -- and outcome of the last publishing pass, and the last error it saw.
--- Written by main.py and telegram_bot/, read by /status.
+-- Written by main.py and telegram_bot/, read by /bot status.
 CREATE TABLE IF NOT EXISTS state (
     key TEXT PRIMARY KEY,
     value TEXT
@@ -97,7 +97,7 @@ CREATE TABLE IF NOT EXISTS state (
 -- it is what the bot checks on the wiki before every run (wiki/rights.py:
 -- is_wiki_staff), and what goes into the log line saying who asked. The
 -- appointment is global; the standing is the wiki's own and is re-checked
--- each time. Written by the /wikiadmin commands, read by tasks/access.py.
+-- each time. Written by the /wikiadmin add commands, read by tasks/access.py.
 CREATE TABLE IF NOT EXISTS wiki_admins (
     platform TEXT NOT NULL,
     user_id INTEGER NOT NULL,
@@ -110,14 +110,14 @@ CREATE TABLE IF NOT EXISTS wiki_admins (
 
 -- wiki_admin_invites: a Telegram appointment made by @name that has no
 -- numeric id yet. The Bot API cannot turn an @name into a person's id —
--- getChat answers for public groups and channels only — so /wikiadmin @name
--- writes the name here, lower-cased, with the Fandom account, and the first
--- message the bot receives from an account holding that @name turns the row
--- into an ordinary wiki_admins row keyed by the id; after that the @name no
--- longer matters, and whoever takes it over later gets nothing. A row lapses
--- after db/admins.py: INVITE_DAYS, because the longer it waits the likelier
--- the @name is to have changed hands. Written by the /wikiadmin command on
--- Telegram, consumed by telegram_bot/people.py.
+-- getChat answers for public groups and channels only — so /wikiadmin add
+-- @name writes the name here, lower-cased, with the Fandom account, and the
+-- first message the bot receives from an account holding that @name turns the
+-- row into an ordinary wiki_admins row keyed by the id; after that the @name
+-- no longer matters, and whoever takes it over later gets nothing. A row
+-- lapses after db/admins.py: INVITE_DAYS, because the longer it waits the
+-- likelier the @name is to have changed hands. Written by the /wikiadmin add
+-- command on Telegram, consumed by telegram_bot/people.py.
 CREATE TABLE IF NOT EXISTS wiki_admin_invites (
     username TEXT PRIMARY KEY,
     wiki_user TEXT NOT NULL,
@@ -125,12 +125,13 @@ CREATE TABLE IF NOT EXISTS wiki_admin_invites (
     added_at INTEGER
 );
 
--- user_langs: the language a person chose with /lang, per messenger account.
--- platform is 'discord' or 'telegram', user_id the numeric id there, lang one
--- of the six codes. A row exists only for somebody who chose a language other
--- than English: English is what everybody gets without one, and choosing it
--- deletes the row, so nothing is kept about a person who never asked for
--- anything. Written by the /lang commands, read by utils.lang_of.
+-- user_langs: the language a person chose with /account lang, per messenger
+-- account. platform is 'discord' or 'telegram', user_id the numeric id there,
+-- lang one of the six codes. A row exists only for somebody who chose a
+-- language other than English: English is what everybody gets without one, and
+-- choosing it deletes the row, so nothing is kept about a person who never
+-- asked for anything. Written by the /account lang commands, read by
+-- utils.lang_of.
 CREATE TABLE IF NOT EXISTS user_langs (
     platform TEXT NOT NULL,
     user_id INTEGER NOT NULL,
@@ -153,6 +154,13 @@ CREATE TABLE IF NOT EXISTS user_langs (
 -- somebody asked for by hand. report holds the counters as JSON; error holds
 -- the reason a failed task failed, without a traceback — the file the bot
 -- sends must carry wiki content and nothing of the machine it runs on.
+-- Added later (_add_missing_columns): first_page_at is when the worker took
+-- the first page of the run into work — a task without it has not begun,
+-- and a sponsor's reservation for it can be returned. started_by_* name who
+-- typed /task go (platform, id, name, Fandom account of their appointment) and
+-- started_chat is where they typed it; the worker checks that person on the
+-- wiki before the first page as well, unless they are the author or a bot
+-- administrator. NULL for a run nobody started by hand.
 CREATE TABLE IF NOT EXISTS tasks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     wiki TEXT NOT NULL,
@@ -231,6 +239,8 @@ CREATE TABLE IF NOT EXISTS schedules (
 
 -- sponsor_tiers and sponsor_wikis keep subscription identity and wiki slots
 -- separate from the operator-appointed wiki_admins table.
+-- grace_rest (JSON, [[tier, since], ...]) holds grace steps still running
+-- beside the one in grace_tier / grace_since, which ends last.
 CREATE TABLE IF NOT EXISTS sponsor_tiers (
     discord_id TEXT PRIMARY KEY,
     tier INTEGER NOT NULL,
@@ -264,7 +274,7 @@ CREATE TABLE IF NOT EXISTS sponsor_usage (
     pages INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (discord_id, day)
 );
--- Duration reservations are shared by linked accounts and read at /go.
+-- Duration reservations are shared by linked accounts and read at /task go.
 CREATE TABLE IF NOT EXISTS sponsor_duration_usage (
     discord_id TEXT NOT NULL,
     day TEXT NOT NULL,
@@ -272,6 +282,23 @@ CREATE TABLE IF NOT EXISTS sponsor_duration_usage (
     over10 INTEGER NOT NULL DEFAULT 0,
     over30 INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (discord_id, day)
+);
+-- sponsor_task_reservations: what one admitted sponsor task took from
+-- sponsor_duration_usage, and from which UTC day. Written by
+-- db/sponsors.py: admit_sponsor_task in the same transaction as the counters,
+-- one row per task (the key), so a task is never charged twice. Read by
+-- refund_unstarted_task: a task that failed or was stopped before its first
+-- page (tasks.first_page_at) gets exactly these counters back on that day,
+-- once; refunded_at marks the return.
+CREATE TABLE IF NOT EXISTS sponsor_task_reservations (
+    task_id INTEGER PRIMARY KEY,
+    discord_id TEXT NOT NULL,
+    day TEXT NOT NULL,
+    over5 INTEGER NOT NULL DEFAULT 0,
+    over10 INTEGER NOT NULL DEFAULT 0,
+    over30 INTEGER NOT NULL DEFAULT 0,
+    reserved_at INTEGER NOT NULL,
+    refunded_at INTEGER
 );
 -- Recent dialog activity and admitted starts drive load-sensitive admission.
 CREATE TABLE IF NOT EXISTS task_request_activity (
@@ -327,6 +354,12 @@ def _add_missing_columns(cur, conn):
             "estimated_seconds": "INTEGER NOT NULL DEFAULT 0",
             "work_seconds": "REAL NOT NULL DEFAULT 0",
             "timed_pages": "INTEGER NOT NULL DEFAULT 0",
+            "first_page_at": "INTEGER",
+            "started_by_platform": "TEXT",
+            "started_by_id": "INTEGER",
+            "started_by_name": "TEXT",
+            "started_by_wiki_user": "TEXT",
+            "started_chat": "TEXT",
         },
         "sponsor_tiers": {
             "grace_since": "INTEGER",
@@ -334,6 +367,7 @@ def _add_missing_columns(cur, conn):
             "community_role_since": "INTEGER",
             "community_role_present": "INTEGER NOT NULL DEFAULT 0",
             "slot_changed_at": "INTEGER",
+            "grace_rest": "TEXT",
         },
     }
     for table, columns in wanted.items():

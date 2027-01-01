@@ -10,8 +10,8 @@ All it does is hand the message to whoever is waiting for it
 alone: people talk in the chats the bot sits in, and none of that is the
 bot's business.
 
-Commands are never delivered to a dialog. Somebody who types `/status` in the
-middle of a dialog has changed their mind, and treating the command as an
+Commands are never delivered to a dialog. Somebody who types `/bot_status` in
+the middle of a dialog has changed their mind, and treating the command as an
 answer would both lose the command and put nonsense into the task.
 """
 import logging

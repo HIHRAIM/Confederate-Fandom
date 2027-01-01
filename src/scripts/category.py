@@ -23,6 +23,8 @@ from tasks import mechanic as mech
 from utils import Explained
 from tasks.params import CHOICE, TEXT, Param
 
+from scripts import wikitools as wt
+
 ADD = "add"
 REMOVE = "remove"
 MOVE = "move"
@@ -82,7 +84,22 @@ def _insert(text, line):
         text[match.start():].lstrip("\n")
 
 def apply(ctx, page, text):
-    """One page with its categories changed. -> (text, change labels)."""
+    """One page with its categories changed. -> (text, change labels).
+
+    The work is done on the text with its comments and opaque tags masked
+    (`wt.disabled_spans`): a category written in ``<nowiki>`` as an example,
+    or commented out, is not on the page, and an ``[[en:…]]`` example inside
+    ``<nowiki>`` once told `_insert` where the tail of the page began, so the
+    new category went into the example.
+    """
+    masked, saved = wt.mask(text, wt.disabled_spans(text))
+    new, labels = _apply(ctx, masked)
+    if not labels:
+        return text, []
+    return wt.unmask(new, saved), labels
+
+def _apply(ctx, text):
+    """`apply` over the masked text."""
     state = ctx.state.get(SPEC.code) or {}
     action = ctx.params.get("category_action") or ADD
     prefix, name, target = state["prefix"], state["name"], state["to"]

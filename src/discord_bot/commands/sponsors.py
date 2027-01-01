@@ -7,10 +7,11 @@ from discord import app_commands
 import db
 import sponsors
 from config import SPONSOR_URL
-from discord_bot.client import slash, tree
+from discord_bot.client import slash
+from discord_bot.groups import account_group, sponsor_group
 from utils import is_admin, lang_of, localized
 
-@tree.command(name="sponsor-link", description="link Telegram to this subscription")
+@account_group.command(name="link", description=slash("slash_sponsor_link"))
 async def sponsor_link_cmd(interaction: discord.Interaction):
     """Issue a ten-minute pairing code only the Discord account can see."""
     lang = lang_of("discord", interaction.user.id)
@@ -18,7 +19,7 @@ async def sponsor_link_cmd(interaction: discord.Interaction):
     await interaction.response.send_message(localized(
         "sponsor_link_code", lang, code=code), ephemeral=True)
 
-@tree.command(name="sponsor-unlink", description="unlink Telegram from this subscription")
+@account_group.command(name="unlink", description=slash("slash_sponsor_unlink"))
 async def sponsor_unlink_cmd(interaction: discord.Interaction):
     """Revoke access from the paired Telegram account."""
     lang = lang_of("discord", interaction.user.id)
@@ -26,7 +27,7 @@ async def sponsor_unlink_cmd(interaction: discord.Interaction):
     await interaction.response.send_message(localized(
         "sponsor_unlinked" if changed else "sponsor_link_missing", lang), ephemeral=True)
 
-@tree.command(name="sponsor", description=slash("slash_sponsor"))
+@sponsor_group.command(name="info", description=slash("slash_sponsor"))
 async def sponsor_cmd(interaction: discord.Interaction):
     """Show the role tier and shared slots, duration budgets and load state."""
     lang = lang_of("discord", interaction.user.id)
@@ -42,8 +43,9 @@ async def sponsor_cmd(interaction: discord.Interaction):
         message += "\n" + localized("sponsor_slot_wait", lang, days=wait)
     await interaction.response.send_message(message, ephemeral=True)
 
-@tree.command(name="sponsor-wiki", description=slash("slash_sponsor_wiki"))
-@app_commands.describe(wiki="Fandom wiki URL", wiki_user="Your Fandom account name")
+@sponsor_group.command(name="wiki-add", description=slash("slash_sponsor_wiki"))
+@app_commands.describe(wiki=slash("slash_sponsor_wiki_url"),
+                       wiki_user=slash("slash_sponsor_wiki_user"))
 async def sponsor_wiki_cmd(interaction: discord.Interaction, wiki: str, wiki_user: str):
     """Claim one wiki after proving staff status on that wiki itself."""
     lang = lang_of("discord", interaction.user.id)
@@ -103,8 +105,8 @@ async def sponsor_wiki_cmd(interaction: discord.Interaction, wiki: str, wiki_use
         return
     await interaction.followup.send(localized("sponsor_wiki_claimed", lang, wiki=key), ephemeral=True)
 
-@tree.command(name="sponsor-unwiki", description=slash("slash_sponsor_unwiki"))
-@app_commands.describe(wiki="Claimed wiki key, for example family:en")
+@sponsor_group.command(name="wiki-remove", description=slash("slash_sponsor_unwiki"))
+@app_commands.describe(wiki=slash("slash_sponsor_unwiki_wiki"))
 async def sponsor_unwiki_cmd(interaction: discord.Interaction, wiki: str):
     """Release only this sponsor's own wiki slot."""
     lang = lang_of("discord", interaction.user.id)
@@ -113,7 +115,7 @@ async def sponsor_unwiki_cmd(interaction: discord.Interaction, wiki: str):
         return
     await interaction.response.send_message(localized("sponsor_wiki_released", lang), ephemeral=True)
 
-@tree.command(name="sponsor-community", description=slash("slash_sponsor_community"))
+@sponsor_group.command(name="claim", description=slash("slash_sponsor_community"))
 async def sponsor_community_cmd(interaction: discord.Interaction):
     """Assign this guild to a sponsor or the bot's operator."""
     lang = lang_of("discord", interaction.user.id)
@@ -162,7 +164,7 @@ async def sponsor_community_cmd(interaction: discord.Interaction):
     await interaction.response.send_message(localized("sponsor_community_claimed", lang),
                                             ephemeral=True)
 
-@tree.command(name="sponsor-uncommunity", description=slash("slash_sponsor_uncommunity"))
+@sponsor_group.command(name="release", description=slash("slash_sponsor_uncommunity"))
 async def sponsor_uncommunity_cmd(interaction: discord.Interaction):
     """Release only the current caller's community assignment."""
     lang = lang_of("discord", interaction.user.id)
@@ -177,7 +179,7 @@ async def sponsor_uncommunity_cmd(interaction: discord.Interaction):
         "sponsor_community_released" if changed else "sponsor_community_not_owned", lang),
         ephemeral=True)
 
-@tree.command(name="limit", description=slash("slash_limit"))
+@sponsor_group.command(name="limit", description=slash("slash_limit"))
 async def limit_cmd(interaction: discord.Interaction):
     """Show only the caller's active subscription usage; admins get no bypass."""
     lang = lang_of("discord", interaction.user.id)

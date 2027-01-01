@@ -304,7 +304,7 @@ def ensure_family(target):
             raise Explained("error_wiki_unknown_family", family=family)
         if lang is None:
             raise Explained("error_wiki_no_lang", family=family)
-        raise Explained("error_wiki_no_section", family=family, lang=lang,
+        raise Explained("error_wiki_no_section", family=family, code=lang,
                         langs=", ".join(sorted(known)))
 
     host = str(host).lower()

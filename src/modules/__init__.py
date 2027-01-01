@@ -8,6 +8,7 @@ jobs, and it is the shape this bot's two long-standing jobs now have:
 | `teleradiopedia` | Телепедия, Радиопедия | keeps three news cards on the main pages in step with a Telegram channel, four times an hour |
 | `pokemon` | Покемон Вики | standardises the Russian names of species once a night |
 | `myarchive` | any | commits chosen wiki pages to a GitHub repository once a night |
+| `fdmedals` | Among Us Вики | keeps the beans and cosmetics of the Medals page in step with dem_bot, at the top of every hour |
 
 The difference between a module and a mechanic (scripts/) is who asks for it.
 A mechanic runs when somebody types a command; a module runs to a schedule
@@ -33,9 +34,9 @@ import logging
 
 logger = logging.getLogger("fd.modules")
 
-from modules import myarchive, pokemon, teleradiopedia
+from modules import fdmedals, myarchive, pokemon, teleradiopedia
 
-MODULES = (teleradiopedia, pokemon, myarchive)
+MODULES = (teleradiopedia, pokemon, myarchive, fdmedals)
 
 def register(scheduler):
     """Put every module's jobs on the schedule. -> the ones to run at start-up.

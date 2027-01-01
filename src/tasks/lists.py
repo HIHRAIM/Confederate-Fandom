@@ -1,10 +1,10 @@
 """What the list commands show, built once for both messengers.
 
-`/tasks`, `/jobs` and `/schedule` print the same three lists on Discord and on
-Telegram, and they used to print them from two identical copies of the same
-loop — one in each half's `commands/tasks.py`. A key renamed on one side and
-not the other was a difference nobody would notice until somebody ran the
-command on the quieter messenger.
+`/task list`, `/task queue` and `/schedule list` print the same three lists on
+Discord and on Telegram, and they used to print them from two identical copies
+of the same loop — one in each half's `commands/tasks.py`. A key renamed on one
+side and not the other was a difference nobody would notice until somebody ran
+the command on the quieter messenger.
 
 So the content lives here and the markup does not. Each builder returns
 ``(title, lines)``: the title goes at the top of the embed, or in bold above
@@ -36,7 +36,7 @@ PLAIN = _Plain()
 """The `fmt` to pass when the answer is plain text and must stay plain."""
 
 RECENT_TASKS = 5
-"""How many finished runs `/jobs` shows under the ones still going.
+"""How many finished runs `/task queue` shows under the ones still going.
 
 Here rather than in each half's commands module, where it used to be twice:
 how much history a person is shown is part of what the list *says*, and two
@@ -47,8 +47,8 @@ def catalogue(lang, fmt=PLAIN):
 
     One line each, in the order `registry.numbered()` gives — which is the
     order the numbers *mean*, so it may not be sorted or grouped here. The
-    number stays in front because `/run 1 4` takes it; then the name a person
-    knows the script by, then its code in brackets, then what it does.
+    number stays in front because `/task run 1 4` takes it; then the name a
+    person knows the script by, then its code in brackets, then what it does.
     """
     from tasks import dialog
     from utils import localized
@@ -113,9 +113,9 @@ def jobs(lang, fmt=PLAIN, recent=RECENT_TASKS, owner=None):
 def schedules(lang, fmt=PLAIN, owner=None):
     """The repeating runs. -> (title, lines); the lines are empty when none.
 
-    An empty list is the caller's to report, not this module's: `/schedule`
-    has a sentence of its own for "there are none", and a page with nothing on
-    it would be a worse way of saying it.
+    An empty list is the caller's to report, not this module's:
+    `/schedule list` has a sentence of its own for "there are none", and a page
+    with nothing on it would be a worse way of saying it.
     """
     import db
     from tasks import dialog
@@ -213,13 +213,15 @@ The list is written by hand, and that is the trap every project of this shape
 carries: a command added without a line here keeps working while staying
 invisible. What is *not* carried any more is the older trap — one block of
 prose per language, describing the Telegram spelling to both messengers. It
-told a person on Discord to run `/go 2 dry`, which cannot be typed there; they
-used the option picker instead, never touched `dry` because nothing mentioned
-it, and got a real run where they had asked for a preview.
+told a person on Discord to run `/go 2 dry`, which cannot be typed there;
+they used the option picker instead, never touched `dry` because nothing
+mentioned it, and got a real run where they had asked for a preview.
 
 So the platform is a column. A command that does not exist on a messenger is
-not listed there (`/update` and `/backfill` are Telegram's), and a command
-spelled differently carries a `_tg` and a `_dc` key beside the shared one.
+not listed there (`/news_update` and `/news_backfill` are Telegram's), and a
+command both have is spelled `/task go` on one and `/task_go` on the other. Its
+line is therefore two keys: `cmd_go_dc` and `cmd_go_tg`, or `cmd_jobs` in
+Discord's spelling with `cmd_jobs_tg` beside it (utils.platform_key).
 
 A third element names the module a command belongs to. Such a command is left
 out of /help when its module is not configured (`_module_on`): somebody
@@ -235,22 +237,12 @@ def _module_on(name):
     return True
 
 def _command_line(key, platform, lang):
-    """One command's line, in that messenger's spelling.
+    """One command's line, in that messenger's spelling (utils.platform_key):
+    `cmd_go_tg` and `cmd_go_dc`, or `cmd_jobs_tg` beside a `cmd_jobs` that
+    carries Discord's spelling."""
+    from utils import localized, platform_key
 
-    `cmd_go_tg` and `cmd_go_dc` where the two differ, `cmd_jobs` where they do
-    not, and the fallback is a question about the key rather than a second
-    table of which commands have variants — one place to add a spelling, and
-    no list to keep in step with it.
-
-    Asked through `has_translation` and not by comparing what `localized`
-    returns: that function warns about a missing key, which is right for a
-    reply that fell back to its own name and wrong here, where the miss is the
-    ordinary case and would put a line in the log for every command on every
-    `/help`."""
-    from utils import has_translation, localized
-
-    specific = "{}_{}".format(key, "dc" if platform == DISCORD else "tg")
-    return localized(specific if has_translation(specific) else key, lang)
+    return localized(platform_key(key, platform), lang)
 
 def help_text(lang, fmt=PLAIN, platform=TELEGRAM):
     """The `/help` answer for one messenger. -> (title, lines)
@@ -259,8 +251,8 @@ def help_text(lang, fmt=PLAIN, platform=TELEGRAM):
     two halves cannot drift and neither can list a command the other one has.
 
     Lines are escaped whole. These are the project's own strings that carry angle
-    brackets (`/go <номер>`), so a messenger sent HTML would swallow half of
-    them. The title stays plain like every other list title: each messenger
+    brackets (`/task_go <id>`), so a messenger sent HTML would swallow half
+    of them. The title stays plain like every other list title: each messenger
     applies its own title formatting, so escaping it here would show literal
     entities on Telegram and unnecessary markdown escapes on Discord."""
     from utils import localized

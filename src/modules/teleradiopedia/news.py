@@ -89,7 +89,7 @@ def format_date(ts):
 def normalize_text(raw):
     """One line of readable text out of a post.
 
-    This is the plain-text path — what /status prints and what a log line
+    This is the plain-text path — what /bot status prints and what a log line
     reads — so here paragraph breaks really do become spaces. The cards go
     through richtext.normalize instead, which keeps them."""
     return re.sub(r"\s+", " ", raw or "").strip()
@@ -134,8 +134,8 @@ def cut_length(text, limit):
 
 def shorten(text, limit=None):
     """A post cut down to `limit` characters, ending in an ellipsis when
-    anything was left behind. Plain text in, plain text out — /status reads a
-    news this way; the cards go through `cut_chars`, which keeps the
+    anything was left behind. Plain text in, plain text out — /bot status reads
+    a news this way; the cards go through `cut_chars`, which keeps the
     formatting."""
     limit = NEWS_TEXT_LIMIT if limit is None else limit
     text = normalize_text(text)
@@ -213,7 +213,7 @@ def collect_news(rows, username, count, limit=None):
 
     Each news carries its text twice over: `chars`, the annotated characters
     the card is rendered from, and `text`, the same thing without formatting,
-    which is what /status prints and what a human reads in a log line."""
+    which is what /bot status prints and what a human reads in a log line."""
     news = []
     for members in _group_posts(rows):
         if len(news) >= count:

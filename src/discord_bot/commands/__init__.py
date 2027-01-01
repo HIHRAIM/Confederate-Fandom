@@ -1,7 +1,8 @@
 """The command modules, imported for their side effect.
 
-A @tree.command decorator registers when its module is imported, so a module
-nobody imports registers nothing and the bot silently loses those commands.
+A @<group>_group.command decorator registers when its module is imported, so a
+module nobody imports registers nothing and the bot silently loses those
+commands. The groups are declared in discord_bot/groups.py.
 Append new command modules here.
 
 The tree is synced once when the gateway comes up (discord_bot/client.py:

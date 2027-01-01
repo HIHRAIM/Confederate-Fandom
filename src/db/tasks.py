@@ -82,7 +82,7 @@ def set_task_params(task_id, params):
 
     For what a task learns after the dialog and must keep across a restart:
     the interwiki table records here which pages it wrote and what each row
-    held, and at /go the checked plan of edits."""
+    held, and at /task go the checked plan of edits."""
     cur.execute("UPDATE tasks SET params=? WHERE id=?",
                 (json.dumps(dict(params or {}), ensure_ascii=False), int(task_id)))
     conn.commit()
@@ -127,11 +127,70 @@ def set_task_state(task_id, state, error=None, *, expected_state=None):
         conn.commit()
         return True
 
+STARTER_COLUMNS = ("started_by_platform", "started_by_id", "started_by_name",
+                   "started_by_wiki_user", "started_chat")
+"""The columns that name who typed /task go, in the order `starter_values`
+fills."""
+
+def starter_values(starter):
+    """The values of STARTER_COLUMNS for one starter mapping (the requester
+    mapping tasks/access.py: caller builds, plus `chat`), or all None."""
+    starter = starter or {}
+    uid = starter.get("id")
+    return (starter.get("platform"), int(uid) if uid is not None else None,
+            starter.get("name"), starter.get("wiki_user"), starter.get("chat"))
+
+def task_starter(row):
+    """Who typed /task go for a task, as a mapping, or None when nobody did (a
+    scheduled run, a task started by another task, a row older than the
+    columns)."""
+    keys = row.keys()
+    if "started_by_id" not in keys or row["started_by_id"] is None:
+        return None
+    return {"platform": row["started_by_platform"], "id": row["started_by_id"],
+            "name": row["started_by_name"], "wiki_user": row["started_by_wiki_user"],
+            "chat": row["started_chat"]}
+
+def begin_confirmed_task(task_id, starter=None):
+    """Move a task from 'confirm' to 'running' and record who started it, in
+    one statement under the database lock. -> whether it moved.
+
+    For a run outside the sponsor budget; a sponsor's run moves in
+    db/sponsors.py: admit_sponsor_task, which records the starter the same
+    way. Recording the starter in the same statement as the state is what
+    keeps the worker from picking the task up without knowing who it is."""
+    with _db_lock:
+        now = int(time.time())
+        changed = cur.execute(
+            "UPDATE tasks SET state='running', started_at=COALESCE(started_at, ?), "
+            + ", ".join(column + "=?" for column in STARTER_COLUMNS)
+            + " WHERE id=? AND state='confirm'",
+            (now, *starter_values(starter), int(task_id))).rowcount
+        conn.commit()
+        return bool(changed)
+
+def mark_task_begun(task_id):
+    """Note that the worker is taking the first page of a run into work.
+    -> False when the task is no longer running, and then nothing is walked.
+
+    This is the line between a task that never began — it may still be
+    refunded (db/sponsors.py: refund_unstarted_task) — and one that has. It
+    is drawn before the first page, not after it, so a stop arriving while
+    that page is being written cannot be refunded as if nothing had
+    happened: the state check and the mark share the lock with the refund."""
+    with _db_lock:
+        changed = cur.execute(
+            "UPDATE tasks SET first_page_at=COALESCE(first_page_at, ?) "
+            "WHERE id=? AND state='running'",
+            (int(time.time()), int(task_id))).rowcount
+        conn.commit()
+        return bool(changed)
+
 def set_dry_run(task_id, dry_run=True):
     """Make a task a preview run, or stop being one.
 
-    Set between the plan and the start, which is where `/go <id> dry` sits:
-    the page list is already settled, and all that changes is whether the
+    Set between the plan and the start, which is where `/task_go <id> dry`
+    sits: the page list is already settled, and all that changes is whether the
     edits are written or only counted.
     """
     cur.execute("UPDATE tasks SET dry_run=? WHERE id=?",
@@ -245,16 +304,17 @@ def failed_pages(task_id, limit=200):
 def active_tasks():
     """Every task that is running or waiting, oldest first.
 
-    'confirm' is in the list because a task waiting for somebody to type /go
-    is very much active from a person's point of view — leaving it out of
-    /jobs would make a forgotten task invisible.
+    'confirm' is in the list because a task waiting for somebody to type /task
+    go is very much active from a person's point of view — leaving it out of
+    /task queue would make a forgotten task invisible.
     """
     return cur.execute(
         "SELECT * FROM tasks WHERE state IN ('pending', 'confirm', 'running') "
         "ORDER BY id").fetchall()
 
 def recent_tasks(limit=10):
-    """The last few tasks, newest first — what /jobs prints under the queue."""
+    """The last few tasks, newest first — what /task queue prints under the
+    queue."""
     return cur.execute("SELECT * FROM tasks ORDER BY id DESC LIMIT ?",
                        (int(limit),)).fetchall()
 
@@ -268,10 +328,16 @@ def cleanup_tasks(keep_days=30):
 
     The rows in `tasks` are kept — they are the record of who asked the bot to
     do what — but a finished walk of nine thousand pages has no reason to keep
-    nine thousand rows of 'done' beside it."""
+    nine thousand rows of 'done' beside it. A sponsor reservation is needed
+    only until its task ends (db/sponsors.py: refund_unstarted_task), so the
+    reservations of those tasks, and of tasks no longer stored, go too."""
     cutoff = int(time.time()) - int(keep_days) * 86400
     cur.execute(
         "DELETE FROM task_pages WHERE task_id IN "
         "(SELECT id FROM tasks WHERE finished_at IS NOT NULL AND finished_at < ?)",
+        (cutoff,))
+    cur.execute(
+        "DELETE FROM sponsor_task_reservations WHERE task_id NOT IN (SELECT id FROM tasks)"
+        " OR task_id IN (SELECT id FROM tasks WHERE finished_at IS NOT NULL AND finished_at < ?)",
         (cutoff,))
     conn.commit()

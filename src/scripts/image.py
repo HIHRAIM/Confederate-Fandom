@@ -29,6 +29,8 @@ from tasks import mechanic as mech
 from utils import Explained
 from tasks.params import BLANK, TEXT, Param
 
+from scripts import wikitools as wt
+
 FILE_PREFIX = r"(?:[Фф]айл|[Ff]ile|[Ии]зображение|[Зз]ображення|[Ii]mage|[Мм]едиа|[Mm]edia)"
 
 IMAGE_PARAM = (r"(?:изображение|изображения|image|img|файл|file|фото|photo|"
@@ -74,7 +76,17 @@ def remove_usages(text, name):
     filename would leave a caption interpreted as another missing image.
     Parameter matches require a complete value, so ``Old.jpg.png`` cannot
     be mistaken for ``Old.jpg`` and damage the surrounding template.
+
+    Comments and the opaque tags but ``<gallery>`` are left as written
+    (`wt.disabled_spans`): ``<nowiki>[[Файл:Имя.jpg]]</nowiki>`` is an
+    example of markup a reader is shown, not a usage.
     """
+    masked, saved = wt.mask(text, wt.disabled_spans(text, keep=("gallery",)))
+    text, total = _remove_usages(masked, name)
+    return wt.unmask(text, saved), total
+
+def _remove_usages(text, name):
+    """`remove_usages` over the masked text."""
     construct, parameter, bare = usage_patterns(name)
     total = 0
     text, count = construct.subn("", text)
@@ -114,7 +126,9 @@ def replace_usages(text, name, target):
     silently turns the image into an ordinary article link.
     """
     _construct, _parameter, bare = usage_patterns(name)
-    return bare.subn(lambda m: (m.group("prefix") or "") + target, text)
+    masked, saved = wt.mask(text, wt.disabled_spans(text, keep=("gallery",)))
+    new, count = bare.subn(lambda m: (m.group("prefix") or "") + target, masked)
+    return wt.unmask(new, saved), count
 
 def prepare(ctx):
     """Check the arguments before a single page is read."""

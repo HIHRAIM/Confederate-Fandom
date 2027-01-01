@@ -8,7 +8,7 @@ from config import SPONSOR_URL
 from telegram_bot.client import router
 from utils import is_admin, localized, user_lang
 
-@router.message(Command("sponsor_link"))
+@router.message(Command("account_link", "account-link", "sponsor_link"))
 async def sponsor_link_cmd(message: Message):
     """Consume the code issued to the Discord account in a private chat."""
     lang = user_lang(message.from_user)
@@ -23,7 +23,7 @@ async def sponsor_link_cmd(message: Message):
     await message.answer(localized(
         "sponsor_linked" if owner else "sponsor_link_invalid", lang))
 
-@router.message(Command("sponsor_unlink"))
+@router.message(Command("account_unlink", "account-unlink", "sponsor_unlink"))
 async def sponsor_unlink_cmd(message: Message):
     """Revoke this Telegram account's link without Discord access."""
     lang = user_lang(message.from_user)
@@ -32,7 +32,7 @@ async def sponsor_unlink_cmd(message: Message):
     await message.answer(localized(
         "sponsor_unlinked" if changed else "sponsor_link_missing", lang))
 
-@router.message(Command("sponsor"))
+@router.message(Command("sponsor_info", "sponsor-info", "sponsor"))
 async def sponsor_cmd(message: Message):
     """Show the same wiki and task budget as the linked Discord account."""
     lang = user_lang(message.from_user)
@@ -52,7 +52,7 @@ async def sponsor_cmd(message: Message):
         status += "\n" + localized("sponsor_slot_wait", lang, days=wait)
     await message.answer(status)
 
-@router.message(Command("sponsor_community"))
+@router.message(Command("sponsor_claim", "sponsor-claim", "sponsor_community"))
 async def sponsor_community_cmd(message: Message):
     """Claim this group for the linked Discord subscription."""
     lang = user_lang(message.from_user)
@@ -103,7 +103,7 @@ async def sponsor_community_cmd(message: Message):
         return
     await message.answer(localized("sponsor_community_claimed", lang))
 
-@router.message(Command("sponsor_uncommunity"))
+@router.message(Command("sponsor_release", "sponsor-release", "sponsor_uncommunity"))
 async def sponsor_uncommunity_cmd(message: Message):
     """Release this group without touching its other wiki work."""
     lang = user_lang(message.from_user)
@@ -117,7 +117,7 @@ async def sponsor_uncommunity_cmd(message: Message):
     await message.answer(localized(
         "sponsor_community_released" if changed else "sponsor_community_not_owned", lang))
 
-@router.message(Command("limit"))
+@router.message(Command("sponsor_limit", "sponsor-limit", "limit"))
 async def limit_cmd(message: Message):
     """Share the Discord subscriber's usage through their authenticated link."""
     lang = user_lang(message.from_user)

@@ -118,7 +118,8 @@ async def request(schedule_id):
         try:
             await channel.send(text[:1900], view=view,
                                allowed_mentions=discord.AllowedMentions(
-                                   users=True, roles=False, everyone=False))
+                                   users=[discord.Object(id=int(admin))] if admin else False,
+                                   roles=False, everyone=False))
             sent = True
         except Exception as e:
             logger.warning("could not ask for approval in %s: %s", channel_id, e)

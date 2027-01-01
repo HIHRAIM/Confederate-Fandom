@@ -43,15 +43,18 @@ PLAN_SECONDS = 20.0
 
 Such a task has not been planned yet, so nothing knows how many pages it will
 touch — but it does not need to be known, because planning is all it will do
-before it stops at 'confirm' and waits for a person to type /go. What it costs
-the queue is one page count, not a walk."""
+before it stops at 'confirm' and waits for a person to type /task go. What it
+costs the queue is one page count, not a walk."""
 
 def _fire_schedules():
     """Turn every schedule whose moment has come into a task. -> their ids.
 
     A scheduled run needs no confirmation — it was confirmed once, when the
     schedule was made — so it is opened straight into the state a confirmed
-    task waits in, and the plan will move it on by itself.
+    task waits in, and the plan will move it on by itself. The plan is also
+    where the person who set it up is checked on the wiki again — their
+    standing and every right the run uses (tasks/access.py: check_all) — so
+    a right lost since the schedule was made stops the next occurrence.
     """
     import db
 
@@ -175,9 +178,9 @@ def queue_place(task_id):
 def queue_notice(task_id, lang):
     """The line to send a person whose task has to wait, or None.
 
-    Called at the two moments a task enters the queue — when /run creates it
-    and when /go starts it — and silent at both when there is nothing in front
-    of it, which is the ordinary case.
+    Called at the two moments a task enters the queue — when /task run creates
+    it and when /task go starts it — and silent at both when there is nothing
+    in front of it, which is the ordinary case.
     """
     from utils import format_duration, localized
 
@@ -190,25 +193,33 @@ def queue_notice(task_id, lang):
                          eta=format_duration(place["eta"], lang))
     return localized("queue_place", lang, id=task_id, position=place["position"])
 
+def chat_platform(chat_key):
+    """The messenger a stored chat key belongs to ('' when it is unreadable):
+    what `utils.platform_key` needs to spell a command for whoever reads
+    there."""
+    from tasks import notify
+
+    target = notify.parse_chat(chat_key)
+    return target[0] if target else ""
+
 def go_hint(chat_key, task_id, lang):
     """How to start this task, spelled the way its messenger spells it.
 
-    Discord and Telegram take the same command with different syntax: `/go 2
-    dry` there, `/go task_id: 2 dry: true` here. The plan message is built
-    once and sent to whichever chat asked for it, so it cannot carry either
-    spelling as a constant — and when it carried Telegram's, a person on
-    Discord followed it, left the `dry` option untouched because the message
-    never mentioned it, and got a real run where they had asked for a preview.
+    Discord and Telegram take the same command with different syntax:
+    `/task go task_id: 2 dry: true` here, `/task_go 2 dry` there. The plan
+    message is built once and sent to whichever chat asked for it, so it cannot
+    carry either spelling as a constant — and when it carried Telegram's, a
+    person on Discord followed it, left the `dry` option untouched because the
+    message never mentioned it, and got a real run where they had asked for a
+    preview.
 
     The chat key already knows the platform (`'<platform>:<chat>[:<thread>]'`),
     which is why nothing has to be passed down from the command.
     """
-    from tasks import notify
     from utils import localized
 
-    target = notify.parse_chat(chat_key)
-    platform = target[0] if target else ""
-    key = "task_go_discord" if platform == "discord" else "task_go_telegram"
+    key = ("task_go_discord" if chat_platform(chat_key) == "discord"
+           else "task_go_telegram")
     return localized(key, lang, id=task_id)
 
 def reader_lang(row):
@@ -227,7 +238,7 @@ async def _plan(row):
     """Plan one task and tell the person what it will do."""
     import db
     from tasks import access, notify, registry, report, runner
-    from utils import localized, service_lang
+    from utils import localized, platform_key, service_lang
 
     task_id = row["id"]
     lang = reader_lang(row)
@@ -269,9 +280,10 @@ async def _plan(row):
         outcome = await start(task_id, announce_only=bool(row["schedule_id"]))
         if outcome in ("quota", "load", "forbidden"):
             db.set_task_state(task_id, "failed", error=outcome)
+            key = ("sponsor_duration_limit" if outcome == "quota" else
+                   "sponsor_load_limit" if outcome == "load" else "sponsor_wiki_required")
             await notify.send(row["reply_chat"], localized(
-                "sponsor_duration_limit" if outcome == "quota" else
-                "sponsor_load_limit" if outcome == "load" else "sponsor_wiki_required",
+                platform_key(key, chat_platform(row["reply_chat"])),
                 lang, limit=0, wiki=row["wiki"]))
         return
 
@@ -298,7 +310,7 @@ async def _plan(row):
 async def _chunk(row):
     """Walk one chunk of a running task, and close it when it is done."""
     import db
-    from tasks import notify, runner
+    from tasks import access, notify, runner
     from utils import localized, service_lang
 
     task_id = row["id"]
@@ -306,6 +318,9 @@ async def _chunk(row):
     service = service_lang()
     try:
         more = await asyncio.to_thread(runner.run_chunk, task_id)
+    except access.Refusal as refusal:
+        await _refused_at_start(row, refusal, lang, service)
+        return False
     except Exception as e:
         logger.exception("task %s failed while running", task_id)
         await _failed(row, e, lang, service)
@@ -351,8 +366,76 @@ async def _chunk(row):
     await notify.announce(done(service))
     return False
 
+async def _refused_at_start(row, refusal, lang, service):
+    """The person who asked, or the person who typed /task go for them, may no
+    longer run this task: a standing or a right was lost between the plan and
+    /task go, or the starter never had it (tasks/runner.py: _recheck_caller).
+    The task fails before its first page, as a task refused at the plan does;
+    the author, the starter when that is somebody else, and the service log
+    are told why, each in their own language.
+
+    A task stopped in the meantime stays stopped and nobody is told twice. A
+    sponsor's reservation of the day is given back (`_refund`): the task
+    never began.
+    """
+    import db
+    from tasks import notify, runner
+    from utils import localized
+
+    task_id = row["id"]
+    stored = db.set_task_state(task_id, "failed", error=refusal.text(service),
+                               expected_state="running")
+    runner.forget(task_id)
+    if not stored:
+        return
+    _refund(task_id)
+
+    def refused(language):
+        """The refusal, in one language."""
+        return localized("task_refused_at_start", language, id=task_id,
+                         wiki=row["wiki"], reason=refusal.text(language))
+
+    await notify.send(row["reply_chat"], refused(lang))
+    await _tell_starter(row, lang, refused)
+    await notify.announce(refused(service))
+
+async def _tell_starter(row, author_lang, text):
+    """Send `text(language)` to whoever typed /task go for somebody else's
+    task, in their language, where they typed it. Nothing when the author
+    started it, when nobody did, or when the author's message already reached
+    the same chat in the same language."""
+    import db
+    from tasks import access, notify
+    from utils import lang_of
+
+    starter = db.task_starter(row)
+    author = {"platform": row["requested_by_platform"], "id": row["requested_by_id"]}
+    if starter is None or access.same_person(starter, author):
+        return
+    language = lang_of(starter["platform"], starter["id"])
+    chat = starter.get("chat") or row["reply_chat"]
+    if chat == row["reply_chat"] and language == author_lang:
+        return
+    await notify.send(chat, text(language))
+
+def _refund(task_id):
+    """Give a sponsor's reservation back when the task ended before its
+    first page (db/sponsors.py: refund_unstarted_task). Never raises: the
+    task has already ended, and a failure here is for the log."""
+    import db
+
+    try:
+        if db.refund_unstarted_task(task_id):
+            logger.info("task %s ended before its first page; its reservation was returned",
+                        task_id)
+    except Exception:
+        logger.exception("could not return the reservation of task %s", task_id)
+
 async def _failed(row, error, lang, service):
-    """A task that broke while running: the row, the person, the service log."""
+    """A task that broke while running: the row, the person, the service log.
+
+    One that broke before its first page — the wiki would not log the bot
+    in, say — gives a sponsor's reservation back (`_refund`)."""
     import db
     from tasks import notify, report, runner
     from utils import localized
@@ -360,6 +443,7 @@ async def _failed(row, error, lang, service):
     task_id = row["id"]
     db.set_task_state(task_id, "failed", error=report.safe_error(error, service))
     runner.forget(task_id)
+    _refund(task_id)
     await notify.send(row["reply_chat"], localized(
         "task_failed", lang, id=task_id, wiki=row["wiki"],
         error=report.safe_error(error, lang)))
@@ -368,20 +452,20 @@ async def _failed(row, error, lang, service):
         error=report.safe_error(error, service)))
 
 async def _review(row):
-    """Let a mechanic check what a person reviewed, at /go. -> None to go on,
-    or "review" when the task has to wait (the person has been told why).
+    """Let a mechanic check what a person reviewed, at /task go. -> None to go
+    on, or "review" when the task has to wait (the person has been told why).
 
     The interwiki table is the one such mechanic (Mechanic.before_start): it
     reads the table back, answers with every mistake in it, or settles the
     page list and the plan of edits from it. That happens here, before the
     sponsor quota is charged and before the task is running, so a table with
-    a mistake costs nothing and the next /go starts again from the same
+    a mistake costs nothing and the next /task go starts again from the same
     place. The check reads anonymously and runs in a thread of its own,
     beside the worker; it never touches Pywikibot.
     """
     import db
     from tasks import notify, registry, report, runner
-    from utils import localized
+    from utils import localized, platform_key
 
     mechanics, _unknown = registry.find_all(db.task_mechanics(row))
     reviewing = [m for m in mechanics if getattr(m.module, "before_start", None)]
@@ -394,7 +478,8 @@ async def _review(row):
         except Exception as e:
             logger.exception("task %s could not be checked before the run", row["id"])
             await notify.send(row["reply_chat"], localized(
-                "task_review_failed", lang, id=row["id"], error=report.safe_error(e, lang)))
+                platform_key("task_review_failed", chat_platform(row["reply_chat"])),
+                lang, id=row["id"], error=report.safe_error(e, lang)))
             return "review"
         if not outcome:
             continue
@@ -411,14 +496,25 @@ async def _review(row):
             runner.forget(row["id"])
     return None
 
-async def start(task_id, announce_only=False):
+async def start(task_id, announce_only=False, starter=None):
     """Move a confirmed task into the running state and get it going.
 
     `announce_only` is for a scheduled run, which nobody confirmed by hand:
     it is announced and started in one step.
 
+    `starter` is who typed /task go — the mapping tasks/access.py: caller
+    returns, plus `chat`, the chat key it was typed in — and is stored with the
+    state change. None for a run nobody started by hand.
+
     Only the prepared 'confirm' state may start. A stop arriving after a
     caller's earlier check must not be overwritten by this transition.
+
+    The standing and the rights of the person who asked are not read here:
+    this runs in a messenger's handler, outside the worker that owns
+    Pywikibot. They are read again by the worker before the first page
+    (tasks/runner.py: _recheck_caller), together with the starter's when the
+    starter is somebody else, and a refusal there fails the task before
+    anything is written (`_refused_at_start`).
     """
     import db
     import scheduler
@@ -449,10 +545,11 @@ async def start(task_id, announce_only=False):
             return "forbidden"
         from tasks.estimates import save_estimate
         seconds = save_estimate(task_id)
-        outcome = db.admit_sponsor_task(task_id, owner, sponsors.limits(db.sponsor_tier(owner)), seconds)
+        outcome = db.admit_sponsor_task(task_id, owner, sponsors.limits(db.sponsor_tier(owner)),
+                                        seconds, starter=starter)
         if outcome is not True:
             return outcome
-    elif not db.set_task_state(task_id, "running", expected_state="confirm"):
+    elif not db.begin_confirmed_task(task_id, starter):
         return False
     lang = reader_lang(row)
     requester = {"platform": row["requested_by_platform"],
@@ -484,7 +581,9 @@ async def stop(task_id):
 
     The pages already done stay done — an edit cannot be taken back by
     stopping — and the row keeps its counters, so a stopped task is a record
-    of what it managed rather than a hole.
+    of what it managed rather than a hole. A task stopped before the worker
+    took its first page gives a sponsor's reservation back (`_refund`); one
+    that has begun keeps it.
     """
     import db
     from tasks import notify, runner
@@ -496,6 +595,7 @@ async def stop(task_id):
     db.set_task_state(task_id, "stopped")
     if not runner.is_busy(task_id):
         runner.forget(task_id)
+    _refund(task_id)
     await notify.announce(localized(
         "task_stopped", service_lang(), id=task_id, wiki=row["wiki"],
         checked=row["checked"], edited=row["edited"]))

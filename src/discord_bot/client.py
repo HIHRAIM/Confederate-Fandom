@@ -39,7 +39,12 @@ intents.guild_messages = True
 intents.message_content = True
 intents.dm_messages = True
 
-client = discord.Client(intents=intents)
+NO_MENTIONS = discord.AllowedMentions.none()
+"""The default for everything the bot sends: reports, dialogs and lists carry
+names, wiki titles, summaries and errors that people typed, and none of it
+may ping anybody. The one message that pings passes its own allowance."""
+
+client = discord.Client(intents=intents, allowed_mentions=NO_MENTIONS)
 
 tree = app_commands.CommandTree(client)
 
@@ -53,12 +58,12 @@ def slash(key):
     """The text of one slash-command description, from the i18n files.
 
     Discord shows these in its command picker, before the bot has said a
-    word, so they cannot follow the person's /lang: they follow the language
-    of the Discord client instead, which is how Discord localizes everything
-    it shows. The English text is the base one — the default language of the
-    bot — and `_Translator` hands Discord the other five. They used to be
-    written in Russian in the decorators, which put Russian in front of
-    everyone whatever their Discord was set to.
+    word, so they cannot follow the person's /account lang: they follow the
+    language of the Discord client instead, which is how Discord localizes
+    everything it shows. The English text is the base one — the default
+    language of the bot — and `_Translator` hands Discord the other five. They
+    used to be written in Russian in the decorators, which put Russian in front
+    of everyone whatever their Discord was set to.
     """
     from utils import DEFAULT_LANG, localized
 

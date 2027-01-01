@@ -9,7 +9,7 @@ The table mode finds the candidates the first may not write, and puts them in
 front of a person first. scripts/interwiki.py owns the SPEC and hands every
 hook to this module when the task's `interwiki_mode` is "table".
 
-**Two moments, and /go between them.**
+**Two moments, and /task go between them.**
 
 1. *Planning* (`planned`, before anybody confirms anything): the bot reads
    the chosen pages and the chosen language versions, builds one row per
@@ -19,11 +19,11 @@ hook to this module when the task's `interwiki_mode` is "table".
    from an earlier, larger table, which this task does not read.
 2. *The person edits the table* on the wiki: fixes a cell, clears one, adds a
    row, deletes a row they do not want touched.
-3. */go* (`before_start`, in tasks/queue.py: start): the table is read back
+3. */task go* (`before_start`, in tasks/queue.py: start): the table is read back
    and checked — markup, rows, that every named article exists, that no
    article stands in two rows, that nothing on the wiki changed under it.
-   Anything wrong is answered as a list and the task waits for the next /go.
-   Only then is the page list settled, and the run edits the pages.
+   Anything wrong is answered as a list and the task waits for the next /task
+   go. Only then is the page list settled, and the run edits the pages.
 
 **What a cell means.** The column is the language; the cell is a link or
 just a title. A filled cell is a link to set. A cell that showed an
@@ -57,7 +57,7 @@ each of the others when it finishes, already confirmed, and each passes the
 usual checks on its own wiki (the bot's standing, the person's standing,
 the rights) before it edits anything.
 
-Reading is anonymous (wiki/anon.py): the check at /go happens beside the
+Reading is anonymous (wiki/anon.py): the check at /task go happens beside the
 worker, where Pywikibot must not be touched, and a language version on
 another host needs no login. Writing the table and the links goes through
 the bot's own session, like every other edit.
@@ -68,7 +68,7 @@ import time
 from scripts import interwiki as iw
 from scripts import interwiki_table_page as tp
 from scripts import translit
-from utils import Explained
+from utils import Explained, platform_key
 
 logger = logging.getLogger("fd.scripts.interwiki_table")
 
@@ -148,8 +148,8 @@ def wanted_langs(answer, available):
 def prepare(ctx):
     """Check the settings and the folding, and learn the language versions.
 
-    A run that applies a checked table (`iw_child`, or `iw_plan` after /go)
-    needs only the languages this wiki manages, to rebuild the block."""
+    A run that applies a checked table (`iw_child`, or `iw_plan` after /task
+    go) needs only the languages this wiki manages, to rebuild the block."""
     found = iw.language_map(ctx.site, ctx.lang)
     params = ctx.params
     state = {"managed": found["managed"], "plan": None}
@@ -690,8 +690,8 @@ def planned(ctx, titles):
 
     doubts = sum(len(row["doubts"]) for row in rows)
     if written:
-        ctx.note("note_iwtable_written", pages=", ".join(written), rows=len(rows),
-                 doubts=doubts)
+        ctx.note(platform_key("note_iwtable_written", ctx.requester["platform"]),
+                 pages=", ".join(written), rows=len(rows), doubts=doubts)
     else:
         ctx.note("note_iwtable_nothing")
     if stale:
@@ -710,7 +710,8 @@ def _words(values):
     return {("code" if name == "lang" else name): value for name, value in values.items()}
 
 def _page_text(ctx, part, names, columns, rows, prefixes, notes):
-    """One page of the table with its prose, in the reader's language."""
+    """One page of the table with its prose, in the reader's language and
+    with the commands as the reader's messenger spells them."""
     from utils import localized
 
     lang = ctx.reader
@@ -723,7 +724,8 @@ def _page_text(ctx, part, names, columns, rows, prefixes, notes):
         "",
         localized("iwtable_legend", lang),
         "",
-        localized("iwtable_go", lang, id=ctx.task_id),
+        localized(platform_key("iwtable_go", ctx.requester["platform"]), lang,
+                  id=ctx.task_id),
         "",
         localized("iwtable_parts", lang, parts=parts),
         "",
@@ -755,12 +757,12 @@ def _page_text(ctx, part, names, columns, rows, prefixes, notes):
                      before=before, after=after)
 
 def before_start(row, lang):
-    """Read the table back and check it, at /go. -> None (nothing to check),
-    {'problems': text} or {'titles', 'params', 'warnings'}.
+    """Read the table back and check it, at /task go. -> None (nothing to
+    check), {'problems': text} or {'titles', 'params', 'warnings'}.
 
     Runs beside the worker, so it reads anonymously and never touches
     Pywikibot. Every problem is collected before anything is answered: one
-    message listing them all is worth more than a /go per mistake."""
+    message listing them all is worth more than a /task go per mistake."""
     import db
     from utils import localized
     from wiki.anon import AnonWiki
@@ -782,7 +784,8 @@ def before_start(row, lang):
             line = values.pop("line")
             values["where"] = (localized("iwwhere_row", lang, row=number) if number
                                else localized("iwwhere_line", lang, line=line))
-        problems.append(localized(key, lang, **_words(values)))
+        problems.append(localized(platform_key(key, row["requested_by_platform"]), lang,
+                                  **_words(values)))
 
     if not pages:
         problem("iwerr_nothing_written")
@@ -962,10 +965,11 @@ def before_start(row, lang):
     return {"titles": sorted(plan.get(own, {})), "params": stored, "warnings": warnings}
 
 def _problem_text(row, lang, problems):
-    """The answer to a /go whose table is not right."""
+    """The answer to a /task go whose table is not right."""
     from utils import localized
 
-    lines = [localized("iwerr_title", lang, id=row["id"])]
+    lines = [localized(platform_key("iwerr_title", row["requested_by_platform"]), lang,
+                       id=row["id"])]
     lines += ["• " + line for line in problems[:MAX_PROBLEMS]]
     if len(problems) > MAX_PROBLEMS:
         lines.append(localized("iwerr_more", lang, count=len(problems) - MAX_PROBLEMS))
@@ -1006,11 +1010,9 @@ def apply(ctx, page, text):
                      table=target)
             continue
         links[code] = target
-    new = body.rstrip()
-    if links:
-        new += "\n\n" + "\n".join("[[{}:{}]]".format(code, links[code])
-                                  for code in sorted(links))
-    if iw._squash(new) == iw._squash(text):
+    block = "\n".join("[[{}:{}]]".format(code, links[code]) for code in sorted(links))
+    new = iw.with_block(text, body, block, managed)
+    if new is None or iw._squash(new) == iw._squash(text):
         return text, []
     return new, ["table"]
 

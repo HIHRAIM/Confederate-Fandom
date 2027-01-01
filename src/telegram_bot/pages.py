@@ -1,18 +1,18 @@
 """Long answers as paged messages, with arrows under them.
 
 The Telegram half of what `discord_bot/pages.py` does, and the same reason:
-`/tasks` printed nineteen mechanics as one block of plain text with the codes
-on lines of their own, and Telegram, sent no parse mode, showed the backticks
-around them as backticks. Here a long answer is an HTML message — the name in
-bold, the code in monospace — cut into pages, with two arrows under it.
+`/task_list` printed nineteen mechanics as one block of plain text with the
+codes on lines of their own, and Telegram, sent no parse mode, showed the
+backticks around them as backticks. Here a long answer is an HTML message — the
+name in bold, the code in monospace — cut into pages, with two arrows under it.
 
 **Paging is stateless, and that is the difference from the Discord side.** A
 Discord view holds its pages in memory; an inline keyboard holds nothing but
 sixty-four bytes of callback data, so the button carries only *which* list and
 *which* page, and the list is built again when it is pressed. That costs a
 couple of queries and buys three things: the buttons still work after a
-restart, nothing has to be remembered per person, and `/jobs` shows what is
-running now rather than what was running when the message was sent.
+restart, nothing has to be remembered per person, and `/task_queue` shows what
+is running now rather than what was running when the message was sent.
 
 `build` is the whole of that contract: every list this module can page through
 is named there, and a kind that is not is not pageable. The permission check
@@ -80,7 +80,9 @@ def _allowed(kind, query):
 
     Checked again on every press rather than trusted from the command that
     sent the message: a keyboard sits in a chat for as long as the message
-    does, and whoever ran the command is not necessarily whoever pressed."""
+    does, and whoever ran the command is not necessarily whoever pressed.
+    A sponsor pressing in a group follows the same rule as the commands: the
+    group must be one of that subscription's own communities."""
     from utils import is_admin
 
     user = query.from_user
@@ -92,7 +94,16 @@ def _allowed(kind, query):
     from tasks import access
 
     name = ("@" + user.username) if user.username else user.full_name
-    return access.caller("telegram", user.id, name) is not None
+    requester = access.caller("telegram", user.id, name)
+    if requester is None:
+        return False
+    chat = getattr(query.message, "chat", None)
+    if (requester.get("role") == access.SPONSOR and chat is not None
+            and chat.type in ("group", "supergroup")):
+        import sponsors
+        owner = sponsors.canonical_id("telegram", user.id)
+        return sponsors.can_use_community(owner, "telegram", chat.id)
+    return True
 
 def _clip_html(text, budget):
     """Shorten this module's HTML without cutting a tag or an entity.

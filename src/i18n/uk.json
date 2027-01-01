@@ -77,89 +77,89 @@
   },
   "cmd_backfill": {
     "status": "unverified",
-    "text": "/backfill — дочитати канал із вебпрев'ю; зі словом «all» — оновити й те, що бот чув сам"
+    "text": "/news_backfill — дочитати канал із вебпрев'ю; зі словом «all» — оновити й те, що бот чув сам"
   },
   "cmd_backup_dc": {
     "status": "unverified",
-    "text": "/backup — зашифрована копія бази; відповідь побачите тільки ви"
+    "text": "/bot backup — зашифрована копія бази; відповідь побачите тільки ви"
   },
   "cmd_backup_tg": {
     "status": "unverified",
-    "text": "/backup — зашифрована копія бази; лише в особистому чаті"
+    "text": "/bot_backup — зашифрована копія бази; лише в особистому чаті"
   },
   "cmd_go_dc": {
     "status": "unverified",
-    "text": "/go task_id: <номер> — запустити підготовлене завдання; з dry: true — спершу перегляд, без правок"
+    "text": "/task go task_id: <номер> — запустити підготовлене завдання; з dry: true — спершу попередній перегляд, без редагувань"
   },
   "cmd_go_tg": {
     "status": "unverified",
-    "text": "/go <номер> — запустити підготовлене завдання; /go <номер> dry — спершу перегляд, без правок"
+    "text": "/task_go <номер> — запустити підготовлене завдання; /task_go <номер> dry — спершу попередній перегляд, без редагувань"
   },
   "cmd_jobs": {
     "status": "unverified",
-    "text": "/jobs — що йде зараз і чим скінчилися останні завдання"
+    "text": "/task queue — що йде зараз і чим скінчилися останні завдання"
   },
   "cmd_lang_dc": {
     "status": "unverified",
-    "text": "/lang code: <мова> — мова, якою бот відповідає особисто вам; без неї — яка зараз"
+    "text": "/account lang code: <мова> — мова, якою бот відповідає особисто вам; без неї — яка зараз"
   },
   "cmd_lang_tg": {
     "status": "unverified",
-    "text": "/lang <код> — мова, якою бот відповідає особисто вам: en, es, pl, pt, ru, uk; /lang без коду — яка зараз"
+    "text": "/account_lang <код> — мова, якою бот відповідає особисто вам: en, es, pl, pt, ru, uk; /account_lang без коду — яка зараз"
   },
   "cmd_remwikiadmin_dc": {
     "status": "unverified",
-    "text": "/remwikiadmin user: <хто> — зняти призначення"
+    "text": "/wikiadmin remove user: <хто> — зняти призначення"
   },
   "cmd_remwikiadmin_tg": {
     "status": "unverified",
-    "text": "/remwikiadmin <@нік або ID> — зняти призначення"
+    "text": "/wikiadmin_remove <@нік або ID> — зняти призначення"
   },
   "cmd_run_dc": {
     "status": "unverified",
-    "text": "/run what: [номери або коди] — задати роботу; бот запитає вікі, звідки брати сторінки і що робити"
+    "text": "/task run what: [номери або коди] — задати роботу; бот запитає вікі, звідки брати сторінки і що робити"
   },
   "cmd_run_tg": {
     "status": "unverified",
-    "text": "/run [номери або коди] — задати роботу; бот запитає вікі, звідки брати сторінки і що робити"
+    "text": "/task_run [номери або коди] — задати роботу; бот запитає вікі, звідки брати сторінки і що робити"
   },
   "cmd_schedule_dc": {
     "status": "unverified",
-    "text": "/schedule — регулярні запуски; action: on|off|del і schedule_id: <номер> — змінити"
+    "text": "/schedule list — регулярні запуски; /schedule on|off|remove schedule_id: <номер> — змінити"
   },
   "cmd_schedule_tg": {
     "status": "unverified",
-    "text": "/schedule — регулярні запуски; /schedule on|off|del <номер> — змінити"
+    "text": "/schedule_list — регулярні запуски; /schedule_on, /schedule_off, /schedule_remove <номер> — змінити"
   },
   "cmd_status": {
     "status": "unverified",
-    "text": "/status — стан новин і черги задач"
+    "text": "/bot status — стан новин і черги завдань"
   },
   "cmd_stop_dc": {
     "status": "unverified",
-    "text": "/stop task_id: <номер> — зупинити завдання"
+    "text": "/task stop task_id: <номер> — зупинити завдання"
   },
   "cmd_stop_tg": {
     "status": "unverified",
-    "text": "/stop <номер> — зупинити завдання"
+    "text": "/task_stop <номер> — зупинити завдання"
   },
   "cmd_tasks": {
     "status": "unverified",
-    "text": "/tasks — список завдань, які можна доручити боту, з номерами"
+    "text": "/task list — список завдань, які можна доручити боту, з номерами"
   },
   "cmd_update": {
     "status": "unverified",
-    "text": "/update — оновити новини зараз; зі словом «force» — і картинки"
+    "text": "/news_update — оновити новини зараз; зі словом «force» — і картинки"
   },
   "cmd_wikiadmin_dc": {
     "status": "unverified",
-    "text": "/wikiadmin — кого призначено адміністратором вікі; user: <хто> wiki_user: <нік на Fandom> — призначити"
+    "text": "/wikiadmin list — кого призначено адміністратором вікі; /wikiadmin add user: <хто> wiki_user: <нік на Fandom> — призначити"
   },
   "cmd_wikiadmin_tg": {
     "status": "unverified",
-    "text": "/wikiadmin — кого призначено адміністратором вікі; /wikiadmin <@нік або ID> <нік на Fandom> — призначити"
+    "text": "/wikiadmin_list — кого призначено адміністратором вікі; /wikiadmin_add <@нік або ID> <нік на Fandom> — призначити"
   },
-  "cmd_claimwikiadmin_tg": {"status": "unverified", "text": "/claimwikiadmin — перевірити запрошення в Telegram або дізнатися свій числовий ID"},
+  "cmd_claimwikiadmin_tg": {"status": "unverified", "text": "/wikiadmin_claim — перевірити запрошення в Telegram або дізнатися свій числовий ID"},
   "command_failed": {
     "status": "unverified",
     "text": "Команда не спрацювала — подробиці в журналі бота."
@@ -338,7 +338,7 @@
   },
   "error_no_mechanics": {
     "status": "unverified",
-    "text": "У задачі не лишилося жодної механіки."
+    "text": "У завданні не лишилося жодної механіки."
   },
   "error_replace_no_find": {
     "status": "unverified",
@@ -354,7 +354,7 @@
   },
   "error_task_not_found": {
     "status": "unverified",
-    "text": "Задачу не знайдено."
+    "text": "Завдання не знайдено."
   },
   "error_templatecount_none": {
     "status": "unverified",
@@ -390,7 +390,7 @@
   },
   "error_wiki_no_section": {
     "status": "unverified",
-    "text": "У вікі {family} немає розділу «{lang}»; є: {langs}."
+    "text": "У вікі {family} немає розділу «{code}»; є: {langs}."
   },
   "error_wiki_not_mediawiki": {
     "status": "unverified",
@@ -426,7 +426,7 @@
   },
   "flag_extra_components": {
     "status": "unverified",
-    "text": "спірні іншомовні частини (веб-, топ- та інші «та ін.»)"
+    "text": "спірні іншомовні частини (веб-, топ- та інші)"
   },
   "flag_fix_labels": {
     "status": "unverified",
@@ -492,17 +492,13 @@
     "status": "unverified",
     "text": "типографіка: три крапки, дублі знаків"
   },
-  "flag_quotes": {
-    "status": "unverified",
-    "text": "прямі лапки на «ялинки» (ризиковано за непарної кількості лапок)"
-  },
   "flag_regex": {
     "status": "unverified",
     "text": "регулярний вираз (у заміні працюють \\1, \\2)"
   },
   "flag_rollback": {
     "status": "unverified",
-    "text": "відкотом (швидше, потрібне право відкотника)"
+    "text": "відкотом (швидше; якщо бот не має права відкоту, він скасовує звичайними редагуваннями)"
   },
   "flag_skip_refs": {
     "status": "unverified",
@@ -522,7 +518,7 @@
   },
   "go_usage": {
     "status": "unverified",
-    "text": "Як це працює: /go <номер задачі> — запустити, /go <номер> dry — передперегляд без редагувань."
+    "text": "Як це працює: /task_go <номер завдання> — запустити, /task_go <номер> dry — попередній перегляд без редагувань."
   },
   "grant_createeditmovepage": {
     "status": "verified",
@@ -574,7 +570,7 @@
   },
   "help_footer": {
     "status": "unverified",
-    "text": "Команди доступні адміністраторам бота; роботи по вікі — ще й адміністраторам вікі, якщо вони мають права на тій вікі."
+    "text": "Команди доступу — для адміністраторів бота. Роботи по вікі — для них, для адміністраторів вікі там, де ті мають права, і для спонсорів на підключених ними вікі; двом останнім — лише те, що вони можуть зробити там самі."
   },
   "help_intro": {
     "status": "unverified",
@@ -618,7 +614,7 @@
   },
   "jobs_active": {
     "status": "unverified",
-    "text": "\nЗадачі:"
+    "text": "\nЗавдання:"
   },
   "jobs_finished": {
     "status": "unverified",
@@ -682,7 +678,7 @@
   },
   "mech_delete": {
     "status": "unverified",
-    "text": "Видалення сторінок"
+    "text": "Вилучення сторінок"
   },
   "mech_delete_desc": {
     "status": "unverified",
@@ -690,7 +686,7 @@
   },
   "mech_delinker": {
     "status": "unverified",
-    "text": "Видалені файли"
+    "text": "Вилучені файли"
   },
   "mech_delinker_desc": {
     "status": "unverified",
@@ -774,7 +770,7 @@
   },
   "mech_revertbot_desc": {
     "status": "unverified",
-    "text": "скасувати останні поспіль зроблені редагування одного учасника"
+    "text": "скасувати останні поспіль зроблені редагування одного учасника; тому, хто запускає, потрібне право відкоту на цій вікі"
   },
   "mech_templatecount": {
     "status": "unverified",
@@ -782,7 +778,7 @@
   },
   "mech_templatecount_desc": {
     "status": "unverified",
-    "text": "скільки сторінок використовує шаблон, можна кілька відразу; на запит і сам список"
+    "text": "скільки сторінок використовують шаблон, можна кілька відразу; на запит і сам список"
   },
   "mech_typos_ru": {
     "status": "unverified",
@@ -830,7 +826,7 @@
   },
   "not_admin": {
     "status": "unverified",
-    "text": "Команда лише для адміністраторів бота."
+    "text": "Ця команда — для адміністраторів бота. Роботи по вікі доступні ще адміністраторам вікі, а спонсорам — у підключених ними спільнотах."
   },
   "note_delinker_count": {
     "status": "unverified",
@@ -842,7 +838,7 @@
   },
   "note_graph_cut": {
     "status": "unverified",
-    "text": "Дерево обрізано на {count} категоріях."
+    "text": "Дерево обрізано; категорій у ньому: {count}."
   },
   "note_graph_size": {
     "status": "unverified",
@@ -986,7 +982,7 @@
   },
   "pageset_prefix": {
     "status": "unverified",
-    "text": "сторінки з початком назви"
+    "text": "сторінки, назва яких починається з указаного"
   },
   "pageset_recent": {
     "status": "unverified",
@@ -1034,11 +1030,11 @@
   },
   "param_delete_flags": {
     "status": "unverified",
-    "text": "Що ще видалити?"
+    "text": "Що ще вилучити?"
   },
   "param_delinker_days": {
     "status": "unverified",
-    "text": "За скільки днів дивитися журнал видалень?"
+    "text": "За скільки днів читати журнал вилучень?"
   },
   "param_find": {
     "status": "unverified",
@@ -1138,7 +1134,7 @@
   },
   "param_typos_ru_flags": {
     "status": "unverified",
-    "text": "Що ще робити разом із друкарськими помилками?"
+    "text": "Що ще робити разом із одруківками?"
   },
   "param_unlink_flags": {
     "status": "unverified",
@@ -1182,7 +1178,7 @@
   },
   "protect_level_sysop": {
     "status": "unverified",
-    "text": "лише адміністраторам (і модераторам контенту)"
+    "text": "лише адміністраторам (і модераторам вмісту)"
   },
   "protect_what_edit": {
     "status": "unverified",
@@ -1218,7 +1214,15 @@
   },
   "refusal_bot_no_status": {
     "status": "unverified",
-    "text": "На вікі {wiki} бот не має ні статусу бота, ні модератора контенту, ні адміністратора{current}. Без одного з них він за роботу не береться: сотня редагувань від акаунта без статусу — це те, за що блокують."
+    "text": "На вікі {wiki} бот не має ні статусу бота, ні модератора вмісту, ні адміністратора{current}. Без одного з них він за роботу не береться: сотня редагувань від акаунта без статусу — це те, за що блокують."
+  },
+  "refusal_caller_missing_basic_rights": {
+    "status": "unverified",
+    "text": "Користувач {user} не має на вікі {wiki} прав звичайного учасника, потрібних для цього, тому бот не зробить цього на його прохання."
+  },
+  "refusal_caller_missing_rights": {
+    "status": "unverified",
+    "text": "Користувач {user} сам не може зробити це на вікі {wiki}{current}, тому бот не зробить цього на його прохання. Потрібен статус: {groups}."
   },
   "refusal_caller_no_standing": {
     "status": "unverified",
@@ -1236,6 +1240,14 @@
     "status": "unverified",
     "text": "Не вдалося перевірити ваші права на вікі {wiki}: {error}"
   },
+  "refusal_starter": {
+    "status": "unverified",
+    "text": "Завдання запустив учасник {who}, якому його там виконувати не можна: {reason}"
+  },
+  "refusal_starter_not_appointed": {
+    "status": "unverified",
+    "text": "Завдання запустив учасник {who}, якого більше не призначено адміністратором вікі в боті; чуже завдання може запустити лише призначений адміністратор."
+  },
   "report_diff_done": {
     "status": "unverified",
     "text": "Зроблені редагування"
@@ -1250,7 +1262,7 @@
   },
   "report_errors_title": {
     "status": "unverified",
-    "text": "Не вдалося обробити — задача {id} — {wiki}"
+    "text": "Не вдалося обробити — завдання {id} — {wiki}"
   },
   "report_graph_seen": {
     "status": "unverified",
@@ -1278,7 +1290,7 @@
   },
   "report_title": {
     "status": "unverified",
-    "text": "Звіт задачі {id} — {wiki}"
+    "text": "Звіт завдання {id} — {wiki}"
   },
   "report_unreadable": {
     "status": "unverified",
@@ -1290,7 +1302,7 @@
   },
   "run_unknown": {
     "status": "unverified",
-    "text": "Не знаю такої механіки: {what}. Повний список — /tasks."
+    "text": "Не знаю такої механіки: {what}. Повний список — /task list."
   },
   "schedule_already_decided": {
     "status": "unverified",
@@ -1298,15 +1310,15 @@
   },
   "schedule_approval_request": {
     "status": "unverified",
-    "text": "Запит на регулярну задачу {id} від {who} ({platform}).\nВікі: {wiki}\nМеханіки: {mechanics}\nКоли: {when}\nОпис редагувань: {summary}\nЗапустити?"
+    "text": "Запит на регулярний запуск {id} від {who} ({platform}).\nВікі: {wiki}\nМеханіки: {mechanics}\nКоли: {when}\nОпис редагувань: {summary}\nЗапустити?"
   },
   "schedule_approval_unavailable": {
     "status": "unverified",
-    "text": "Регулярні задачі тут запускаються лише після схвалення адміністратора бота, але каналу, де його спитати, немає. Розклад не створено — напишіть адміністраторові бота."
+    "text": "Регулярні запуски тут починаються лише після схвалення адміністратора бота, але каналу, де його спитати, немає. Розклад не створено — напишіть адміністраторові бота."
   },
   "schedule_approved": {
     "status": "unverified",
-    "text": "Регулярну задачу {id} схвалено, вона запускатиметься: {wiki}, {mechanics}, {when}."
+    "text": "Регулярний запуск {id} схвалено, він працюватиме: {wiki}, {mechanics}, {when}."
   },
   "schedule_approved_by": {
     "status": "unverified",
@@ -1366,7 +1378,7 @@
   },
   "schedule_rejected": {
     "status": "unverified",
-    "text": "Регулярну задачу {id} ({wiki}, {mechanics}, {when}) не схвалено й видалено."
+    "text": "Регулярний запуск {id} ({wiki}, {mechanics}, {when}) не схвалено й видалено."
   },
   "schedule_rejected_by": {
     "status": "unverified",
@@ -1394,11 +1406,11 @@
   },
   "schedule_usage_discord": {
     "status": "unverified",
-    "text": "Як це працює: /schedule — список; /schedule action: on|off|del schedule_id: <номер> — змінити."
+    "text": "Як це працює: /schedule list — список; /schedule on|off|remove schedule_id: <номер> — змінити."
   },
   "schedule_usage_telegram": {
     "status": "unverified",
-    "text": "Як це працює: /schedule — список, /schedule on|off|del <номер>."
+    "text": "Як це працює: /schedule_list — список, /schedule_on, /schedule_off, /schedule_remove <номер>."
   },
   "schedule_weekly": {
     "status": "unverified",
@@ -1434,7 +1446,7 @@
   },
   "service_species_done": {
     "status": "unverified",
-    "text": "Назви покемонів: переглянуто {checked} сторінок, виправлено {edited}, замін {replaced}, помилок {failed}. Форми для ручного виправлення: {unknown}"
+    "text": "Назви покемонів: переглянуто сторінок — {checked}, виправлено — {edited}, замін — {replaced}, помилок — {failed}. Форми для ручного виправлення: {unknown}"
   },
   "service_species_failed": {
     "status": "unverified",
@@ -1442,7 +1454,7 @@
   },
   "service_species_no_flag": {
     "status": "unverified",
-    "text": "Нічний прохід за назвами покемонів пропущено: акаунт не має прапорця бота на {wiki}, а сотні непозначених правок заллють свіжі правки. Потрібні група bot на вікі та грант «Доступ (бота) на високому рівні» у BotPassword."
+    "text": "Нічний прохід за назвами покемонів пропущено: акаунт не має прапорця бота на {wiki}, а сотні непозначених редагувань заповнять список нових редагувань. Потрібні група bot на вікі та грант «Доступ (бота) на високому рівні» у BotPassword."
   },
   "service_started": {
     "status": "unverified",
@@ -1458,7 +1470,7 @@
   },
   "slash_go": {
     "status": "unverified",
-    "text": "підтвердити й запустити задачу"
+    "text": "підтвердити й запустити завдання"
   },
   "slash_go_dry": {
     "status": "unverified",
@@ -1500,10 +1512,6 @@
     "status": "unverified",
     "text": "регулярні запуски"
   },
-  "slash_schedule_action": {
-    "status": "unverified",
-    "text": "list, on, off або del"
-  },
   "slash_schedule_id": {
     "status": "unverified",
     "text": "номер розкладу"
@@ -1514,15 +1522,15 @@
   },
   "slash_stop": {
     "status": "unverified",
-    "text": "зупинити задачу"
+    "text": "зупинити завдання"
   },
   "slash_task_id": {
     "status": "unverified",
-    "text": "номер задачі"
+    "text": "номер завдання"
   },
   "slash_tasks": {
     "status": "unverified",
-    "text": "вибрати задачу для бота"
+    "text": "список завдань, які можна доручити боту, з номерами"
   },
   "slash_wikiadmin": {
     "status": "unverified",
@@ -1566,11 +1574,11 @@
   },
   "stop_done": {
     "status": "unverified",
-    "text": "Задачу {id} зупинено. Те, що вже записано на вікі, лишається записаним."
+    "text": "Завдання {id} зупинено. Те, що вже записано на вікі, лишається записаним."
   },
   "stop_usage": {
     "status": "unverified",
-    "text": "Як це працює: /stop <номер задачі>."
+    "text": "Як це працює: /task_stop <номер завдання>."
   },
   "task_by_schedule": {
     "status": "unverified",
@@ -1578,35 +1586,35 @@
   },
   "task_confirmed": {
     "status": "unverified",
-    "text": "Задачу {id} підтверджено, запускаю."
+    "text": "Завдання {id} підтверджено, запускаю."
   },
   "task_created": {
     "status": "unverified",
-    "text": "Задачу {id} створено: {wiki}, механіки — {mechanics}. Рахую сторінки…"
+    "text": "Завдання {id} створено: {wiki}, механіки — {mechanics}. Рахую сторінки…"
   },
   "task_destructive": {
     "status": "unverified",
-    "text": "⚠ Серед вибраного є те, що редагуванням не скасувати (видалення, перейменування, захист, відкіт)."
+    "text": "⚠ Серед вибраного є те, що редагуванням не скасувати (вилучення, перейменування, захист, відкіт)."
   },
   "task_done": {
     "status": "unverified",
-    "text": "✔ Задача {id} — {wiki}\nПройдено сторінок: {checked}, редагувань: {edited}, не вдалося: {failed}\n{notes}"
+    "text": "✔ Завдання {id} — {wiki}\nПройдено сторінок: {checked}, редагувань: {edited}, не вдалося: {failed}\n{notes}"
   },
   "task_done_dry": {
     "status": "unverified",
-    "text": "✔ Задача {id} — {wiki} (передперегляд, на вікі нічого не записано)\nПройдено сторінок: {checked}, змінилося б: {edited}, не вдалося: {failed}\n{notes}"
+    "text": "✔ Завдання {id} — {wiki} (попередній перегляд, на вікі нічого не записано)\nПройдено сторінок: {checked}, змінилося б: {edited}, не вдалося: {failed}\n{notes}"
   },
   "task_failed": {
     "status": "unverified",
-    "text": "✖ Задача {id} — {wiki} зірвалася: {error}"
+    "text": "✖ Завдання {id} — {wiki} зірвалося: {error}"
   },
   "task_go_discord": {
     "status": "unverified",
-    "text": "Запустити: /go task_id: {id}\nСпершу подивитися, що вийде, нічого не записуючи: /go task_id: {id} dry: true"
+    "text": "Запустити: /task go task_id: {id}\nСпершу подивитися, що вийде, нічого не записуючи: /task go task_id: {id} dry: true"
   },
   "task_go_telegram": {
     "status": "unverified",
-    "text": "Запустити: /go {id}\nСпершу подивитися, що вийде, нічого не записуючи: /go {id} dry"
+    "text": "Запустити: /task_go {id}\nСпершу подивитися, що вийде, нічого не записуючи: /task_go {id} dry"
   },
   "task_missing_basic_rights": {
     "status": "verified",
@@ -1622,23 +1630,27 @@
   },
   "task_not_waiting": {
     "status": "unverified",
-    "text": "Задача {id} зараз у стані «{state}» — підтверджувати нічого."
+    "text": "Завдання {id} зараз у стані «{state}» — підтверджувати нічого."
   },
   "task_plan_failed": {
     "status": "unverified",
-    "text": "✖ Задачу {id} не вдалося підготувати: {error}"
+    "text": "✖ Завдання {id} не вдалося підготувати: {error}"
   },
   "task_planned": {
     "status": "unverified",
-    "text": "Задача {id} — {wiki}\nМеханіки: {mechanics}\nСторінок: {pages}\n{sample}\n{warning}\n{notes}\n\n{how}"
+    "text": "Завдання {id} — {wiki}\nМеханіки: {mechanics}\nСторінок: {pages}\n{sample}\n{warning}\n{notes}\n\n{how}"
   },
   "task_progress": {
     "status": "unverified",
-    "text": "… задача {id} — {wiki}: пройдено {checked} з {total}, редагувань {edited}"
+    "text": "… завдання {id} — {wiki}: пройдено {checked} з {total}, редагувань {edited}"
   },
   "task_refused": {
     "status": "unverified",
-    "text": "✖ Задача {id} — {wiki}: {reason}"
+    "text": "✖ Завдання {id} — {wiki}: {reason}"
+  },
+  "task_refused_at_start": {
+    "status": "unverified",
+    "text": "✖ Завдання {id} — {wiki} не почалося: під час запуску права перевірено ще раз, нічого не записано. {reason}"
   },
   "task_sample_more": {
     "status": "verified",
@@ -1646,15 +1658,15 @@
   },
   "task_started": {
     "status": "unverified",
-    "text": "▶ Задача {id} — {wiki}\nМеханіки: {mechanics}\nСторінок: {pages}\nЗадав: {who}{how}"
+    "text": "▶ Завдання {id} — {wiki}\nМеханіки: {mechanics}\nСторінок: {pages}\nХто запустив: {who}{how}"
   },
   "task_stopped": {
     "status": "unverified",
-    "text": "⏹ Задачу {id} — {wiki} зупинено. Пройдено {checked}, редагувань {edited}."
+    "text": "⏹ Завдання {id} — {wiki} зупинено. Пройдено {checked}, редагувань {edited}."
   },
   "task_unknown": {
     "status": "unverified",
-    "text": "Задачі {id} немає."
+    "text": "Завдання {id} немає."
   },
   "tasks_destructive_mark": {
     "status": "unverified",
@@ -1686,7 +1698,7 @@
   },
   "update_done": {
     "status": "unverified",
-    "text": "Готово: правок шаблонів — {templates}, завантажень файлів — {files}."
+    "text": "Готово: редагувань шаблонів — {templates}, завантажень файлів — {files}."
   },
   "update_failed": {
     "status": "unverified",
@@ -1698,7 +1710,7 @@
   },
   "update_partial": {
     "status": "unverified",
-    "text": "Вдалося зібрати лише {have} новин із {count} — у каналі бракує дописів із текстом. Решту місць залишено як були."
+    "text": "Вдалося зібрати новин: {have} із {count} — у каналі бракує дописів із текстом. Решту місць залишено як були."
   },
   "update_started": {
     "status": "unverified",
@@ -1739,7 +1751,7 @@
   "wikiadmin_claim_confirmed": {"status": "unverified", "text": "Ваш Telegram ID {user_id} підтверджено як адміністратора вікі. Акаунт на Fandom: {wiki_user}."},
   "wikiadmin_claim_missing": {"status": "unverified", "text": "Запрошення для вашого поточного імені Telegram @{username} немає. Попросіть адміністратора бота запросити саме це ім’я або призначити вас за числовим ID {user_id}."},
   "wikiadmin_claim_no_username": {"status": "unverified", "text": "Ваш акаунт Telegram не має @імені, тому не може прийняти запрошення за іменем. Попросіть адміністратора бота призначити вас за числовим ID {user_id}."},
-  "wikiadmin_claim_private": {"status": "unverified", "text": "Надішліть /claimwikiadmin в особистому чаті з цим ботом."},
+  "wikiadmin_claim_private": {"status": "unverified", "text": "Надішліть /wikiadmin_claim в особистому чаті з цим ботом."},
   "wikiadmin_empty": {
     "status": "unverified",
     "text": "Адміністраторів вікі поки немає."
@@ -1758,7 +1770,7 @@
   },
   "wikiadmin_invited": {
     "status": "unverified",
-    "text": "Запрошення для @{username} збережено, акаунт на Fandom — {wiki_user}. Попросіть цю людину надіслати /claimwikiadmin цьому боту в приватному чаті до {until}. Відповідь підтвердить призначення або покаже точний нік Telegram і числовий ID для призначення за ID."
+    "text": "Запрошення для @{username} збережено, акаунт на Fandom — {wiki_user}. Попросіть цю людину надіслати /wikiadmin_claim цьому боту в особистому чаті до {until}. Відповідь підтвердить призначення або покаже точний нік Telegram і числовий ID для призначення за ID."
   },
   "wikiadmin_line": {
     "status": "unverified",
@@ -1772,22 +1784,22 @@
     "status": "unverified",
     "text": "Потрібен ще нік цієї людини на Fandom — саме його бот перевіряє на вікі."
   },
-  "slash_sponsor": {"status": "unverified", "text": "Show your sponsorship and Fandom work budget"},
-  "slash_sponsor_wiki": {"status": "unverified", "text": "Claim a wiki where you are Fandom staff"},
-  "slash_sponsor_unwiki": {"status": "unverified", "text": "Release your wiki claim"},
-  "sponsor_status": {"status": "unverified", "text": "Рівень {tier}. Підписка: {url}"},
-  "sponsor_not_active": {"status": "unverified", "text": "No active Patreon role was found. Subscribe at {url} and connect Patreon to Discord."},
-  "sponsor_wiki_invalid": {"status": "unverified", "text": "The wiki or Fandom account could not be verified."},
-  "sponsor_wiki_staff": {"status": "unverified", "text": "This Fandom account needs staff rights on that wiki."},
-  "sponsor_wiki_taken": {"status": "unverified", "text": "Another sponsor has claimed this wiki."},
-  "sponsor_wiki_limit": {"status": "unverified", "text": "Your subscription has reached its wiki limit."},
-  "sponsor_wiki_claimed": {"status": "unverified", "text": "Wiki {wiki} claimed. You can run page-based mechanics there."},
-  "sponsor_wiki_not_owned": {"status": "unverified", "text": "That wiki is not claimed by your account."},
-  "sponsor_wiki_released": {"status": "unverified", "text": "Wiki claim released. Existing task records remain."},
-  "sponsor_wiki_required": {"status": "unverified", "text": "Your subscription can run tasks only on a wiki you claimed: {wiki}."},
-  "sponsor_standalone_disabled": {"status": "unverified", "text": "Standalone mechanics are unavailable on sponsor plans because their work cannot be counted by page."},
-  "sponsor_task_limit": {"status": "unverified", "text": "Your daily task allowance is used. Try again after midnight UTC."},
-  "sponsor_page_limit": {"status": "unverified", "text": "This task exceeds your available daily page budget. Try a smaller page set or wait for the next UTC day."},
+  "slash_sponsor": {"status": "unverified", "text": "ваш рівень, слоти й ліміти на сьогодні"},
+  "slash_sponsor_wiki": {"status": "unverified", "text": "підключити до підписки вікі, де ви відкочувач, модератор або адміністратор"},
+  "slash_sponsor_unwiki": {"status": "unverified", "text": "відключити вікі від підписки"},
+  "sponsor_status": {"status": "unverified", "text": "Рівень: {tier}. Сторінка підписки: {url}"},
+  "sponsor_not_active": {"status": "unverified", "text": "Активної ролі Patreon не знайдено. Оформіть підписку на {url} і прив’яжіть Patreon до Discord."},
+  "sponsor_wiki_invalid": {"status": "unverified", "text": "Не вдалося перевірити вікі або акаунт на Fandom."},
+  "sponsor_wiki_staff": {"status": "unverified", "text": "Цей акаунт Fandom не має статусу на цій вікі. Він має бути там відкочувачем, модератором, адміністратором, бюрократом або ботом."},
+  "sponsor_wiki_taken": {"status": "unverified", "text": "Цю вікі вже підключив інший спонсор."},
+  "sponsor_wiki_limit": {"status": "unverified", "text": "Досягнуто ліміту вікі для вашої підписки."},
+  "sponsor_wiki_claimed": {"status": "unverified", "text": "Вікі {wiki} підключено до вашої підписки. На ній можна запускати механіки, які працюють за списком сторінок."},
+  "sponsor_wiki_not_owned": {"status": "unverified", "text": "Цю вікі не підключено до вашої підписки."},
+  "sponsor_wiki_released": {"status": "unverified", "text": "Вікі відключено від підписки. Записи про попередні завдання збережено."},
+  "sponsor_wiki_required": {"status": "unverified", "text": "Вікі {wiki} не підключено до вашої підписки. Спонсор може запускати завдання лише на підключених вікі."},
+  "sponsor_standalone_disabled": {"status": "unverified", "text": "Лічильник шаблонів і дерево категорій за підпискою недоступні: у них немає списку сторінок, тож бот не може заздалегідь оцінити їхню тривалість."},
+  "sponsor_task_limit": {"status": "unverified", "text": "Денний ліміт завдань вичерпано. Спробуйте ще раз після 00:00 UTC."},
+  "sponsor_page_limit": {"status": "unverified", "text": "Це завдання перевищує залишок сторінок на сьогодні. Візьміть менше сторінок або зачекайте до наступної доби UTC."},
   "wikiadmin_not_found": {
     "status": "unverified",
     "text": "Учасник {user_id} і не був адміністратором вікі."
@@ -1802,90 +1814,90 @@
   },
   "wikiadmin_welcome": {
     "status": "unverified",
-    "text": "Вас призначено адміністратором вікі в цьому боті, нік на Fandom — {wiki_user}. Права на кожній вікі бот перевірить перед запуском. Що вміє бот — /tasks, запустити задачу — /run."
+    "text": "Вас призначено адміністратором вікі в цьому боті, нік на Fandom — {wiki_user}. Права на кожній вікі бот перевірить перед запуском. Що вміє бот — /task_list, запустити завдання — /task_run."
   },
   "sponsor_grace_active": {"status": "unverified", "text": "Оплата завершилася; усі спонсорські функції працюють ще {days} дн."},
-  "sponsor_link_code": {"status": "unverified", "text": "У приватному чаті Telegram надішліть /sponsor_link {code} протягом 10 хвилин. Не показуйте код іншим."},
-  "sponsor_link_usage": {"status": "unverified", "text": "У приватному чаті надішліть /sponsor_link КОД. Код отримайте через /sponsor-link у Discord."},
-  "sponsor_link_private": {"status": "unverified", "text": "Пов’язуйте акаунти в приватному чаті з ботом."},
+  "sponsor_link_code": {"status": "unverified", "text": "Надішліть `/account_link {code}` боту в особистому чаті Telegram протягом 10 хвилин. Не показуйте код іншим."},
+  "sponsor_link_usage": {"status": "unverified", "text": "В особистому чаті надішліть /account_link КОД. Код отримайте через /account link у Discord."},
+  "sponsor_link_private": {"status": "unverified", "text": "Пов’язуйте акаунти в особистому чаті з ботом."},
   "sponsor_linked": {"status": "unverified", "text": "Акаунти Discord і Telegram пов’язані."},
   "sponsor_link_invalid": {"status": "unverified", "text": "Код неправильний або прострочений. Запитайте новий у Discord."},
   "sponsor_unlinked": {"status": "unverified", "text": "Акаунти від’єднано."},
-  "sponsor_link_missing": {"status": "unverified", "text": "Акаунти не пов’язані. Спочатку виконайте /sponsor-link у Discord."},
+  "sponsor_link_missing": {"status": "unverified", "text": "Акаунти не пов’язані. Спочатку виконайте /account link у Discord."},
   "sponsor_wiki_identity_unavailable": {"status": "unverified", "text": "Не вдалося перевірити профіль Fandom. Спробуйте пізніше."},
-  "sponsor_wiki_identity": {"status": "unverified", "text": "Укажіть своє ім’я користувача Discord у полі Discord профілю Fandom і повторіть прив’язку вікі."},
+  "sponsor_wiki_identity": {"status": "unverified", "text": "Укажіть своє ім’я користувача Discord у полі Discord профілю Fandom і підключіть вікі ще раз."},
   "help_sponsors": {"status": "unverified", "text": "Підписка"},
-  "cmd_sponsor": {"status": "unverified", "text": "/sponsor — підписка та спільні ліміти"},
-  "cmd_sponsor_wiki": {"status": "unverified", "text": "/sponsor-wiki — закріпити вікі, де ви адміністратор"},
-  "cmd_sponsor_unwiki": {"status": "unverified", "text": "/sponsor-unwiki — звільнити вікі"},
-  "cmd_sponsor_link_dc": {"status": "unverified", "text": "/sponsor-link — отримати код для Telegram"},
-  "cmd_sponsor_link_tg": {"status": "unverified", "text": "/sponsor_link КОД — пов’язати Telegram із Discord"},
-  "cmd_sponsor_unlink_dc": {"status": "unverified", "text": "/sponsor-unlink — від’єднати Telegram"},
-  "cmd_sponsor_unlink_tg": {"status": "unverified", "text": "/sponsor_unlink — від’єднати цей акаунт Telegram"},
-  "slash_sponsor_community": {"status": "unverified", "text": "Assign this community to your subscription"},
-  "slash_sponsor_uncommunity": {"status": "unverified", "text": "Release this community assignment"},
-  "sponsor_community_here": {"status": "unverified", "text": "Run this command in a Discord server or Telegram group."},
-  "sponsor_community_manage": {"status": "unverified", "text": "You must manage this server or group to assign it."},
-  "sponsor_community_claimed": {"status": "unverified", "text": "This community is assigned to your subscription."},
-  "sponsor_community_taken": {"status": "unverified", "text": "Another active sponsor or bot administrator owns this community."},
-  "sponsor_community_limit": {"status": "unverified", "text": "Your subscription has reached its community limit."},
-  "sponsor_community_released": {"status": "unverified", "text": "This community assignment was released."},
-  "sponsor_community_not_owned": {"status": "unverified", "text": "This community is not assigned to you."},
-  "sponsor_community_required": {"status": "unverified", "text": "Assign this community to your subscription before starting work here."},
-  "cmd_sponsor_community_dc": {"status": "unverified", "text": "/sponsor-community — assign this server"},
-  "cmd_sponsor_community_tg": {"status": "unverified", "text": "/sponsor_community — assign this group"},
-  "cmd_sponsor_uncommunity_dc": {"status": "unverified", "text": "/sponsor-uncommunity — release this server"},
-  "cmd_sponsor_uncommunity_tg": {"status": "unverified", "text": "/sponsor_uncommunity — release this group"},
-  "sponsor_tier_community": {"status": "unverified", "text": "Community role"},
-  "sponsor_community_pending": {"status": "unverified", "text": "Community-role benefits start in about {days} day(s) after the role was first observed."},
-  "sponsor_community_grace": {"status": "unverified", "text": "Community role lost; benefits continue for {days} more day(s)."},
-  "sponsor_retention_warning": {"status": "unverified", "text": "The working grace period ended. Another active sponsor or bot administrator can take over; otherwise the bot leaves and the community data is deleted 30 days after grace ends."},
-  "sponsor_community_usage": {"status": "unverified", "text": "Communities: {communities}/{limit}."},
-  "sponsor_slot_wait": {"status": "unverified", "text": "After releasing a wiki or community, wait {days} more day(s) before assigning a new one."},
-  "mech_importfiles": {"status": "unverified", "text": "Import files from another wiki"},
-  "mech_importfiles_desc": {"status": "unverified", "text": "Import files from a public HTTPS MediaWiki wiki; choose descriptions and whether to overwrite existing files (up to 80 MiB each)."},
-  "param_file_source": {"status": "unverified", "text": "Source wiki page or API URL (public HTTPS MediaWiki):"},
-  "param_file_scope": {"status": "unverified", "text": "Which files should be imported?"},
-  "file_scope_list": {"status": "unverified", "text": "Names I provide"},
-  "file_scope_all": {"status": "unverified", "text": "Browse source files from a starting name"},
-  "param_file_names": {"status": "unverified", "text": "File names, one per line; paste text or attach a UTF-8 .txt file (up to 128 KiB):"},
-  "param_file_start": {"status": "unverified", "text": "Start at this file name, or 0 for the beginning:"},
-  "param_file_limit": {"status": "unverified", "text": "Maximum number of files to plan (1–500):"},
-  "param_file_description": {"status": "unverified", "text": "How should destination file-page text be set?"},
-  "file_description_copy": {"status": "unverified", "text": "Copy the source file-page text"},
-  "file_description_source_link": {"status": "unverified", "text": "Use a link to the source file page"},
-  "param_file_existing": {"status": "unverified", "text": "If a file already exists on the destination wiki:"},
-  "file_existing_skip": {"status": "unverified", "text": "Skip it"},
-  "file_existing_overwrite": {"status": "unverified", "text": "Overwrite its binary and file-page text"},
-  "note_file_import_overwrite": {"status": "unverified", "text": "Overwrite selected: existing file binaries and file-page text may be replaced after confirmation."},
-  "error_file_import_alone": {"status": "unverified", "text": "Run file import as its own task."},
-  "error_file_import_source": {"status": "unverified", "text": "Could not read the source wiki: {reason}"},
-  "error_file_import_count": {"status": "unverified", "text": "A file import can plan at most {limit} files."},
-  "file_import_existing": {"status": "unverified", "text": "A file or its page already exists; skipped."},
-  "file_import_same": {"status": "unverified", "text": "The destination already has the same file binary; skipped."},
-  "file_import_missing": {"status": "unverified", "text": "The source file does not exist."},
-  "file_import_preview": {"status": "unverified", "text": "File is available for import; dry run only."},
-  "file_import_done": {"status": "unverified", "text": "File imported."},
+  "cmd_sponsor": {"status": "unverified", "text": "/sponsor info — підписка та спільні ліміти"},
+  "cmd_sponsor_wiki": {"status": "unverified", "text": "/sponsor wiki-add wiki: <адреса> wiki_user: <нік на Fandom> — підключити до підписки вікі, де у вас є статус"},
+  "cmd_sponsor_unwiki": {"status": "unverified", "text": "/sponsor wiki-remove wiki: <ключ> — відключити вікі від підписки"},
+  "cmd_sponsor_link_dc": {"status": "unverified", "text": "/account link — отримати код, щоб пов’язати Telegram із підпискою"},
+  "cmd_sponsor_link_tg": {"status": "unverified", "text": "/account_link <код> — пов’язати цей акаунт Telegram із підпискою в Discord"},
+  "cmd_sponsor_unlink_dc": {"status": "unverified", "text": "/account unlink — від’єднати Telegram"},
+  "cmd_sponsor_unlink_tg": {"status": "unverified", "text": "/account_unlink — від’єднати цей акаунт Telegram"},
+  "slash_sponsor_community": {"status": "unverified", "text": "підключити цей сервер до підписки"},
+  "slash_sponsor_uncommunity": {"status": "unverified", "text": "відключити цей сервер від підписки"},
+  "sponsor_community_here": {"status": "unverified", "text": "Виконайте команду на сервері Discord або в групі Telegram."},
+  "sponsor_community_manage": {"status": "unverified", "text": "Підключити сервер Discord може учасник із правом «Керувати сервером», групу Telegram — її адміністратор."},
+  "sponsor_community_claimed": {"status": "unverified", "text": "Спільноту підключено до вашої підписки."},
+  "sponsor_community_taken": {"status": "unverified", "text": "Цю спільноту вже підключив інший чинний спонсор або адміністратор бота."},
+  "sponsor_community_limit": {"status": "unverified", "text": "Досягнуто ліміту спільнот для вашої підписки."},
+  "sponsor_community_released": {"status": "unverified", "text": "Спільноту відключено від підписки."},
+  "sponsor_community_not_owned": {"status": "unverified", "text": "Цю спільноту не підключено до вашої підписки."},
+  "sponsor_community_required": {"status": "unverified", "text": "Спочатку підключіть цю спільноту до своєї підписки."},
+  "cmd_sponsor_community_dc": {"status": "unverified", "text": "/sponsor claim — підключити цей сервер до підписки"},
+  "cmd_sponsor_community_tg": {"status": "unverified", "text": "/sponsor_claim — підключити цю групу до підписки"},
+  "cmd_sponsor_uncommunity_dc": {"status": "unverified", "text": "/sponsor release — відключити цей сервер від підписки"},
+  "cmd_sponsor_uncommunity_tg": {"status": "unverified", "text": "/sponsor_release — відключити цю групу від підписки"},
+  "sponsor_tier_community": {"status": "unverified", "text": "Роль спільноти"},
+  "sponsor_community_pending": {"status": "unverified", "text": "Роль спільноти почне діяти приблизно через {days} дн.: спершу її треба мати сім днів поспіль."},
+  "sponsor_community_grace": {"status": "unverified", "text": "Роль спільноти знято; спонсорські функції працюють ще {days} дн."},
+  "sponsor_retention_warning": {"status": "unverified", "text": "Пільговий період закінчився. Доки ви не поновите підписку, ваші вікі та спільноти може підключити інший чинний спонсор або адміністратор бота. Через 30 днів після кінця пільгового періоду бот видалить їхні прив’язки й завдання та вийде зі спільнот."},
+  "sponsor_community_usage": {"status": "unverified", "text": "Спільноти: {communities}/{limit}."},
+  "sponsor_slot_wait": {"status": "unverified", "text": "Ви нещодавно відключили вікі або спільноту. Підключити нову можна через {days} дн."},
+  "mech_importfiles": {"status": "unverified", "text": "Імпорт файлів з іншої вікі"},
+  "mech_importfiles_desc": {"status": "unverified", "text": "перенести поточні версії файлів із публічної вікі на MediaWiki (HTTPS), до 80 МіБ кожен; тексти сторінок і перезапис — за вибором"},
+  "param_file_source": {"status": "unverified", "text": "Сторінка вікі-джерела або URL її API (публічна MediaWiki, HTTPS):"},
+  "param_file_scope": {"status": "unverified", "text": "Які файли імпортувати?"},
+  "file_scope_list": {"status": "unverified", "text": "Файли зі списку назв, який я надішлю"},
+  "file_scope_all": {"status": "unverified", "text": "Файли джерела поспіль, починаючи з указаної назви"},
+  "param_file_names": {"status": "unverified", "text": "Назви файлів, по одній у рядку; вставте текст або додайте файл .txt у UTF-8 (до 128 КіБ):"},
+  "param_file_start": {"status": "unverified", "text": "З якої назви файлу почати? «0» — з початку."},
+  "param_file_limit": {"status": "unverified", "text": "Скільки файлів узяти щонайбільше (1–500)?"},
+  "param_file_description": {"status": "unverified", "text": "Що записати на сторінці файлу на цільовій вікі?"},
+  "file_description_copy": {"status": "unverified", "text": "Скопіювати текст сторінки файлу з джерела"},
+  "file_description_source_link": {"status": "unverified", "text": "Поставити посилання на сторінку файлу в джерелі"},
+  "param_file_existing": {"status": "unverified", "text": "Якщо файл уже є на цільовій вікі:"},
+  "file_existing_skip": {"status": "unverified", "text": "Пропустити його"},
+  "file_existing_overwrite": {"status": "unverified", "text": "Перезаписати файл і текст його сторінки"},
+  "note_file_import_overwrite": {"status": "unverified", "text": "Вибрано перезапис: після підтвердження наявні файли й тексти їхніх сторінок може бути замінено."},
+  "error_file_import_alone": {"status": "unverified", "text": "Імпорт файлів запускається окремим завданням, без інших механік."},
+  "error_file_import_source": {"status": "unverified", "text": "Не вдалося прочитати вікі-джерело: {reason}"},
+  "error_file_import_count": {"status": "unverified", "text": "Найбільше файлів за один імпорт: {limit}."},
+  "file_import_existing": {"status": "unverified", "text": "Файл або його сторінка вже існує; пропущено."},
+  "file_import_same": {"status": "unverified", "text": "На цільовій вікі вже є такий самий файл; пропущено."},
+  "file_import_missing": {"status": "unverified", "text": "Файлу немає на вікі-джерелі."},
+  "file_import_preview": {"status": "unverified", "text": "Файл можна імпортувати; це лише попередній перегляд."},
+  "file_import_done": {"status": "unverified", "text": "Файл імпортовано."},
   "file_import_description_done": {"status": "unverified", "text": "Опис сторінки файлу оновлено; однаковий файл повторно не завантажувався."},
-  "file_import_failed": {"status": "unverified", "text": "The destination rejected the file upload."},
-  "file_scope_page": {"status": "unverified", "text": "Files used on one source page"},
-  "file_scope_pages": {"status": "unverified", "text": "Files used on pages in a list"},
-  "file_scope_category": {"status": "unverified", "text": "Files directly in one source category"},
-  "file_scope_categories": {"status": "unverified", "text": "Files directly in categories in a list"},
-  "param_file_page": {"status": "unverified", "text": "Source page title:"},
-  "param_file_pages": {"status": "unverified", "text": "Source page titles, one per line; paste text or attach a UTF-8 .txt file (up to 128 KiB):"},
-  "param_file_category": {"status": "unverified", "text": "Source category name:"},
-  "param_file_categories": {"status": "unverified", "text": "Source category names, one per line; paste text or attach a UTF-8 .txt file (up to 128 KiB):"},
-  "dialog_file_list_invalid": {"status": "unverified", "text": "Send a nonempty UTF-8 .txt file up to 128 KiB, or paste the list as text."},
-  "slash_limit": {"status": "unverified", "text": "Поточне використання лімітів підписки"},
-  "cmd_limit": {"status": "unverified", "text": "/limit — поточне використання лімітів підписки (лише спонсори)."},
-  "limit_sponsors_only": {"status": "unverified", "text": "Команда доступна лише чинним спонсорам, включно з періодом продовження роботи. Для Telegram спочатку зв’яжіть акаунт із Discord-акаунтом підписника."},
-  "limit_status": {"status": "unverified", "text": "Wiki slots: {wikis}/{wiki_limit} ({names}); communities: {communities}/{community_limit}.\nTasks admitted today UTC: estimated >5 min {over5}/{cap5}; >10 min {over10}/{cap10}; >30 min {over30}/{cap30}. Tasks up to 5 min have no daily quota. A longer task also uses every lower threshold. Daily budgets reset at 00:00 UTC and are shared by linked accounts.\nLoad restriction: {load}; active people: {people}. Your admitted unfinished tasks: {queued}; cooldown remaining: {wait} s. Under load: one admission per 60 seconds and at most two admitted unfinished tasks."},
-  "limit_load_on": {"status": "unverified", "text": "active"},
-  "limit_load_off": {"status": "unverified", "text": "inactive"},
-  "sponsor_duration_limit": {"status": "unverified", "text": "Your estimated-duration task allowance is used for today UTC. Tasks over 5, 10 and 30 minutes use nested daily budgets. Retry /go after 00:00 UTC."},
-  "sponsor_load_limit": {"status": "unverified", "text": "The bot is busy with several users. Under load you may admit one task per 60 seconds and keep up to two admitted unfinished tasks. Use /limit to check, then retry /go."},
-  "task_estimate": {"status": "unverified", "text": "Estimated worker time: {duration}, excluding queue waits. This estimate uses measured matching passes or a conservative per-page default; actual duration can differ."},
+  "file_import_failed": {"status": "unverified", "text": "Цільова вікі відхилила завантаження файлу."},
+  "file_scope_page": {"status": "unverified", "text": "Файли, використані на одній сторінці джерела"},
+  "file_scope_pages": {"status": "unverified", "text": "Файли, використані на сторінках зі списку"},
+  "file_scope_category": {"status": "unverified", "text": "Файли однієї категорії джерела, без підкатегорій"},
+  "file_scope_categories": {"status": "unverified", "text": "Файли категорій зі списку, без підкатегорій"},
+  "param_file_page": {"status": "unverified", "text": "Назва сторінки-джерела:"},
+  "param_file_pages": {"status": "unverified", "text": "Назви сторінок-джерел, по одній у рядку; вставте текст або додайте файл .txt у UTF-8 (до 128 КіБ):"},
+  "param_file_category": {"status": "unverified", "text": "Назва категорії-джерела:"},
+  "param_file_categories": {"status": "unverified", "text": "Назви категорій-джерел, по одній у рядку; вставте текст або додайте файл .txt у UTF-8 (до 128 КіБ):"},
+  "dialog_file_list_invalid": {"status": "unverified", "text": "Надішліть непорожній файл .txt у UTF-8 розміром до 128 КіБ або вставте список текстом."},
+  "slash_limit": {"status": "unverified", "text": "скільки лімітів підписки вже використано"},
+  "cmd_limit": {"status": "unverified", "text": "/sponsor limit — скільки лімітів підписки вже використано (лише для спонсорів)"},
+  "limit_sponsors_only": {"status": "unverified", "text": "Команда доступна лише чинним спонсорам, зокрема й у пільговий період. У Telegram спочатку пов’яжіть акаунт із Discord-акаунтом підписника."},
+  "limit_status": {"status": "unverified", "text": "Вікі: {wikis}/{wiki_limit} ({names}); спільноти: {communities}/{community_limit}.\nЗапущено завдань за сьогодні (UTC), за оцінкою часу: понад 5 хв — {over5}/{cap5}; понад 10 хв — {over10}/{cap10}; понад 30 хв — {over30}/{cap30}. Завдання до 5 хвилин не обмежено. Завдання понад 30 хвилин рахується в усіх трьох лімітах. Ліміти оновлюються о 00:00 UTC і спільні для пов’язаних акаунтів.\nОбмеження за навантаження: {load}; людей із завданнями зараз: {people}. Ваших незавершених завдань: {queued}; наступний запуск можливий через: {wait} с. Поки обмеження діє, спонсор може запускати одне завдання на 60 секунд і мати не більше двох незавершених."},
+  "limit_load_on": {"status": "unverified", "text": "увімкнено"},
+  "limit_load_off": {"status": "unverified", "text": "вимкнено"},
+  "sponsor_duration_limit": {"status": "unverified", "text": "Ліміт на такі довгі завдання на сьогодні вичерпано. Завдання понад 30 хвилин витрачає й ліміти на завдання понад 10 і понад 5 хвилин, а завдання понад 10 — і ліміт на завдання понад 5. Повторіть /task go після 00:00 UTC; залишок показує /sponsor limit."},
+  "sponsor_load_limit": {"status": "unverified", "text": "Ботом зараз користуються кілька людей, тому спонсор може запускати одне завдання на 60 секунд і мати не більше двох незавершених. Скільки чекати, показує /sponsor limit; потім повторіть /task go."},
+  "task_estimate": {"status": "unverified", "text": "Орієнтовний час роботи: {duration}, без очікування в черзі. Оцінка — за попередніми схожими запусками, а якщо їх немає, за обережною нормою на сторінку; насправді може вийти інакше."},
   "note_interwiki_redirect": {
     "status": "unverified",
     "text": "На «{page}» посилання {code}:«{title}» веде на перенаправлення до «{target}» — залишено як є; краще замінити його прямим посиланням."
@@ -1940,7 +1952,7 @@
   },
   "iwtable_go": {
     "status": "unverified",
-    "text": "Коли закінчите з усіма частинами, надішліть ботові /go {id}. Він перевірить таблицю й розставить посилання, а якщо знайде помилки — відповість їхнім списком, і завдання чекатиме виправлень."
+    "text": "Коли закінчите з усіма частинами, надішліть ботові /task go task_id: {id}. Він перевірить таблицю й розставить посилання, а якщо знайде помилки — відповість їхнім списком, і завдання чекатиме виправлень."
   },
   "iwtable_parts": {
     "status": "unverified",
@@ -1984,7 +1996,7 @@
   },
   "iwdoubt_broken": {
     "status": "unverified",
-    "text": "Рядок {row}: на «{title}» стоїть посилання на {code}:«{target}», але такої статті немає. Впишіть у клітинку правильну статтю або очистьте її — тоді бот прибере биті посилання."
+    "text": "Рядок {row}: на «{title}» стоїть посилання на {code}:«{target}», але такої статті немає. Впишіть у клітинку правильну статтю або очистьте її — тоді бот прибере бите посилання."
   },
   "iwdoubt_redirect": {
     "status": "unverified",
@@ -2020,11 +2032,11 @@
   },
   "iwnote_cut": {
     "status": "unverified",
-    "text": "Схожі назви порівнювалися {seconds} с, і {count} статей не встигли порівняти. Звузьте вибірку сторінок або мов, якщо вони важливі."
+    "text": "Схожі назви порівнювалися {seconds} с; не встигли порівняти статей: {count}. Звузьте вибірку сторінок або мов, якщо вони важливі."
   },
   "iwnote_han": {
     "status": "unverified",
-    "text": "У версії {code} {count} статей названо ієрогліфами без читання каною (DEFAULTSORT) — бот не може порівняти їхні назви. Пари для них шукайте самі."
+    "text": "У версії {code} статей із назвами-ієрогліфами без читання каною (DEFAULTSORT): {count}. Порівняти їхні назви бот не може, пари для них шукайте самі."
   },
   "iwnote_unreachable": {
     "status": "unverified",
@@ -2032,7 +2044,7 @@
   },
   "note_iwtable_written": {
     "status": "unverified",
-    "text": "Таблицю записано: {pages}. Рядків: {rows}, питань для ручної перевірки: {doubts}. Перевірте й за потреби виправте її, потім надішліть /go — сторінки для редагування бот візьме з таблиці."
+    "text": "Таблицю записано: {pages}. Рядків: {rows}, питань для ручної перевірки: {doubts}. Перевірте й за потреби виправте її, потім надішліть /task go — сторінки для редагування бот візьме з таблиці."
   },
   "note_iwtable_nothing": {
     "status": "unverified",
@@ -2056,7 +2068,7 @@
   },
   "iwerr_title": {
     "status": "unverified",
-    "text": "Завдання №{id}: у таблиці є помилки, посилання не розставлено. Виправте їх і знову надішліть /go {id}."
+    "text": "Завдання №{id}: у таблиці є помилки, посилання не розставлено. Виправте їх і знову надішліть /task go task_id: {id}."
   },
   "iwerr_more": {
     "status": "unverified",
@@ -2068,7 +2080,7 @@
   },
   "iwwhere_line": {
     "status": "unverified",
-    "text": "новий рядок у {line}-му рядку вихідного тексту"
+    "text": "новий рядок (рядок {line} вихідного тексту)"
   },
   "iwerr_nothing_written": {
     "status": "unverified",
@@ -2076,7 +2088,7 @@
   },
   "iwerr_wiki_unreachable": {
     "status": "unverified",
-    "text": "Версія {code} не відповідає ({error}) — перевірити таблицю не можна. Повторіть /go пізніше."
+    "text": "Версія {code} не відповідає ({error}) — перевірити таблицю не можна. Повторіть /task go пізніше."
   },
   "iwerr_page_missing": {
     "status": "unverified",
@@ -2088,7 +2100,7 @@
   },
   "iwerr_other_task": {
     "status": "unverified",
-    "text": "Сторінку {page} перезаписало завдання №{other}, тому ця таблиця вже не ціла. Створіть завдання заново або продовжуйте із завданням №{other}."
+    "text": "Сторінку {page} перезаписало завдання №{other}, тому ця таблиця тепер неповна. Створіть завдання заново або продовжуйте із завданням №{other}."
   },
   "iwerr_no_table": {
     "status": "unverified",
@@ -2144,7 +2156,7 @@
   },
   "task_review_failed": {
     "status": "unverified",
-    "text": "Завдання №{id}: перевірити таблицю не вдалося ({error}). Завдання чекає — повторіть /go пізніше."
+    "text": "Завдання №{id}: перевірити таблицю не вдалося ({error}). Завдання чекає — повторіть /task go пізніше."
   },
   "task_review_elsewhere": {
     "status": "unverified",
@@ -2164,7 +2176,7 @@
   },
   "iw_mode_table": {
     "status": "unverified",
-    "text": "знайти пари статей і викласти таблицю на перевірку; посилання — після /go"
+    "text": "знайти пари статей і викласти таблицю на перевірку; посилання — після /task go"
   },
   "iwcell_dictionary": {
     "status": "unverified",
@@ -2180,7 +2192,7 @@
   },
   "note_iwdict_used": {
     "status": "unverified",
-    "text": "Використано словник бота: {rows} рядків (версії: {wikis})."
+    "text": "Використано словник бота, рядків: {rows} (версії: {wikis})."
   },
   "note_iwdict_created": {
     "status": "unverified",
@@ -2197,5 +2209,129 @@
   "note_publog_failed": {
     "status": "unverified",
     "text": "Не вдалося записати рядок до публічного журналу завдань: {error}"
+  },
+  "service_medals_failed": {
+    "status": "unverified",
+    "text": "Сторінку Medals ({page}) не синхронізовано: {error}"
+  },
+  "job_medals": {
+    "status": "unverified",
+    "text": "боби сторінки Medals"
+  },
+  "cmd_jobs_tg": {
+    "status": "unverified",
+    "text": "/task_queue — що йде зараз і чим скінчилися останні завдання"
+  },
+  "cmd_status_tg": {
+    "status": "unverified",
+    "text": "/bot_status — стан новин і черги завдань"
+  },
+  "cmd_tasks_tg": {
+    "status": "unverified",
+    "text": "/task_list — список завдань, які можна доручити боту, з номерами"
+  },
+  "run_unknown_tg": {
+    "status": "unverified",
+    "text": "Не знаю такої механіки: {what}. Повний список — /task_list."
+  },
+  "cmd_sponsor_tg": {
+    "status": "unverified",
+    "text": "/sponsor_info — підписка та спільні ліміти"
+  },
+  "cmd_limit_tg": {
+    "status": "unverified",
+    "text": "/sponsor_limit — скільки лімітів підписки вже використано (лише для спонсорів)"
+  },
+  "sponsor_duration_limit_tg": {
+    "status": "unverified",
+    "text": "Ліміт на такі довгі завдання на сьогодні вичерпано. Завдання понад 30 хвилин витрачає й ліміти на завдання понад 10 і понад 5 хвилин, а завдання понад 10 — і ліміт на завдання понад 5. Повторіть /task_go після 00:00 UTC; залишок показує /sponsor_limit."
+  },
+  "sponsor_load_limit_tg": {
+    "status": "unverified",
+    "text": "Ботом зараз користуються кілька людей, тому спонсор може запускати одне завдання на 60 секунд і мати не більше двох незавершених. Скільки чекати, показує /sponsor_limit; потім повторіть /task_go."
+  },
+  "iwtable_go_tg": {
+    "status": "unverified",
+    "text": "Коли закінчите з усіма частинами, надішліть ботові /task_go {id}. Він перевірить таблицю й розставить посилання, а якщо знайде помилки — відповість їхнім списком, і завдання чекатиме виправлень."
+  },
+  "note_iwtable_written_tg": {
+    "status": "unverified",
+    "text": "Таблицю записано: {pages}. Рядків: {rows}, питань для ручної перевірки: {doubts}. Перевірте й за потреби виправте її, потім надішліть /task_go — сторінки для редагування бот візьме з таблиці."
+  },
+  "iwerr_title_tg": {
+    "status": "unverified",
+    "text": "Завдання №{id}: у таблиці є помилки, посилання не розставлено. Виправте їх і знову надішліть /task_go {id}."
+  },
+  "iwerr_wiki_unreachable_tg": {
+    "status": "unverified",
+    "text": "Версія {code} не відповідає ({error}) — перевірити таблицю не можна. Повторіть /task_go пізніше."
+  },
+  "task_review_failed_tg": {
+    "status": "unverified",
+    "text": "Завдання №{id}: перевірити таблицю не вдалося ({error}). Завдання чекає — повторіть /task_go пізніше."
+  },
+  "iw_mode_table_tg": {
+    "status": "unverified",
+    "text": "знайти пари статей і викласти таблицю на перевірку; посилання — після /task_go"
+  },
+  "slash_group_task": {
+    "status": "unverified",
+    "text": "завдання на вікі: що бот уміє, запуск, перегляд, черга, зупинка"
+  },
+  "slash_group_schedule": {
+    "status": "unverified",
+    "text": "регулярні запуски: список, увімкнення, вимкнення, видалення"
+  },
+  "slash_group_wikiadmin": {
+    "status": "unverified",
+    "text": "адміністратори вікі в цьому боті (для адміністраторів бота)"
+  },
+  "slash_group_sponsor": {
+    "status": "unverified",
+    "text": "ваша підписка: ліміти, спільноти та вікі"
+  },
+  "slash_group_account": {
+    "status": "unverified",
+    "text": "ваш акаунт: мова бота, зв’язок із Telegram"
+  },
+  "slash_group_bot": {
+    "status": "unverified",
+    "text": "сам бот: стан і резервна копія бази"
+  },
+  "slash_wikiadmin_list": {
+    "status": "unverified",
+    "text": "кого призначено адміністратором вікі, а кого запрошено"
+  },
+  "slash_schedule_on": {
+    "status": "unverified",
+    "text": "увімкнути регулярний запуск"
+  },
+  "slash_schedule_off": {
+    "status": "unverified",
+    "text": "вимкнути регулярний запуск, залишивши його у списку"
+  },
+  "slash_schedule_remove": {
+    "status": "unverified",
+    "text": "видалити регулярний запуск"
+  },
+  "slash_sponsor_link": {
+    "status": "unverified",
+    "text": "отримати код, щоб пов’язати Telegram із підпискою"
+  },
+  "slash_sponsor_unlink": {
+    "status": "unverified",
+    "text": "від’єднати Telegram від підписки"
+  },
+  "slash_sponsor_wiki_url": {
+    "status": "unverified",
+    "text": "адреса вікі на Fandom"
+  },
+  "slash_sponsor_wiki_user": {
+    "status": "unverified",
+    "text": "ім’я вашого акаунта на Fandom"
+  },
+  "slash_sponsor_unwiki_wiki": {
+    "status": "unverified",
+    "text": "ключ вікі, наприклад family:en"
   }
 }

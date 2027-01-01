@@ -5,9 +5,9 @@ belong in one message. Discord cuts a plain message at 2000 characters, and
 long before that a person has stopped reading a wall of text with the
 technical names buried in it. So a long answer becomes an embed: a title, one
 page of the list, a footer saying which page this is, and two buttons. It is
-here rather than in the command modules for the ordinary reason: `/tasks`,
-`/jobs`, `/schedule` and `/help` all want it, and three copies of it would
-drift.
+here rather than in the command modules for the ordinary reason: `/task list`,
+`/task queue`, `/schedule list` and `/help` all want it, and three copies of it
+would drift.
 
 The pages are built once and held by the view. Pressing an arrow only moves
 between them; nothing here goes back to the database, so the list a person

@@ -1,18 +1,18 @@
 """Appointing wiki administrators on Telegram, and the database backup.
 
-Four commands live here. Appointment and backup commands require a bot
-administrator; the person holding an invitation can use /claimwikiadmin.
+Five commands live here. Appointment and backup commands require a bot
+administrator; the person holding an invitation can use /wikiadmin_claim.
 
-    /wikiadmin                          — who is appointed, and who is invited
-    /wikiadmin <@ник или ID> <ник на Fandom>
-    /claimwikiadmin                     — confirm an invitation in a private chat
-    /remwikiadmin <@ник или ID>
-    /backup                             — the database, encrypted
+    /wikiadmin_list                     — who is appointed, and who is invited
+    /wikiadmin_add <@name or ID> <Fandom account>
+    /wikiadmin_claim                    — confirm an invitation, private chat
+    /wikiadmin_remove <@name or ID>
+    /bot_backup                         — the database, encrypted
 
 The same shape as on Discord: the person, then their Fandom account, typed
 into the command. The Fandom name is not optional and not guessed. It is what
 the bot checks on the wiki before every run that person asks for
-(wiki/rights.py: is_wiki_staff), so an appointment without it would be an
+(tasks/access.py: check_caller_standing), so an appointment without it would be an
 appointment that cannot be used. Re-running the command with a different name
 is how a name is corrected.
 
@@ -36,9 +36,29 @@ from utils import is_admin, localized, user_lang
 
 logger = logging.getLogger("fd.telegram.admins")
 
-@router.message(Command("wikiadmin"))
+async def _list_admins(message, lang):
+    """Answer with who is appointed and who is invited."""
+    from tasks import lists
+
+    title, lines = lists.wiki_admins(lang)
+    if not lines:
+        await message.answer(localized("wikiadmin_empty", lang))
+        return
+    await message.answer("\n".join([title] + lines))
+
+@router.message(Command("wikiadmin_list", "wikiadmin-list"))
+async def wikiadmin_list_cmd(message: Message):
+    """List who is appointed, and who is invited."""
+    lang = user_lang(message.from_user)
+    if not is_admin("telegram", message.from_user.id if message.from_user else 0):
+        await message.answer(localized("not_admin", lang))
+        return
+    await _list_admins(message, lang)
+
+@router.message(Command("wikiadmin_add", "wikiadmin-add", "wikiadmin"))
 async def wikiadmin_cmd(message: Message):
-    """Appoint somebody, or list who is appointed."""
+    """Appoint somebody. The earlier name, /wikiadmin, with nothing after it
+    still shows the list."""
     from tasks import lists
 
     lang = user_lang(message.from_user)
@@ -46,12 +66,9 @@ async def wikiadmin_cmd(message: Message):
         await message.answer(localized("not_admin", lang))
         return
 
-    if len((message.text or "").split()) < 2:
-        title, lines = lists.wiki_admins(lang)
-        if not lines:
-            await message.answer(localized("wikiadmin_empty", lang))
-            return
-        await message.answer("\n".join([title] + lines))
+    words = (message.text or "").split()
+    if len(words) == 1 and words[0].split("@")[0] == "/wikiadmin":
+        await _list_admins(message, lang)
         return
 
     user_id, display, username, wiki_user = await people.resolve(message)
@@ -76,7 +93,7 @@ async def wikiadmin_cmd(message: Message):
         "wikiadmin_updated" if existed else "wikiadmin_added", lang,
         name=display or user_id, user_id=user_id, wiki_user=wiki_user))
 
-@router.message(Command("claimwikiadmin"))
+@router.message(Command("wikiadmin_claim", "wikiadmin-claim", "claimwikiadmin"))
 async def claimwikiadmin_cmd(message: Message):
     """Show the sender whether their invitation became an ID appointment.
 
@@ -105,7 +122,7 @@ async def claimwikiadmin_cmd(message: Message):
         await message.answer(localized("wikiadmin_claim_no_username", lang,
                                        user_id=user.id))
 
-@router.message(Command("remwikiadmin"))
+@router.message(Command("wikiadmin_remove", "wikiadmin-remove", "remwikiadmin"))
 async def remwikiadmin_cmd(message: Message):
     """Take an appointment away, or withdraw an invitation.
 
@@ -134,7 +151,7 @@ async def remwikiadmin_cmd(message: Message):
     else:
         await message.answer(localized("wikiadmin_not_found", lang, user_id=user_id))
 
-@router.message(Command("backup"))
+@router.message(Command("bot_backup", "bot-backup", "backup"))
 async def backup_cmd(message: Message):
     """Send an encrypted snapshot of the database to whoever asked.
 

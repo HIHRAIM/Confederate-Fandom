@@ -81,6 +81,10 @@ line break, so it leaves no gap. Both were missing once: a run over tadc:ru
 made 221 edits that added nothing, 151 of them leaving a triple line break
 where a link had been.
 
+**Templates.** On a template page the block lives inside ``<noinclude>`` and
+stays there (`with_block`); it used to be moved past ``</noinclude>``, where
+every page using the template would have carried it.
+
 **What is not touched.** ``[[:uk:Назва]]`` with a leading colon is an ordinary
 link in the running text, not an interlanguage link, and it stays exactly where
 it is.
@@ -91,9 +95,9 @@ other half of the loop, and the report says so.
 **Two modes, chosen in the dialog.** Everything above is the first,
 *complete*. The second, *table*, is for the articles that have no link to
 follow: it finds candidates by title and sound, writes them as a table on the
-bot's user pages for a person to review before /go, and sets the links from
-the reviewed table. It lives in scripts/interwiki_table.py; every hook below
-hands over to it when `interwiki_mode` is "table", and the table's own
+bot's user pages for a person to review before /task go, and sets the links
+from the reviewed table. It lives in scripts/interwiki_table.py; every hook
+below hands over to it when `interwiki_mode` is "table", and the table's own
 questions are asked only in that mode (`Param.depends`). A table run does not
 repeat on a schedule (`repeats`).
 """
@@ -402,12 +406,57 @@ def _strip(text, managed):
         found.setdefault(lang, title)
     return wt.unmask("\n".join(kept), saved), found, clash
 
+_TRANSCLUSION_RE = re.compile(
+    r"<(noinclude|includeonly|onlyinclude)\b[^>]*>.*?</\1\s*>", re.S | re.I)
+
+def with_block(text, body, block, managed):
+    """`body` with the language block put where it belongs. -> the new text,
+    or None when the page must be left as it is.
+
+    On an article the block goes last. On a template it stands inside
+    ``<noinclude>``, and moving it past ``</noinclude>`` — which is what
+    "last" meant before — makes every page that uses the template carry the
+    template's language links. So when every managed line stood inside the
+    final ``<noinclude>`` of the page, the block is put back at the end of
+    that section; when the lines stood anywhere else inside
+    ``<noinclude>``, ``<includeonly>`` or ``<onlyinclude>``, where moving
+    them changes what is transcluded, the page is not touched. Shared with
+    the table mode (scripts/interwiki_table.py).
+    """
+    tail = "\n\n" + block if block else ""
+    masked, _saved = _mask_disabled(text)
+    sections = [(m.start(), m.end(), m.group(1).lower())
+                for m in _TRANSCLUSION_RE.finditer(masked)]
+    where = set()
+    for match in _IW_LINE_RE.finditer(masked):
+        if match.group("lang").lower() in managed:
+            where.add(next((section for section in sections
+                            if section[0] <= match.start() < section[1]), None))
+    if where <= {None}:
+        return body.rstrip() + tail
+    last = sections[-1]
+    if where == {last} and last[2] == "noinclude" and not masked[last[1]:].strip():
+        head = body.rstrip()
+        cut = head.lower().rfind("</noinclude")
+        if cut >= 0:
+            return head[:cut].rstrip() + tail + "\n" + head[cut:]
+    logger.info("language links inside a transclusion section: page left alone")
+    return None
+
 def _squash(text):
-    """Text with the differences no reader sees taken out: trailing spaces,
-    runs of blank lines, the ends. Two versions equal under this are the same
-    page, and are not worth an edit."""
+    """Text with the differences of blank lines taken out: trailing spaces,
+    blank lines, the ends. Two versions equal under this are the same page
+    for this mechanic, and are not worth an edit.
+
+    Every blank line counts, not only a run of them. The block is always
+    written after one blank line, and a page that already had its links
+    complete, sorted and last, right under the categories, was edited to
+    insert that one line and nothing else — «интервики упорядочены» on a
+    page where nothing was put in order. Nothing `_strip` does moves a
+    paragraph, so a difference in blank lines alone is never this
+    mechanic's change."""
     text = re.sub(r"[ \t]+\n", "\n", text)
-    return re.sub(r"\n{3,}", "\n\n", text).strip()
+    return re.sub(r"\n(?:[ \t]*\n)+", "\n", text).strip()
 
 def apply(ctx, page, text):
     """One page's interlanguage links completed and sorted — or, in the
@@ -464,8 +513,8 @@ def apply(ctx, page, text):
 
     block = "\n".join("[[{}:{}]]".format(lang, links[lang])
                       for lang in sorted(links))
-    new = body.rstrip() + "\n\n" + block
-    if _squash(new) == _squash(text):
+    new = with_block(text, body, block, managed)
+    if new is None or _squash(new) == _squash(text):
         return text, []
 
     labels = []
@@ -486,14 +535,14 @@ def summary_part(ctx, labels):
     return "интервики-ссылки упорядочены"
 
 def planned(ctx, titles):
-    """The table mode writes its table here, before /go."""
+    """The table mode writes its table here, before /task go."""
     if _table(ctx.params):
         from scripts import interwiki_table
 
         interwiki_table.planned(ctx, titles)
 
 def before_start(row, lang):
-    """The table mode reads its table back here, at /go. Never touches
+    """The table mode reads its table back here, at /task go. Never touches
     Pywikibot: it runs beside the worker."""
     import db
 

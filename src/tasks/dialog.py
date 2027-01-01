@@ -9,7 +9,8 @@ answer is told — is the same, and it lives here. Each half provides a small
 The shape of the dialog, and why it is this short:
 
 1. **which mechanics** — a numbered list, or the numbers and codes the person
-   already put in the command (`/run 1 4 7`, `/run replace typos-ru`);
+   already put in the command (`/task run 1 4 7`,
+   `/task run replace typos-ru`);
 2. **which wiki** — a domain. Anything a person is likely to paste is
    accepted, including an article URL;
 3. **where the pages come from** — one numbered list, its argument, and the
@@ -23,9 +24,9 @@ The shape of the dialog, and why it is this short:
 7. **once or regularly**, and when.
 
 Then the task is created and the queue takes over: it plans, says how many
-pages it found, and waits for `/go`. The confirmation is deliberately not part
-of this conversation — counting the pages of a whole wiki takes a minute, and
-a dialog that hangs for a minute is a dialog somebody abandons.
+pages it found, and waits for `/task go`. The confirmation is deliberately not
+part of this conversation — counting the pages of a whole wiki takes a minute,
+and a dialog that hangs for a minute is a dialog somebody abandons.
 
 Not this module's zone: sending and waiting (telegram_bot/dialogs.py,
 discord_bot/dialogs.py) and what the questions say (i18n/).
@@ -37,7 +38,7 @@ logger = logging.getLogger("fd.tasks.dialog")
 from tasks import access, mechanic as mech_kinds, pagesets, registry
 from tasks.params import CHOICE, FLAGS
 from tasks.params import fill_defaults, parse_flags
-from utils import explain, localized
+from utils import explain, localized, platform_key
 
 ONCE = "once"
 HOURLY = "hourly"
@@ -122,7 +123,7 @@ def mechanics_list(lang):
     The dialog asks which mechanics to run as an ordinary message that a
     person answers by typing a number, so it can carry no markup: a backtick
     sent to Telegram with no parse mode is a backtick on the screen. That is
-    what `/tasks` used to print too, and why it looked the way it did; the
+    what `/task list` used to print too, and why it looked the way it did; the
     command now renders `tasks/lists.py: catalogue` with the formatting and
     the pages of whichever messenger asked.
     """
@@ -134,18 +135,20 @@ def mechanics_list(lang):
             if entry["destructive"] else ""))
     return "\n".join(lines)
 
-def _numbered(lang, header, options):
-    """A numbered list of (value, i18n key) pairs, as one message."""
+def _numbered(lang, header, options, platform):
+    """A numbered list of (value, i18n key) pairs, as one message. `platform`
+    chooses the wording of an option that names a command."""
     lines = [header]
     for index, (_value, key) in enumerate(options, 1):
-        lines.append("{}. {}".format(index, localized(key, lang)))
+        lines.append("{}. {}".format(
+            index, localized(platform_key(key, platform), lang)))
     return "\n".join(lines)
 
 async def _ask_choice(conv, header, options, error_key="dialog_bad_choice"):
     """Ask a numbered question until the answer is one of the numbers."""
     values = [value for value, _key in options]
     for _attempt in range(MAX_ATTEMPTS):
-        answer = await conv.ask(_numbered(conv.lang, header, options))
+        answer = await conv.ask(_numbered(conv.lang, header, options, conv.platform))
         if answer is None:
             return None
         raw = answer.strip().rstrip(".")
@@ -377,8 +380,9 @@ async def build(conv, tokens=()):
 async def _build(conv, tokens=()):
     """The whole conversation. -> the new task's id, or None.
 
-    `tokens` are whatever came with the command, so `/run replace typos-ru`
-    skips the first question and `/run` asks it.
+    `tokens` are whatever came with the command, so
+    `/task run replace typos-ru` skips the first question and `/task run` asks
+    it.
     """
     import db
     import scheduler
@@ -392,7 +396,7 @@ async def _build(conv, tokens=()):
     db.touch_task_request(conv.platform, conv.user_id)
     mechanics, unknown = registry.find_all(tokens)
     if unknown:
-        await conv.say(localized("run_unknown", conv.lang,
+        await conv.say(localized(platform_key("run_unknown", conv.platform), conv.lang,
                                  what=", ".join(unknown)))
         return None
     if not mechanics:
@@ -403,8 +407,8 @@ async def _build(conv, tokens=()):
 
         mechanics, unknown = registry.find_all(answer.replace(",", " ").split())
         if unknown or not mechanics:
-            await conv.say(localized("run_unknown", conv.lang,
-                                     what=", ".join(unknown) or "—"))
+            await conv.say(localized(platform_key("run_unknown", conv.platform),
+                                     conv.lang, what=", ".join(unknown) or "—"))
             return None
 
     if requester.get("role") == access.SPONSOR and any(m.standalone for m in mechanics):

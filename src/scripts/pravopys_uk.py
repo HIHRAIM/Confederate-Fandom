@@ -86,7 +86,10 @@ def build_pravopys_rules(data: dict, extra_components: bool = False,
     only when the component is not repeated — § 35, п. 6, підп. 1 keeps the
     hyphen in repetitions (писав-писав, білий-білий). Without that test the
     nickname «Поп-Поп» in an oblique case — «Поп-попа», «поп-попу» — would be
-    glued into «Поппопа». A real case on theloudhouse.
+    glued into «Поппопа». A real case on theloudhouse. And only when the
+    component itself begins with a small letter: with a capital the word is
+    as likely a name — «Міні-мі», «Арт-ур» — and the owner chose to leave
+    those, at the cost of «Веб-сайт» at the start of a sentence.
 
     § 36 is three rules in order: пів before a proper name is always separate,
     the lexicalised words are solid, and everything else hyphenated becomes
@@ -117,7 +120,7 @@ def build_pravopys_rules(data: dict, extra_components: bool = False,
         cls = f"[{head.upper()}{head}]"
         rules.append(wt.Rule(
             f"§35 {part}-",
-            rf"(?<![{UA_LETTER}])({cls}{tail})-(?=[{UA_LOWER}])"
+            rf"(?<![{UA_LETTER}])({re.escape(head)}{tail})-(?=[{UA_LOWER}])"
             rf"(?!{cls}{tail})",
             r"\1"))
 
@@ -230,6 +233,8 @@ SELF_TEST_FLAGS = [
      "косметика: пробіл перед розділовим знаком", {"cosmetic": True}),
     ("Це - тире.", "Це — тире.", "косметика: дефіс -> тире",
      {"cosmetic": True}),
+    ("Роки 1990 - 2000, століття XIX - XX.", "Роки 1990 - 2000, століття XIX - XX.",
+     "косметика: діапазон чисел не чіпаємо", {"cosmetic": True}),
     ("  Одиночний відступ.\n", "Одиночний відступ.\n",
      "косметика: відступ знято", {"cosmetic": True}),
     (" код рядок 1\n код рядок 2\n", " код рядок 1\n код рядок 2\n",
@@ -238,6 +243,8 @@ SELF_TEST_FLAGS = [
      "косметика: <pre> недоторканий", {"cosmetic": True}),
     ("Рядок\nа , б\n", "Рядок\nа, б\n",
      "косметика: кома не склеює рядки", {"cosmetic": True}),
+    ("Лампа згасла ,а Мірта зникла.", "Лампа згасла, а Мірта зникла.",
+     "косметика: пробіл не з того боку коми переносимо", {"cosmetic": True}),
     ("[[Файл:А.jpg|thumb|Підпис , з комою]]",
      "[[Файл:А.jpg|thumb|Підпис , з комою]]",
      "косметика: всередині посилання не чіпаємо", {"cosmetic": True}),
@@ -273,6 +280,8 @@ SELF_TEST += [
      "§35 повтор: Поп-поп"),
     ("Слухає поп-музику.", "Слухає попмузику.", "§35 поп- працює як раніше"),
     ("Це поп-гурт.", "Це попгурт.", "§35 поп-гурт -> попгурт"),
+    ("Персонаж Міні-мі і Арт-ур прийшли.", "Персонаж Міні-мі і Арт-ур прийшли.",
+     "§35 з великої літери — можливо ім'я, не чіпаємо"),
 ]
 
 SUMMARY_TEST = [
@@ -317,6 +326,24 @@ def self_test(rules=None, typos=True):
             failures.append("правопис [%s]: неідемпотентно, %r -> %r"
                             % (why, got, again))
 
+    cosm = run_options([FLAG_COSMETIC]).kwargs()
+    for src, edit, why in (("==Розділ==\nТекст  тут", False, "лише косметика — не правка"),
+                           ("==Розділ==\nЦе проект.", True, "правопис — правка")):
+        _text, changes = wt.process_text(src, rules, **cosm)
+        if wt.worth_an_edit(changes) != edit:
+            failures.append("правка [%s]: вхід %r" % (why, src))
+
+    run = run_options().kwargs()
+    for src, want, why in SELF_TEST_RUN:
+        got, _ = wt.process_text(src, rules, **run)
+        again, _ = wt.process_text(got, rules, **run)
+        if got != want:
+            failures.append("правопис [%s]: вхід %r, треба %r, маємо %r"
+                            % (why, src, want, got))
+        elif again != got:
+            failures.append("правопис [%s]: неідемпотентно, %r -> %r"
+                            % (why, got, again))
+
     for src, want, why in SUMMARY_TEST:
         if not typos and why == "лише опечатка":
             want = ""
@@ -328,6 +355,33 @@ def self_test(rules=None, typos=True):
                             % (why, want, got))
 
     return failures
+
+def run_options(flags=()):
+    """The protection a run works with, from the flags of its dialog.
+
+    The defaults of `wt.Options` are the Russian modules': a sentence with
+    і, ї, є or ґ is foreign there. Taken over as they were, they protected
+    every Ukrainian sentence from the Ukrainian rules, so the mechanic
+    corrected nothing but the Russian lines of an article — «Это наш проект»
+    became «проєкт». Here the foreign sentence is the Russian one.
+    """
+    flags = set(flags or ())
+    return wt.Options(cosmetic=FLAG_COSMETIC in flags,
+                      fix_labels=FLAG_LABELS in flags,
+                      skip_refs=FLAG_SKIP_REFS in flags,
+                      skip_foreign=wt.RUSSIAN_LETTERS)
+
+SELF_TEST_RUN = [
+    ("Колись він був учасником проекту, але проект закрили.",
+     "Колись він був учасником проєкту, але проєкт закрили.",
+     "українське речення правимо з налаштуваннями запуску"),
+    ("Новий веб-сайт. Это наш проект, веб-сайт откроем.",
+     "Новий вебсайт. Это наш проект, веб-сайт откроем.",
+     "російське речення в українській статті не чіпаємо"),
+]
+"""Cases run with the options of a real run (`run_options`), not with the
+bare defaults of `wt.process_text` the other tables use: the gap between the
+two is how the mechanic once corrected only Russian text."""
 
 FLAG_COSMETIC = "cosmetic"
 FLAG_NO_TYPOS = "no_typos"
@@ -345,16 +399,16 @@ def prepare(ctx):
     failures = self_test(rules, typos=FLAG_NO_TYPOS not in flags)
     if failures:
         raise ValueError("самоперевірка правил не пройшла:\n" + "\n".join(failures[:5]))
-    return {"rules": rules,
-            "opts": wt.Options(cosmetic=FLAG_COSMETIC in flags,
-                               fix_labels=FLAG_LABELS in flags,
-                               skip_refs=FLAG_SKIP_REFS in flags)}
+    return {"rules": rules, "opts": run_options(flags)}
 
 def apply(ctx, page, text):
-    """One page's text brought to правопис-2019. -> (text, change names)."""
+    """One page's text brought to правопис-2019. -> (text, change names).
+
+    The cosmetics of the flag ride along with a real correction and make no
+    edit on their own (`wt.worth_an_edit`)."""
     state = ctx.state.get(SPEC.code) or {}
     new, changes = wt.process_text(text, state["rules"], **state["opts"].kwargs())
-    if new == text:
+    if new == text or not wt.worth_an_edit(changes):
         return text, []
     return new, [name for name, _was, _now in changes]
 

@@ -1,6 +1,7 @@
 """Sponsor wiki ownership and atomic daily task/page budgets."""
 from datetime import datetime, timezone
 import secrets
+import json
 import time
 
 from db import _db_lock, conn, cur
@@ -43,24 +44,53 @@ def paid_sponsor_tier(discord_id):
                       (str(discord_id),)).fetchone()
     return int(row[0]) if row else 0
 
+def _grace_window(tier):
+    """How long the rights of a lost tier last: a day for the community role,
+    thirty days for a paid tier."""
+    return COMMUNITY_GRACE_SECONDS if int(tier) == -1 else GRACE_SECONDS
+
+def _grace_entries(row):
+    """Every grace step of a sponsor_tiers row as ``(tier, since)`` pairs.
+
+    A step is a tier held until `since` whose rights last its own window from
+    that moment. `grace_tier` / `grace_since` is the step that ends LAST --
+    what the retention deadline counts from; other steps still running wait
+    in `grace_rest`. Each tier lasts exactly its window from the loss of its
+    own role, so a later drop never gives a higher tier a fresh month."""
+    entries = []
+    if row is None:
+        return entries
+    if row["grace_since"] is not None and row["grace_tier"]:
+        entries.append((int(row["grace_tier"]), int(row["grace_since"])))
+    rest = row["grace_rest"] if "grace_rest" in row.keys() else None
+    if rest:
+        try:
+            entries.extend((int(t), int(s)) for t, s in json.loads(rest))
+        except (TypeError, ValueError):
+            pass
+    return entries
+
+def _role_rights(row, now):
+    """The stored role tier on its own: the community role after seven days."""
+    tier = int(row["tier"])
+    if tier == -1:
+        return -1 if _community_ready(row, now) else 0
+    return tier
+
 def sponsor_tier(discord_id):
-    """Effective tier after role maturity and the applicable grace period."""
-    row = cur.execute("SELECT tier,grace_since,grace_tier,community_role_since,"
-                      " community_role_present FROM sponsor_tiers WHERE discord_id=?",
+    """Effective tier after role maturity and the applicable grace steps."""
+    row = cur.execute("SELECT * FROM sponsor_tiers WHERE discord_id=?",
                       (str(discord_id),)).fetchone()
     if row is None:
         return 0
     now = time.time()
     tier = int(row["tier"])
-    former = int(row["grace_tier"] or 0)
-    window = COMMUNITY_GRACE_SECONDS if former == -1 else GRACE_SECONDS
-    if (row["grace_since"] is not None and former
-            and _rank(former) > _rank(tier)
-            and now - int(row["grace_since"]) < window):
-        return former
-    if tier == -1:
-        return -1 if _community_ready(row, now) else 0
-    return tier
+    best = _role_rights(row, now)
+    for former, since in _grace_entries(row):
+        if (_rank(former) > _rank(tier) and _rank(former) > _rank(best)
+                and now - since < _grace_window(former)):
+            best = former
+    return best
 
 def sponsor_grace_days(discord_id):
     """Whole days of continued operation after the paid role vanished."""
@@ -73,24 +103,41 @@ def sponsor_grace_days(discord_id):
     return max(0, int((left + 86399) // 86400))
 
 def save_sponsor_tier(discord_id, tier):
-    """Update a tier after a successful Discord role read."""
+    """Update a tier after a successful Discord role read.
+
+    A grace step starts only when the stored role tier itself drops, for the
+    tier held until then. A repeated read of the same tier keeps every clock
+    already running, so periodic refreshes never extend one, and a higher
+    tier still in grace from an earlier drop keeps its original clock: a
+    cycle of drops and rises can never stretch a tier beyond its window after
+    it was last held (_grace_entries)."""
     now = int(time.time())
-    old = cur.execute("SELECT tier,grace_since,grace_tier FROM sponsor_tiers WHERE discord_id=?",
+    tier = int(tier)
+    old = cur.execute("SELECT * FROM sponsor_tiers WHERE discord_id=?",
                       (str(discord_id),)).fetchone()
-    previous = sponsor_tier(discord_id)
-    if _rank(tier) < _rank(previous):
-        grace_since, grace_tier = now, previous
-    elif old and old["grace_since"] and _rank(old["grace_tier"] or 0) > _rank(tier):
-        grace_since, grace_tier = old["grace_since"], old["grace_tier"]
-    else:
-        grace_since, grace_tier = None, None
+    entries = _grace_entries(old)
+    if old is not None and _rank(tier) < _rank(int(old["tier"])):
+        held = _role_rights(old, now)
+        if _rank(held) > _rank(tier):
+            entries = [(t, s) for t, s in entries
+                       if _rank(t) > _rank(held) and now - s < _grace_window(t)]
+            entries.append((held, now))
+    entries = [(t, s) for t, s in entries if _rank(t) > _rank(tier)]
+    grace_since = grace_tier = grace_rest = None
+    if entries:
+        last = max(entries, key=lambda e: e[1] + _grace_window(e[0]))
+        grace_tier, grace_since = last
+        rest = [[t, s] for t, s in entries
+                if (t, s) != last and now - s < _grace_window(t)]
+        grace_rest = json.dumps(rest) if rest else None
     cur.execute(
         "INSERT INTO sponsor_tiers"
-        " (discord_id,tier,checked_at,grace_since,grace_tier) VALUES (?,?,?,?,?)"
+        " (discord_id,tier,checked_at,grace_since,grace_tier,grace_rest)"
+        " VALUES (?,?,?,?,?,?)"
         " ON CONFLICT(discord_id) DO UPDATE SET tier=excluded.tier,"
         " checked_at=excluded.checked_at,grace_since=excluded.grace_since,"
-        " grace_tier=excluded.grace_tier",
-        (str(discord_id), int(tier), now, grace_since, grace_tier)
+        " grace_tier=excluded.grace_tier,grace_rest=excluded.grace_rest",
+        (str(discord_id), tier, now, grace_since, grace_tier, grace_rest)
     )
     conn.commit()
 
@@ -355,12 +402,19 @@ def task_load_status(platform, user_id, *, include_requester=False):
     return {"active": active, "people": len(people),
             "queued": own, "wait": wait, "allowed": not active or (own < 2 and wait == 0)}
 
-def admit_sponsor_task(task_id, discord_id, caps, seconds):
+def admit_sponsor_task(task_id, discord_id, caps, seconds, starter=None):
     """Reserve nested daily budgets and change state under one shared lock.
 
-    Refused or repeated /go requests spend nothing. Scheduled runs use the
-    same admission rules. A started or stopped task keeps its reservation.
+    Refused or repeated /task go requests spend nothing. Scheduled runs use the
+    same admission rules. What was taken, and from which UTC day, is kept
+    per task (sponsor_task_reservations) in the same transaction, so that a
+    task which ends before its first page can be given exactly that back
+    (refund_unstarted_task); a task that has begun keeps its reservation,
+    however it ends. `starter` is who typed /task go (db/tasks.py:
+    starter_values), recorded with the state change.
     """
+    from db.tasks import STARTER_COLUMNS, starter_values
+
     costs = tuple(int(seconds > threshold) for threshold in (300, 600, 1800))
     with _db_lock:
         day = datetime.now(timezone.utc).date().isoformat()
@@ -388,8 +442,16 @@ def admit_sponsor_task(task_id, discord_id, caps, seconds):
                 " ON CONFLICT(identity) DO UPDATE SET seen_at=excluded.seen_at,last_go=excluded.last_go",
                 (identity, now, now),
             )
-            cur.execute("UPDATE tasks SET state='running',started_at=COALESCE(started_at,?),estimated_seconds=?"
-                        " WHERE id=? AND state='confirm'", (now, seconds, int(task_id)))
+            cur.execute(
+                "INSERT INTO sponsor_task_reservations"
+                " (task_id,discord_id,day,over5,over10,over30,reserved_at)"
+                " VALUES (?,?,?,?,?,?,?)",
+                (int(task_id), str(discord_id), day, *costs, now),
+            )
+            cur.execute("UPDATE tasks SET state='running',started_at=COALESCE(started_at,?),estimated_seconds=?,"
+                        + ",".join(column + "=?" for column in STARTER_COLUMNS)
+                        + " WHERE id=? AND state='confirm'",
+                        (now, seconds, *starter_values(starter), int(task_id)))
             conn.execute("RELEASE sponsor_admission")
             conn.commit()
         except Exception:
@@ -397,6 +459,59 @@ def admit_sponsor_task(task_id, discord_id, caps, seconds):
             conn.execute("RELEASE sponsor_admission")
             raise
         return True
+
+def task_reservation(task_id):
+    """What one admitted sponsor task took from the daily budget, or None."""
+    return cur.execute("SELECT * FROM sponsor_task_reservations WHERE task_id=?",
+                       (int(task_id),)).fetchone()
+
+def refund_unstarted_task(task_id):
+    """Give an unstarted task's reservation back. -> whether anything was.
+
+    A task that failed or was stopped before the worker took its first page
+    (tasks.first_page_at, db/tasks.py: mark_task_begun) did no work, so for
+    the budget it never happened: the counters it reserved at /task go are
+    taken off the UTC day they were reserved on — not today, when the refusal
+    may come after midnight — and never below zero. Once: the reservation
+    is marked refunded in the same transaction, under the shared lock, so a
+    second call, a repeated /task go or a stop racing a refusal changes
+    nothing. A task that is still running, finished, or has begun keeps its
+    cost.
+    """
+    with _db_lock:
+        task = cur.execute("SELECT state,first_page_at,checked FROM tasks WHERE id=?",
+                           (int(task_id),)).fetchone()
+        if (task is None or task["state"] not in ("failed", "stopped")
+                or task["first_page_at"] is not None or int(task["checked"] or 0) > 0):
+            return False
+        if cur.execute("SELECT 1 FROM task_pages WHERE task_id=? AND state!='todo' LIMIT 1",
+                       (int(task_id),)).fetchone():
+            return False
+        held = cur.execute("SELECT * FROM sponsor_task_reservations"
+                           " WHERE task_id=? AND refunded_at IS NULL",
+                           (int(task_id),)).fetchone()
+        if held is None:
+            return False
+        conn.execute("SAVEPOINT sponsor_refund")
+        try:
+            changed = cur.execute(
+                "UPDATE sponsor_task_reservations SET refunded_at=?"
+                " WHERE task_id=? AND refunded_at IS NULL",
+                (int(time.time()), int(task_id))).rowcount
+            if changed:
+                cur.execute(
+                    "UPDATE sponsor_duration_usage SET over5=MAX(0,over5-?),"
+                    "over10=MAX(0,over10-?),over30=MAX(0,over30-?)"
+                    " WHERE discord_id=? AND day=?",
+                    (int(held["over5"]), int(held["over10"]), int(held["over30"]),
+                     str(held["discord_id"]), str(held["day"])))
+            conn.execute("RELEASE sponsor_refund")
+            conn.commit()
+        except Exception:
+            conn.execute("ROLLBACK TO sponsor_refund")
+            conn.execute("RELEASE sponsor_refund")
+            raise
+        return bool(changed)
 
 def spend_sponsor_unit(discord_id, column, limit, amount=1):
     """Legacy task/page reservation, retained for older callers only.

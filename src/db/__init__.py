@@ -108,6 +108,7 @@ from db.users import (
 )
 from db.tasks import (
     active_tasks,
+    begin_confirmed_task,
     bump,
     cleanup_tasks,
     count_pages,
@@ -115,6 +116,7 @@ from db.tasks import (
     failed_pages,
     get_task,
     mark_page,
+    mark_task_begun,
     next_pages,
     page_titles,
     recent_tasks,
@@ -128,6 +130,7 @@ from db.tasks import (
     task_mechanics,
     task_params,
     task_report,
+    task_starter,
 )
 from db.schedules import (
     approve_schedule,
@@ -175,6 +178,8 @@ from db.sponsors import (
     touch_task_request,
     task_load_status,
     admit_sponsor_task,
+    refund_unstarted_task,
+    task_reservation,
     unlink_sponsor_account,
     wiki_claim,
 )

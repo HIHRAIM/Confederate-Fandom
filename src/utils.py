@@ -136,14 +136,31 @@ def has_translation(key):
     first."""
     return key in _LOCALE
 
+def platform_key(key, platform):
+    """The i18n key of a text in one messenger's spelling of the commands.
+
+    A command is `/task go task_id: 2 dry: true` on Discord and
+    `/task_go 2 dry` on Telegram, so a text that names one may have two
+    wordings: `<key>_dc` or `<key>_tg` where the six files carry it, and
+    `<key>` itself otherwise. A text both messengers show is usually kept as
+    `<key>`, in Discord's spelling, with a `<key>_tg` beside it.
+
+    `platform` is the messenger of whoever will read the text. Asked through
+    `has_translation` and not by comparing what `localized` returns: that
+    function warns about a missing key, which is right for a reply that fell
+    back to its own name and wrong here, where the miss is the ordinary case.
+    """
+    specific = "{}_{}".format(key, "tg" if platform == "telegram" else "dc")
+    return specific if has_translation(specific) else key
+
 def job_label(name, lang):
     """A scheduler job's name as a person reads it: 'news' -> 'the news'.
 
     The names in the schedule are identifiers — `news`, `species`, `tasks`,
     `sweep`, `backup` — and they are the right thing for a log line and the
-    wrong thing for the Discord presence or for /jobs. A job with no key of
-    its own falls back to its identifier, so a job added without touching the
-    six files still shows something true rather than a missing-key line.
+    wrong thing for the Discord presence or for /task queue. A job with no key
+    of its own falls back to its identifier, so a job added without touching
+    the six files still shows something true rather than a missing-key line.
     """
     if not name:
         return "—"
@@ -174,7 +191,8 @@ def format_duration(seconds, lang):
     return " ".join(parts)
 
 def lang_of(platform, user_id):
-    """The language one person reads the bot in: their own /lang, or English.
+    """The language one person reads the bot in: their own /account lang, or
+    English.
 
     Chosen by the person and kept per account (db/users.py), never guessed.
     It used to follow the Telegram client's language on Telegram and
@@ -234,15 +252,15 @@ LANG_NAMES = {"en": "English", "es": "Español", "pl": "Polski",
 a list: nobody who reads Polish needs to be told the English for it."""
 
 def lang_answer(platform, user_id, code, example):
-    """What /lang says, on either messenger. -> the text to send.
+    """What /account lang says, on either messenger. -> the text to send.
 
     With no `code` it says which language the person reads the bot in and how
     to change it; `example` is the command in that messenger's own spelling
-    (`/lang ru` on Telegram, `/lang code: ru` on Discord), because a hint that
-    cannot be typed where it is read is worse than no hint. With a code it
-    stores the choice and answers in the language just chosen, which is the
-    proof that it worked. English is the default and choosing it stores
-    nothing (db/users.py).
+    (`/account_lang ru` on Telegram, `/account lang code: ru` on Discord),
+    because a hint that cannot be typed where it is read is worse than no hint.
+    With a code it stores the choice and answers in the language just chosen,
+    which is the proof that it worked. English is the default and choosing it
+    stores nothing (db/users.py).
     """
     import db
 
@@ -381,7 +399,7 @@ def publish_marks():
     Read from config.PUBLISH_AT_MINUTES; anything outside 0–59 is folded into
     it, and an empty setting falls back to the top of the hour rather than
     leaving the loop with nothing to wait for. Lives here because two modules
-    need the same answer — main.py to sleep until the next one, /status to
+    need the same answer — main.py to sleep until the next one, /bot status to
     print the schedule — and neither may import the other."""
     from modules.teleradiopedia.settings import PUBLISH_AT_MINUTES
 
@@ -389,7 +407,7 @@ def publish_marks():
     return marks or [0]
 
 def queue_status(lang):
-    """/status for a deployment with no news module: what the queue holds.
+    """/bot status for a deployment with no news module: what the queue holds.
 
     The long answer is about the news — the channel, the wikis, the three
     slots — and a bot that publishes none has nothing to say about them. What
@@ -402,15 +420,16 @@ def queue_status(lang):
                                        for name in scheduler.waiting()) or "—")
 
 def publish_schedule():
-    """The schedule as /status prints it: ':00, :15, :30, :45'."""
+    """The schedule as /bot status prints it: ':00, :15, :30, :45'."""
     return ", ".join(":{:02d}".format(minute) for minute in publish_marks())
 
 def wiki_key(wiki):
     """The name one wiki of config.WIKIS is known by: '<family>:<lang>'.
 
-    It is both the key of its rows in wiki_slots and what /status prints, so
-    it is built here rather than in either of them — two spellings of the same
-    wiki would give it two sets of slots and lose track of what it holds."""
+    It is both the key of its rows in wiki_slots and what /bot status prints,
+    so it is built here rather than in either of them — two spellings of the
+    same wiki would give it two sets of slots and lose track of what it
+    holds."""
     return "{}:{}".format(wiki["family"], wiki["lang"])
 
 def _parse_service_chat_key(chat_key):

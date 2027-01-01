@@ -140,7 +140,7 @@ def available():
     """Whether a backup can be made at all — that is, whether BACKUP_KEY is
     set. What asks is the periodic job, which stays quiet on a deployment that
     has not set a key rather than reporting the same failure twice a day, and
-    /backup, which says so once to the person who asked."""
+    /bot backup, which says so once to the person who asked."""
     return bool(os.environ.get("BACKUP_KEY"))
 
 def build_backup():

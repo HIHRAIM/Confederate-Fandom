@@ -1,6 +1,6 @@
 """Who is who on Telegram: naming a person, and the moment the bot meets them.
 
-Discord's /wikiadmin is handed a user object, so it has the id at once. The
+Discord's /wikiadmin add is handed a user object, so it has the id at once. The
 Telegram one is handed an @name, and a bot cannot ask Telegram whose it is:
 getChat resolves the @name of a public group or channel and answers «chat not
 found» for a person. That is why appointing by @name never worked here — every
@@ -16,7 +16,7 @@ person may change it, and whoever picks it up afterwards gets nothing.
 
 The check is an outer middleware, so it runs before any handler: the message
 that claims an invitation is already answered as an administrator's, and a
-person told «напишите боту /tasks» can do exactly that. It stores nothing
+person told «напишите боту /task_list» can do exactly that. It stores nothing
 about anybody whose @name is not invited.
 """
 import logging

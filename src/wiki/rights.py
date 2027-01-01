@@ -15,10 +15,13 @@ refusal names the *group* that would grant what is missing — a person can act
 on «нужен статус модератора контента», not on «нужно право editprotected».
 
 **And may the caller ask for it?** A wiki administrator the bot's owner
-appointed is checked again on the wiki itself before their task runs: they
-must hold some standing there (rollback, content moderator, discussions
-moderator, administrator, bureaucrat, bot). A person with no rights on a wiki
-cannot borrow the bot's.
+appointed, or a sponsor, is checked again on the wiki itself before their task
+runs: they must hold some standing there (rollback, content moderator,
+discussions moderator, administrator, bureaucrat, bot), and every right the
+run will use (tasks/access.py: check_caller_standing). A person with no rights
+on a wiki cannot borrow the bot's, and a person with some cannot borrow the
+ones they lack: a rollbacker does not delete pages through a bot that is an
+administrator.
 
 The group names are Fandom's own. «Модератор сообщества» in Fandom's interface
 is the discussions moderator, `threadmoderator`; there is no other group by
@@ -43,7 +46,11 @@ STAFF_GROUPS = ("rollback", "content-moderator", "threadmoderator",
 """What counts as standing for a wiki administrator the bot's owner
 appointed: rollback, content moderator, discussions moderator, administrator,
 bureaucrat, bot. Fandom's global groups (staff, helper, soap) are deliberately
-not here — they are not this wiki's community."""
+not here — they are not this wiki's community.
+
+Standing lets a person ask at all; it is not every right. What a run does
+beyond that — delete, protect, move, roll back — the person must be able to
+do on that wiki themselves (tasks/access.py: check_caller_standing)."""
 
 RIGHT_GRANTED_BY = {
     "edit": None,
@@ -214,7 +221,16 @@ def missing_rights(site, needed, fresh=False):
     None, which means every registered account has that right and its absence
     is a block or a protected wiki rather than a missing status.
     """
-    held = rights(site, fresh)
+    return missing_from(rights(site, fresh), needed)
+
+def missing_from(held, needed):
+    """Which of the `needed` rights are not among the `held` ones.
+
+    -> a list of (right, the group that would grant it), as `missing_rights`
+    gives for the bot's session; this is the same comparison for any set of
+    rights, the caller's included (`user_standing`).
+    """
+    held = set(held or ())
     return [(right, RIGHT_GRANTED_BY.get(right))
             for right in needed if right not in held]
 
@@ -228,34 +244,58 @@ def needed_groups(missing):
     return sorted(wanted, key=lambda g: WORK_GROUPS.index(g)
                   if g in WORK_GROUPS else -1)
 
-def user_groups(site, username):
-    """The groups another account holds on this wiki.
+def _user_entry(site, username, props):
+    """What the wiki says about another account. -> its mapping, or None.
 
     Asked of the wiki directly rather than through a Page or a User object,
     because the answer is wanted for a name that may not exist at all — and a
     name that does not exist must read as "no standing" rather than raise.
+    `props` is the `usprop` of the request.
     """
     if not username:
-        return []
+        return None
     try:
         request = site.simple_request(action="query", list="users",
-                                      ususers=username, usprop="groups")
+                                      ususers=username, usprop=props)
         data = request.submit()
     except Exception as e:
         logger.warning("could not ask %s about %s: %s", site, username, e)
         raise
     users = (data.get("query") or {}).get("users") or []
     if not users or "missing" in users[0] or "invalid" in users[0]:
+        return None
+    return users[0]
+
+def user_groups(site, username):
+    """The groups another account holds on this wiki, implicit ones out."""
+    entry = _user_entry(site, username, "groups")
+    if entry is None:
         return []
-    return [g for g in users[0].get("groups", []) if g not in IMPLICIT_GROUPS]
+    return [g for g in entry.get("groups", []) if g not in IMPLICIT_GROUPS]
+
+def user_standing(site, username):
+    """The groups and the rights another account holds on this wiki.
+
+    -> (groups with the implicit ones out, a set of rights). One request for
+    both. The rights are what the wiki itself says the account holds, read
+    the way the bot's own are read rather than guessed from its groups —
+    a wiki may give a group more or less than Fandom's defaults. A name that
+    does not exist holds nothing.
+    """
+    entry = _user_entry(site, username, "groups|rights")
+    if entry is None:
+        return [], set()
+    groups = [g for g in entry.get("groups", []) if g not in IMPLICIT_GROUPS]
+    return groups, set(entry.get("rights", []))
 
 def is_wiki_staff(site, username):
     """Whether one account has any standing on one wiki.
 
     -> (True, the groups) when it holds one of STAFF_GROUPS, (False, groups)
-    otherwise. This is the check a wiki administrator of the bot's is put
-    through on the wiki they asked the bot to work on: the appointment is the
-    bot owner's, but the standing has to be the wiki's own.
+    otherwise. The standing alone is what a sponsor's claim of a wiki asks
+    for; a run asks for more — the standing and every right the run will use
+    (tasks/access.py: check_caller_standing, through `user_standing`). The
+    appointment is the bot owner's, but the standing has to be the wiki's own.
     """
     held = user_groups(site, username)
     return bool(set(held) & set(STAFF_GROUPS)), held

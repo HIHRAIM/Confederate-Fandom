@@ -21,7 +21,7 @@ def get_slot(wiki, slot):
     ).fetchone()
 
 def get_slots(wiki):
-    """Every stored slot of one wiki, slot 1 first — /status prints them in
+    """Every stored slot of one wiki, slot 1 first — /bot status prints them in
     this order."""
     return cur.execute(
         "SELECT * FROM wiki_slots WHERE wiki=? ORDER BY slot", (str(wiki),)

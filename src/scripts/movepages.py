@@ -74,6 +74,18 @@ def _pair_map(pairs):
             table[old[:1].upper() + old[1:]] = new
     return table
 
+def option_rights(params):
+    """The rights the chosen flags use beyond `move` (Mechanic.rights_used):
+    leaving no redirect needs `suppressredirect`, moving the subpages along
+    needs `move-subpages`."""
+    flags = set(params.get("move_flags") or [])
+    needed = []
+    if FLAG_NO_REDIRECT in flags:
+        needed.append("suppressredirect")
+    if FLAG_MOVE_SUBPAGES in flags:
+        needed.append("move-subpages")
+    return needed
+
 def prepare(ctx):
     """Check the rule and the rights before the first page is moved."""
     mode = ctx.params.get("move_mode") or PREFIX_ADD

@@ -16,6 +16,14 @@ has it: one request, one log entry, no diff to compute — but it takes the
 whole top run of edits by the last editor and nothing else, so it is a
 different operation and not an optimisation of the same one.
 
+Whoever asks for this must hold `rollback` on the wiki themselves, with the
+flag or without it (`option_rights`): either way the run takes back another
+account's edits wholesale, which is what that right is for. The right is
+what is checked, not membership of the rollback group — a content moderator
+or an administrator holds it too. The bot's own session is not held to that:
+`SPEC.rights` stays `edit`, and without the flag the bot undoes by ordinary
+edits.
+
 The pages are the account's own contributions (`pages`): every page where its
 edit is still the latest, in every namespace. The dialog asks no page source,
 and no "once or regularly" either — undoing one person's work is not a thing
@@ -30,6 +38,19 @@ from tasks.params import FLAGS, TEXT, Param
 FLAG_ROLLBACK = "rollback"
 
 HISTORY_DEPTH = 50
+
+def option_rights(params):
+    """The rights the person who asks must hold beyond `edit`
+    (Mechanic.rights_used): `rollback`, whatever the flags say.
+
+    Undoing an account's edits in bulk is the work the rollback right is
+    given for, and ordinary edits that restore the previous text do the same
+    to the wiki as a rollback does. So the requirement does not depend on the
+    flag. It is the person's requirement only: the bot's session needs
+    `rollback` just for a revert by rollback, and `prepare` falls back to
+    ordinary edits when it has none.
+    """
+    return ["rollback"]
 
 def prepare(ctx):
     """Check the account, and whether rollback can be used when it is asked.

@@ -16,6 +16,8 @@ What is deliberately not touched:
 * ``[[Файл:Цель.jpg]]`` and ``[[Категория:Цель]]`` — those are not links to
   the page, they are a picture and a categorisation. Removing a file with
   this mechanic would blank an illustration, which is what `image` is for.
+* a link inside a comment, ``nowiki`` or ``pre`` — an example of markup
+  shown as written, which this mechanic used to "unlink" into plain words.
 
 The page set is normally the pages that link to the target — the `backlinks`
 source of the dialog answers exactly that question.
@@ -26,6 +28,8 @@ import sys
 from tasks import mechanic as mech
 from utils import Explained
 from tasks.params import FLAGS, TEXT, Param
+
+from scripts import wikitools as wt
 
 FLAG_KEEP_BOLD = "keep_bold"
 
@@ -67,7 +71,8 @@ def apply(ctx, page, text):
         count[0] += 1
         return "'''{}'''".format(shown) if FLAG_KEEP_BOLD in flags else shown
 
-    new = pattern.sub(_replace, text)
+    masked, saved = wt.mask(text, wt.disabled_spans(text))
+    new = wt.unmask(pattern.sub(_replace, masked), saved)
     if not count[0] or new == text:
         return text, []
     return new, ["снята ссылка ×{}".format(count[0])]
